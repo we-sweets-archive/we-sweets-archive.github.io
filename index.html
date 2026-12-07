@@ -168,7 +168,7 @@
       <p class="card-sub">오늘 들은 앨범과 한 줄 감상을 카드로 남겨 보세요.</p>
 
       <div class="preview-frame">
-        <canvas id="cardCanvas" width="1080" height="1920"></canvas>
+        <canvas id="cardCanvas" width="1080" height="1920" role="img" aria-label="기록카드 미리보기"></canvas>
       </div>
       <a class="save-btn" id="cardSaveBtn" href="#">이미지로 저장하기</a>
       <p class="save-hint" id="cardSaveHint">인스타 스토리 크기(1080×1920) PNG로 저장돼요.</p>
@@ -13483,7 +13483,7 @@ async function renderCard() {
   ctx.fillStyle = th.ink;
   ctx.font = "600 54px " + CARD_LATIN;
   cardFillTracked(ctx, "MOMENT ARCHIVE", W / 2, topY, 13);
-  topY += 50;
+  topY += 56;
   if (dateTxt) {
     ctx.fillStyle = th.soft;
     ctx.font = "400 30px " + CARD_LATIN;

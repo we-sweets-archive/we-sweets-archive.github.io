@@ -13385,8 +13385,7 @@ function cardFillTracked(ctx, text, cx, y, gap) {
   ctx.textAlign = align;
 }
 function cardWrap(ctx, text, maxWidth, maxLines) {
-  const words = text.replace(/
-/g, " ").split(" ").filter(Boolean);
+  const words = text.split(String.fromCharCode(10)).join(" ").split(" ").filter(Boolean);
   const lines = [];
   let line = "";
   words.forEach(word => {

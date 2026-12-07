@@ -7,24 +7,24 @@
 <style>
   @font-face { font-family: 'Outfit'; font-style: normal; font-weight: 300 700; font-display: swap; src: url('outfit-latin.ttf') format('truetype'); }
   :root {
-    --bg: #F6F1E9;
-    --bg-card: #FFFDF9;
-    --bg-sub: #EFE8DC;
-    --ink: #241C17;
-    --ink-soft: #6C5D53;
-    --ink-muted: #9C8D82;
-    --accent: #9E5B3A;
-    --accent-soft: rgba(158, 91, 58, 0.12);
-    --line: rgba(36, 28, 23, 0.10);
-    --shadow: 0 10px 28px rgba(36, 28, 23, 0.08);
+    --bg: #F5F6F7;
+    --bg-card: #FFFFFF;
+    --bg-sub: #F3F4F6;
+    --ink: #111111;
+    --ink-soft: #6B7280;
+    --ink-muted: #9CA3AF;
+    --accent: #111111;
+    --accent-soft: #F3F4F6;
+    --line: #E5E7EB;
+    --shadow: 0 8px 24px rgba(17, 17, 17, 0.05);
     --radius: 16px;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #161210; --bg-card: #211B17; --bg-sub: #2B231E;
-      --ink: #F2EBE1; --ink-soft: #C2B5A8; --ink-muted: #877A70;
-      --accent: #D68C66; --accent-soft: rgba(214, 140, 102, 0.16);
-      --line: rgba(242, 235, 225, 0.10); --shadow: 0 12px 30px rgba(0,0,0,0.40);
+      --bg: #101112; --bg-card: #17181A; --bg-sub: #1F2124;
+      --ink: #F3F4F6; --ink-soft: #A1A7B0; --ink-muted: #6B7280;
+      --accent: #F3F4F6; --accent-soft: rgba(255, 255, 255, 0.08);
+      --line: rgba(255, 255, 255, 0.10); --shadow: 0 12px 30px rgba(0,0,0,0.45);
     }
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -35,9 +35,10 @@
   }
   .wrap { max-width: 840px; margin: 0 auto; padding: 22px 18px calc(36px + env(safe-area-inset-bottom)); }
   .brand { text-align: center; padding: 10px 0 18px; border-bottom: 1px solid var(--line); }
-  .brand-logo { width: min(280px, 64vw); aspect-ratio: 900 / 111; margin: 2px auto 10px; background-color: var(--ink); -webkit-mask: url('wsa-logo.png') no-repeat center / contain; mask: url('wsa-logo.png') no-repeat center / contain; }
+  .brand-logo-img { display: block; width: min(280px, 64vw); height: auto; margin: 2px auto 10px; filter: brightness(0); opacity: 0.93; }
+  @media (prefers-color-scheme: dark) { .brand-logo-img { filter: brightness(0) invert(1); } }
   .brand-kicker { font-family: 'Barlow Condensed', 'Pretendard', sans-serif; font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
-  .brand-title { font-family: 'Outfit', 'Pretendard', sans-serif; font-size: 25px; font-weight: 500; margin: 4px 0 7px; letter-spacing: 0.035em; }
+  .brand-title { font-family: 'Outfit', 'Pretendard', sans-serif; font-size: 25px; font-weight: 600; margin: 4px 0 7px; letter-spacing: 0.035em; }
   .brand-sub { font-size: 13px; color: var(--ink-soft); margin: 0; }
   .controls { margin: 16px 0 18px; display: flex; flex-direction: column; gap: 10px; }
   .search-box { position: relative; }
@@ -53,8 +54,8 @@
   .album-card { background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; display: flex; gap: 14px; align-items: center; cursor: pointer; box-shadow: var(--shadow); transition: transform 0.15s ease; text-align: left; width: 100%; color: inherit; font-family: inherit; }
   .album-card:active { transform: scale(0.985); }
   .cover-wrap { position: relative; width: 88px; height: 88px; flex: 0 0 88px; }
-  .vinyl-peek { position: absolute; right: -10px; top: 6px; width: 76px; height: 76px; border-radius: 50%; background: radial-gradient(circle at center, #B98B68 0 11px, #1B1816 12px 15px, #2A2522 16px 34px, #161412 35px 100%); box-shadow: 0 4px 10px rgba(0,0,0,0.22); }
-  .cover-img { position: relative; z-index: 2; width: 88px; height: 88px; border-radius: 10px; object-fit: cover; display: block; box-shadow: 0 4px 12px rgba(0,0,0,0.18); }
+  .vinyl-peek { position: absolute; right: -10px; top: 6px; width: 76px; height: 76px; border-radius: 50%; background: radial-gradient(circle at center, #D1D5DB 0 11px, #1B1B1D 12px 15px, #2A2B2E 16px 34px, #161618 35px 100%); box-shadow: 0 4px 10px rgba(17,17,17,0.12); }
+  .cover-img { position: relative; z-index: 2; width: 88px; height: 88px; border-radius: 10px; object-fit: cover; display: block; box-shadow: 0 4px 12px rgba(17,17,17,0.10); }
   .cover-img.sprite, .hero-cover.sprite { background-repeat: no-repeat; background-color: var(--bg-sub); }
   .card-info { min-width: 0; flex: 1; padding-left: 6px; }
   .card-tag { display: inline-block; font-size: 11px; font-weight: 600; color: var(--accent); background: var(--accent-soft); padding: 2px 8px; border-radius: 999px; margin-bottom: 5px; }
@@ -69,7 +70,7 @@
   .back-btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg-card); color: var(--ink); font-size: 13px; font-family: inherit; cursor: pointer; margin-bottom: 16px; }
   .hero { background: var(--bg-card); border: 1px solid var(--line); border-radius: 20px; padding: 18px; box-shadow: var(--shadow); }
   .hero-top { display: flex; gap: 16px; align-items: center; margin-bottom: 16px; }
-  .hero-cover { width: 108px; height: 108px; border-radius: 12px; object-fit: cover; flex: 0 0 108px; box-shadow: 0 8px 20px rgba(0,0,0,0.18); }
+  .hero-cover { width: 108px; height: 108px; border-radius: 12px; object-fit: cover; flex: 0 0 108px; box-shadow: 0 8px 20px rgba(17,17,17,0.10); }
   .hero-meta { min-width: 0; flex: 1; }
   .hero-kicker { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 4px; }
   .hero-title { font-family: 'Hahmlet', serif; font-size: 20px; font-weight: 600; margin: 0 0 4px; line-height: 1.3; }
@@ -106,7 +107,7 @@
 <body>
   <div class="wrap">
     <header class="brand">
-      <div class="brand-logo" role="img" aria-label="we sweets archive"></div>
+      <img class="brand-logo-img" src="wsa-logo.png" alt="we sweets archive">
       <h1 class="brand-title">FROM OUR ARCHIVE — VINYL</h1>
       <p class="brand-sub">당신의 순간을 기록하세요.<br>앨범을 누르면 소개 글과 수록곡, 가사 링크까지 볼 수 있어요.</p>
     </header>

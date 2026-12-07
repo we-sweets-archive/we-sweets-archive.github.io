@@ -102,6 +102,36 @@
   .lyrics-note { font-size: 12px; color: var(--ink-muted); margin: 7px 0 0; }
   .footer { margin-top: 26px; padding-top: 16px; border-top: 1px solid var(--line); text-align: center; font-size: 12.5px; color: var(--ink-muted); }
   .footer-link { display: inline-block; margin-top: 8px; padding: 8px 14px; border-radius: 999px; background: var(--bg-card); border: 1px solid var(--line); color: var(--accent); text-decoration: none; font-weight: 600; font-size: 13px; }
+
+  /* ---------- MOMENT ARCHIVE · 기록카드 ---------- */
+  .card-entry { display: flex; align-items: center; justify-content: center; gap: 9px; width: 100%; padding: 15px 18px; border-radius: 999px; border: 1px solid var(--ink); background: var(--ink); color: var(--bg); font-family: inherit; font-size: 15px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; transition: transform 0.15s ease; }
+  .card-entry:active { transform: scale(0.985); }
+  .card-entry .entry-glyph { font-size: 13px; opacity: 0.8; }
+  .list-entry { margin: 0 0 16px; }
+  .list-entry.bottom { margin: 18px 0 0; }
+  .detail-entry { margin-top: 14px; padding: 14px 16px; font-size: 14.5px; }
+  .card-view { display: none; }
+  .card-view.open { display: block; }
+  .card-head { font-family: 'Outfit', 'Pretendard', sans-serif; font-size: 21px; font-weight: 600; letter-spacing: 0.18em; margin: 2px 0 6px; }
+  .card-sub { font-size: 13px; color: var(--ink-soft); margin: 0 0 16px; }
+  .preview-frame { background: var(--bg-sub); border: 1px solid var(--line); border-radius: 20px; padding: 12px; box-shadow: var(--shadow); }
+  .preview-frame canvas { display: block; width: 100%; height: auto; border-radius: 12px; }
+  @media (min-width: 600px) { .preview-frame canvas { width: auto; max-height: 620px; margin: 0 auto; } }
+  .save-btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; margin: 14px 0 6px; padding: 15px 18px; border-radius: 999px; background: var(--ink); color: var(--bg); font-size: 15px; font-weight: 600; text-decoration: none; }
+  .save-btn:active { transform: scale(0.985); }
+  .save-hint { text-align: center; font-size: 12px; color: var(--ink-muted); margin: 0 0 20px; }
+  .card-form { background: var(--bg-card); border: 1px solid var(--line); border-radius: 18px; padding: 4px 15px 16px; box-shadow: var(--shadow); }
+  .field-label { display: block; font-size: 12px; font-weight: 700; letter-spacing: 0.05em; color: var(--ink-soft); margin: 14px 2px 6px; }
+  .field-label .memo-count { float: right; font-weight: 500; letter-spacing: 0; color: var(--ink-muted); }
+  .card-field { width: 100%; padding: 11px 13px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); font-size: 14px; font-family: inherit; outline: none; }
+  .card-field:focus { border-color: var(--ink-muted); }
+  textarea.card-field { resize: none; min-height: 64px; line-height: 1.55; }
+  .field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .theme-row { display: flex; align-items: center; justify-content: space-between; margin-top: 18px; }
+  .theme-label { font-size: 12px; font-weight: 700; letter-spacing: 0.05em; color: var(--ink-soft); }
+  .theme-switch { display: flex; gap: 2px; background: var(--bg-sub); border: 1px solid var(--line); border-radius: 999px; padding: 3px; }
+  .theme-switch button { border: none; background: none; color: var(--ink-soft); font-family: inherit; font-size: 13px; padding: 7px 15px; border-radius: 999px; cursor: pointer; }
+  .theme-switch button.active { background: var(--ink); color: var(--bg); font-weight: 600; }
 </style>
 </head>
 <body>
@@ -113,6 +143,7 @@
     </header>
 
     <main id="listView" class="list-view">
+      <button class="card-entry list-entry" id="listCardBtn" type="button"><span class="entry-glyph">▦</span> 오늘의 기록카드 만들기</button>
       <div class="controls">
         <div class="search-box">
           <span class="search-icon">🔍</span>
@@ -123,11 +154,51 @@
 
       <div id="albumGrid" class="grid"></div>
       <div id="emptyMsg" class="empty" style="display:none;">조건에 맞는 앨범이 없어요.</div>
+      <button class="card-entry list-entry bottom" id="listCardBtnBottom" type="button"><span class="entry-glyph">▦</span> 오늘의 기록카드 만들기</button>
     </main>
 
     <section id="detailView" class="detail-view">
       <button class="back-btn" id="backBtn">← 전체 앨범으로</button>
       <div id="detailContent"></div>
+    </section>
+
+    <section id="cardView" class="card-view">
+      <button class="back-btn" id="cardBackBtn">← 돌아가기</button>
+      <h2 class="card-head">MOMENT ARCHIVE</h2>
+      <p class="card-sub">오늘 들은 앨범과 한 줄 감상을 카드로 남겨 보세요.</p>
+
+      <div class="preview-frame">
+        <canvas id="cardCanvas" width="1080" height="1920"></canvas>
+      </div>
+      <a class="save-btn" id="cardSaveBtn" href="#">이미지로 저장하기</a>
+      <p class="save-hint" id="cardSaveHint">인스타 스토리 크기(1080×1920) PNG로 저장돼요.</p>
+
+      <div class="card-form">
+        <label class="field-label" for="cardAlbum">앨범</label>
+        <select class="card-field" id="cardAlbum"></select>
+
+        <label class="field-label" for="cardMemo">한 줄 감상 (선택) <span class="memo-count" id="cardMemoCount">0/60</span></label>
+        <textarea class="card-field" id="cardMemo" rows="2" maxlength="60" placeholder="오늘 이 앨범을 들으며 든 생각을 한 줄로"></textarea>
+
+        <div class="field-grid">
+          <div>
+            <label class="field-label" for="cardNick">닉네임 (선택)</label>
+            <input class="card-field" id="cardNick" type="text" maxlength="12" placeholder="이름 또는 이니셜">
+          </div>
+          <div>
+            <label class="field-label" for="cardDate">날짜</label>
+            <input class="card-field" id="cardDate" type="date">
+          </div>
+        </div>
+
+        <div class="theme-row">
+          <span class="theme-label">카드 톤</span>
+          <div class="theme-switch" id="cardTheme">
+            <button type="button" data-theme="light" class="active">라이트</button>
+            <button type="button" data-theme="dark">다크</button>
+          </div>
+        </div>
+      </div>
     </section>
 
     <footer class="footer">
@@ -13175,6 +13246,7 @@ function openDetail(id) {
         <strong>✦ 시그니처 페어링 · ${album.pairing}</strong><br>
         ${album.pairingNote}
       </div>` : ""}
+      <button class="card-entry detail-entry" id="detailCardBtn" type="button"><span class="entry-glyph">▦</span> 이 앨범으로 기록카드 만들기</button>
     </div>
 
     <div class="tracks-section">
@@ -13185,6 +13257,9 @@ function openDetail(id) {
       ${sidesHtml}
     </div>
   `;
+
+  const detailCardBtn = document.getElementById("detailCardBtn");
+  if (detailCardBtn) detailCardBtn.addEventListener("click", () => openCard(album.id, "detail"));
 
   detailContent.querySelectorAll(".track-btn").forEach(btn => {
     btn.addEventListener("click", () => {
@@ -13220,6 +13295,370 @@ chipsEl.addEventListener("click", (e) => {
 
 renderChips();
 renderList();
+
+/* ================= MOMENT ARCHIVE · 기록카드 ================= */
+const CARD_W = 1080, CARD_H = 1920;
+const cardCanvas = document.getElementById("cardCanvas");
+const cctx = cardCanvas.getContext("2d");
+const cardView = document.getElementById("cardView");
+const cardAlbumSel = document.getElementById("cardAlbum");
+const cardMemoEl = document.getElementById("cardMemo");
+const cardNickEl = document.getElementById("cardNick");
+const cardDateEl = document.getElementById("cardDate");
+const cardSaveBtn = document.getElementById("cardSaveBtn");
+const cardMemoCount = document.getElementById("cardMemoCount");
+
+const CARD_THEMES = {
+  light: { bg: "#F5F6F7", panel: "#FFFFFF", ink: "#111111", soft: "#6B7280", muted: "#9CA3AF", line: "#E6E8EB", logo: "#111111" },
+  dark: { bg: "#101112", panel: "#17181A", ink: "#F3F4F6", soft: "#A1A7B0", muted: "#6B7280", line: "#2B2D31", logo: "#F3F4F6" }
+};
+const CARD_KR = "Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif";
+const CARD_LATIN = "Outfit, 'Helvetica Neue', Arial, sans-serif";
+
+let cardAlbumId = ALBUMS[0].id;
+let cardTheme = "light";
+let cardReturnTo = "list";
+let cardRenderSeq = 0;
+let cardTimer = null;
+let cardObjectUrl = null;
+let cardFontsReady = null;
+
+// 페이지와 같은 폴더의 이미지를 그대로 불러온다(같은 오리진) → canvas가 오염되지 않아 PNG로 저장할 수 있다.
+const cardImages = {};
+function cardImage(src) {
+  if (!cardImages[src]) {
+    cardImages[src] = new Promise((resolve, reject) => {
+      const im = new Image();
+      im.onload = () => resolve(im);
+      im.onerror = () => reject(new Error(src));
+      im.src = src;
+    });
+  }
+  return cardImages[src];
+}
+function cardFonts() {
+  if (!cardFontsReady) {
+    cardFontsReady = (async () => {
+      try { await document.fonts.load("600 54px Outfit"); } catch (e) {}
+      try { await document.fonts.load("400 30px Outfit"); } catch (e) {}
+    })();
+  }
+  return cardFontsReady;
+}
+function hasHangul(s) {
+  for (let i = 0; i < s.length; i++) {
+    const c = s.charCodeAt(i);
+    if (c >= 0x3131 && c <= 0xD7A3) return true;
+  }
+  return false;
+}
+function cardFont(ctx, weight, size, sample) {
+  ctx.font = weight + " " + size + "px " + (hasHangul(sample || "") ? CARD_KR : CARD_LATIN);
+}
+function cardRound(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  if (ctx.roundRect) { ctx.roundRect(x, y, w, h, r); return; }
+  ctx.moveTo(x + r, y);
+  ctx.lineTo(x + w - r, y);
+  ctx.arcTo(x + w, y, x + w, y + r, r);
+  ctx.lineTo(x + w, y + h - r);
+  ctx.arcTo(x + w, y + h, x + w - r, y + h, r);
+  ctx.lineTo(x + r, y + h);
+  ctx.arcTo(x, y + h, x, y + h - r, r);
+  ctx.lineTo(x, y + r);
+  ctx.arcTo(x, y, x + r, y, r);
+  ctx.closePath();
+}
+function cardTrackedWidth(ctx, text, gap) {
+  let w = 0;
+  Array.from(text).forEach(ch => { w += ctx.measureText(ch).width + gap; });
+  return w - gap;
+}
+function cardFillTracked(ctx, text, cx, y, gap) {
+  const align = ctx.textAlign;
+  ctx.textAlign = "left";
+  let x = cx - cardTrackedWidth(ctx, text, gap) / 2;
+  Array.from(text).forEach(ch => {
+    ctx.fillText(ch, x, y);
+    x += ctx.measureText(ch).width + gap;
+  });
+  ctx.textAlign = align;
+}
+function cardWrap(ctx, text, maxWidth, maxLines) {
+  const words = text.replace(/
+/g, " ").split(" ").filter(Boolean);
+  const lines = [];
+  let line = "";
+  words.forEach(word => {
+    if (!line) { line = word; return; }
+    if (ctx.measureText(line + " " + word).width <= maxWidth) { line += " " + word; return; }
+    lines.push(line);
+    line = word;
+  });
+  if (line) lines.push(line);
+  const out = [];
+  lines.forEach(l => {
+    if (ctx.measureText(l).width <= maxWidth) { out.push(l); return; }
+    let chunk = "";
+    Array.from(l).forEach(ch => {
+      if (chunk && ctx.measureText(chunk + ch).width > maxWidth) { out.push(chunk); chunk = ch; }
+      else chunk += ch;
+    });
+    if (chunk) out.push(chunk);
+  });
+  if (out.length > maxLines) {
+    const kept = out.slice(0, maxLines);
+    let last = kept[maxLines - 1];
+    while (last.length > 1 && ctx.measureText(last + "…").width > maxWidth) last = last.slice(0, -1);
+    kept[maxLines - 1] = last + "…";
+    return kept;
+  }
+  return out;
+}
+function cardTinted(img, color) {
+  const w = Math.round(img.width), h = Math.round(img.height);
+  const off = document.createElement("canvas");
+  off.width = w; off.height = h;
+  const octx = off.getContext("2d");
+  octx.drawImage(img, 0, 0, w, h);
+  octx.globalCompositeOperation = "source-in";
+  octx.fillStyle = color;
+  octx.fillRect(0, 0, w, h);
+  return off;
+}
+function cardDateText() {
+  const parts = (cardDateEl.value || "").split("-");
+  if (parts.length !== 3) return "";
+  return parts[0] + "." + parts[1] + "." + parts[2];
+}
+function cardFit(ctx, text, maxWidth, maxLines, sizes, weight) {
+  for (let i = 0; i < sizes.length; i++) {
+    cardFont(ctx, weight, sizes[i], text);
+    const lines = cardWrap(ctx, text, maxWidth, 99);
+    if (lines.length <= maxLines) return { size: sizes[i], lines: lines };
+  }
+  const size = sizes[sizes.length - 1];
+  cardFont(ctx, weight, size, text);
+  return { size: size, lines: cardWrap(ctx, text, maxWidth, maxLines) };
+}
+
+async function renderCard() {
+  const seq = ++cardRenderSeq;
+  const album = ALBUMS.find(a => a.id === cardAlbumId) || ALBUMS[0];
+  const th = CARD_THEMES[cardTheme];
+  const memo = (cardMemoEl.value || "").trim();
+  const nick = (cardNickEl.value || "").trim();
+  const dateTxt = cardDateText();
+
+  await cardFonts();
+  let coverImg = null, logoImg = null;
+  try { coverImg = await cardImage(album.sprite !== undefined ? "covers-sprite.jpg" : album.cover); } catch (e) {}
+  try { logoImg = await cardImage("wsa-logo.png"); } catch (e) {}
+  if (seq !== cardRenderSeq) return;   // 더 새로운 미리보기가 시작됐으면 이 결과는 버린다.
+
+  const ctx = cctx;
+  const W = CARD_W, H = CARD_H;
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = th.bg;
+  ctx.fillRect(0, 0, W, H);
+
+  const M = 60;
+  cardRound(ctx, M, M, W - 2 * M, H - 2 * M, 44);
+  ctx.fillStyle = th.panel;
+  ctx.fill();
+  ctx.strokeStyle = th.line;
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  // ---- 상단: we sweets archive · MOMENT ARCHIVE · 날짜
+  const logoW = 320;
+  let topY = 232;
+  if (logoImg) {
+    const logoH = logoW * logoImg.height / logoImg.width;
+    ctx.drawImage(cardTinted(logoImg, th.logo), (W - logoW) / 2, topY, logoW, logoH);
+    topY += logoH + 58;
+  }
+  ctx.fillStyle = th.ink;
+  ctx.font = "600 54px " + CARD_LATIN;
+  cardFillTracked(ctx, "MOMENT ARCHIVE", W / 2, topY, 13);
+  topY += 50;
+  if (dateTxt) {
+    ctx.fillStyle = th.soft;
+    ctx.font = "400 30px " + CARD_LATIN;
+    cardFillTracked(ctx, dateTxt, W / 2, topY, 5);
+  }
+
+  // ---- 중앙: 정사각 커버 + 앨범 제목 + 아티스트
+  const titleFit = cardFit(ctx, album.title, 820, 2, [48, 42, 38, 34, 30], 600);
+  const artistFit = cardFit(ctx, album.artist, 820, 1, [28, 25, 22], 400);
+  const titleH = Math.round(titleFit.size * 1.28);
+  const artistH = Math.round(artistFit.size * 1.4);
+  let memoFit = { size: 34, lines: [] };
+  if (memo) memoFit = cardFit(ctx, "“" + memo + "”", 760, 3, [34, 31, 28], 400);
+  const memoH = Math.round(memoFit.size * 1.5);
+  const nickH = 32;
+
+  const coverSize = 620;
+  const blockH = coverSize + 74 + titleFit.lines.length * titleH + 14 + artistFit.lines.length * artistH
+    + (memoFit.lines.length ? 58 + memoFit.lines.length * memoH : 0)
+    + (memoFit.lines.length && nick ? 16 + nickH : 0);
+  const areaTop = 520, areaBottom = 1732;
+  const coverY = areaTop + Math.max(0, (areaBottom - areaTop - blockH) / 2);
+  const coverX = (W - coverSize) / 2;
+
+  ctx.save();
+  ctx.shadowColor = cardTheme === "light" ? "rgba(17,17,17,0.12)" : "rgba(0,0,0,0.6)";
+  ctx.shadowBlur = 34;
+  ctx.shadowOffsetY = 16;
+  cardRound(ctx, coverX, coverY, coverSize, coverSize, 8);
+  ctx.fillStyle = th.panel;
+  ctx.fill();
+  ctx.restore();
+
+  ctx.save();
+  cardRound(ctx, coverX, coverY, coverSize, coverSize, 8);
+  ctx.clip();
+  if (coverImg) {
+    if (album.sprite !== undefined) {
+      // 7×4 스프라이트에서 해당 칸만큼 잘라 그린다.
+      const cw = coverImg.width / SPRITE_COLS;
+      const chh = coverImg.height / SPRITE_ROWS;
+      const col = album.sprite % SPRITE_COLS;
+      const row = Math.floor(album.sprite / SPRITE_COLS);
+      ctx.drawImage(coverImg, col * cw, row * chh, cw, chh, coverX, coverY, coverSize, coverSize);
+    } else {
+      const s = Math.min(coverImg.width, coverImg.height);
+      ctx.drawImage(coverImg, (coverImg.width - s) / 2, (coverImg.height - s) / 2, s, s, coverX, coverY, coverSize, coverSize);
+    }
+  } else {
+    ctx.fillStyle = th.line;
+    ctx.fillRect(coverX, coverY, coverSize, coverSize);
+  }
+  ctx.restore();
+
+  cardRound(ctx, coverX + 1, coverY + 1, coverSize - 2, coverSize - 2, 8);
+  ctx.strokeStyle = th.line;
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  let cursorY = coverY + coverSize + 74;
+  ctx.fillStyle = th.ink;
+  cardFont(ctx, 600, titleFit.size, album.title);
+  titleFit.lines.forEach((line, i) => {
+    ctx.fillText(line, W / 2, cursorY + titleH * i + titleH / 2);
+  });
+  cursorY += titleFit.lines.length * titleH + 14;
+
+  ctx.fillStyle = th.soft;
+  cardFont(ctx, 400, artistFit.size, album.artist);
+  artistFit.lines.forEach((line, i) => {
+    ctx.fillText(line, W / 2, cursorY + artistH * i + artistH / 2);
+  });
+  cursorY += artistFit.lines.length * artistH;
+
+  // ---- 하단: 손님 한 줄 감상(있을 때만) + 닉네임
+  if (memoFit.lines.length) {
+    cursorY += 58;
+    ctx.fillStyle = th.ink;
+    cardFont(ctx, 400, memoFit.size, memo);
+    memoFit.lines.forEach((line, i) => {
+      ctx.fillText(line, W / 2, cursorY + memoH * i + memoH / 2);
+    });
+    cursorY += memoFit.lines.length * memoH;
+    if (nick) {
+      ctx.fillStyle = th.muted;
+      cardFont(ctx, 400, 26, nick);
+      ctx.fillText("— " + nick, W / 2, cursorY + 16 + nickH / 2);
+    }
+  }
+
+  updateCardDownload();
+}
+
+function updateCardDownload() {
+  const name = "MOMENT-ARCHIVE-" + (cardDateText() || "card") + ".png";
+  cardSaveBtn.setAttribute("download", name);
+  const seq = cardRenderSeq;
+  const use = (url) => {
+    if (seq !== cardRenderSeq) return;
+    if (cardObjectUrl) URL.revokeObjectURL(cardObjectUrl);
+    cardObjectUrl = url;
+    cardSaveBtn.href = url;
+    cardSaveBtn.classList.add("ready");
+  };
+  if (cardCanvas.toBlob) {
+    cardCanvas.toBlob((blob) => {
+      if (!blob) return;
+      use(URL.createObjectURL(blob));
+    }, "image/png");
+  } else {
+    use(cardCanvas.toDataURL("image/png"));
+  }
+}
+
+function openCard(id, from) {
+  if (id && ALBUMS.some(a => a.id === id)) cardAlbumId = id;
+  cardReturnTo = from || "list";
+  cardAlbumSel.value = cardAlbumId;
+  cardView.classList.add("open");
+  if (cardReturnTo === "detail") detailView.classList.remove("open");
+  else listView.classList.add("hidden");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  renderCard();
+}
+function closeCard() {
+  cardView.classList.remove("open");
+  if (cardReturnTo === "detail") detailView.classList.add("open");
+  else listView.classList.remove("hidden");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+ALBUMS.forEach(a => {
+  const opt = document.createElement("option");
+  opt.value = a.id;
+  opt.textContent = a.title + " — " + a.artist;
+  cardAlbumSel.appendChild(opt);
+});
+cardAlbumSel.value = cardAlbumId;
+(function () {
+  const d = new Date();
+  const p = n => String(n).padStart(2, "0");
+  cardDateEl.value = d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
+})();
+
+cardAlbumSel.addEventListener("change", () => {
+  cardAlbumId = cardAlbumSel.value;
+  renderCard();
+});
+cardMemoEl.addEventListener("input", () => {
+  cardMemoCount.textContent = cardMemoEl.value.length + "/60";
+  clearTimeout(cardTimer);
+  cardTimer = setTimeout(renderCard, 140);
+});
+cardNickEl.addEventListener("input", () => {
+  clearTimeout(cardTimer);
+  cardTimer = setTimeout(renderCard, 140);
+});
+cardDateEl.addEventListener("change", renderCard);
+document.querySelectorAll("#cardTheme button").forEach(btn => {
+  btn.addEventListener("click", () => {
+    cardTheme = btn.dataset.theme;
+    document.querySelectorAll("#cardTheme button").forEach(b => b.classList.toggle("active", b === btn));
+    renderCard();
+  });
+});
+cardSaveBtn.addEventListener("click", (e) => {
+  if (!cardSaveBtn.classList.contains("ready")) {
+    e.preventDefault();
+    renderCard();
+  }
+});
+document.getElementById("listCardBtn").addEventListener("click", () => openCard(null, "list"));
+document.getElementById("listCardBtnBottom").addEventListener("click", () => openCard(null, "list"));
+document.getElementById("cardBackBtn").addEventListener("click", closeCard);
 </script>
 </body>
 </html>

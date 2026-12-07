@@ -13353,7 +13353,8 @@ function hasHangul(s) {
   return false;
 }
 function cardFont(ctx, weight, size, sample) {
-  ctx.font = weight + " " + size + "px " + (hasHangul(sample || "") ? CARD_KR : CARD_LATIN);
+  // 앨범 정보(제목·아티스트·감상)는 한 가지 서체로 통일한다. Outfit은 상단 워드마크와 날짜에만 쓴다.
+  ctx.font = weight + " " + size + "px " + CARD_KR;
 }
 function cardRound(ctx, x, y, w, h, r) {
   ctx.beginPath();

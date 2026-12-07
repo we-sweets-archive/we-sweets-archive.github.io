@@ -115,8 +115,9 @@
   .card-head { font-family: 'Outfit', 'Pretendard', sans-serif; font-size: 21px; font-weight: 600; letter-spacing: 0.18em; margin: 2px 0 6px; }
   .card-sub { font-size: 13px; color: var(--ink-soft); margin: 0 0 16px; }
   .preview-frame { background: var(--bg-sub); border: 1px solid var(--line); border-radius: 20px; padding: 12px; box-shadow: var(--shadow); }
-  .preview-frame canvas { display: block; width: 100%; height: auto; border-radius: 12px; }
-  @media (min-width: 600px) { .preview-frame canvas { width: auto; max-height: 620px; margin: 0 auto; } }
+  .preview-frame img { display: block; width: 100%; height: auto; border-radius: 12px; }
+  .preview-frame img:not([src]) { min-height: 240px; }
+  @media (min-width: 600px) { .preview-frame img { width: auto; max-height: 620px; margin: 0 auto; } }
   .save-btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; margin: 14px 0 6px; padding: 15px 18px; border-radius: 999px; background: var(--ink); color: var(--bg); font-size: 15px; font-weight: 600; text-decoration: none; }
   .save-btn:active { transform: scale(0.985); }
   .save-hint { text-align: center; font-size: 12px; color: var(--ink-muted); margin: 0 0 20px; }
@@ -168,7 +169,8 @@
       <p class="card-sub">오늘 들은 앨범과 한 줄 감상을 카드로 남겨 보세요.</p>
 
       <div class="preview-frame">
-        <canvas id="cardCanvas" width="1080" height="1920" role="img" aria-label="기록카드 미리보기"></canvas>
+        <canvas id="cardCanvas" width="1080" height="1920" hidden></canvas>
+        <img id="cardPreviewImg" alt="기록카드 미리보기">
       </div>
       <a class="save-btn" id="cardSaveBtn" href="#">이미지로 저장하기</a>
       <p class="save-hint" id="cardSaveHint">인스타 스토리 크기(1080×1920) PNG로 저장돼요.</p>
@@ -13300,6 +13302,7 @@ renderList();
 const CARD_W = 1080, CARD_H = 1920;
 const cardCanvas = document.getElementById("cardCanvas");
 const cctx = cardCanvas.getContext("2d");
+const cardPreviewImg = document.getElementById("cardPreviewImg");
 const cardView = document.getElementById("cardView");
 const cardAlbumSel = document.getElementById("cardAlbum");
 const cardMemoEl = document.getElementById("cardMemo");
@@ -13588,6 +13591,8 @@ function updateCardDownload() {
     cardObjectUrl = url;
     cardSaveBtn.href = url;
     cardSaveBtn.classList.add("ready");
+    // 만든 PNG를 실제 이미지로도 보여 준다. 아이폰에서는 길게 눌러 사진에 바로 저장할 수 있다.
+    cardPreviewImg.src = url;
   };
   if (cardCanvas.toBlob) {
     cardCanvas.toBlob((blob) => {

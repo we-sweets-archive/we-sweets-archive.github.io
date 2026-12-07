@@ -34,6 +34,7 @@
   }
   .wrap { max-width: 840px; margin: 0 auto; padding: 22px 18px calc(36px + env(safe-area-inset-bottom)); }
   .brand { text-align: center; padding: 10px 0 18px; border-bottom: 1px solid var(--line); }
+  .brand-logo { width: min(280px, 64vw); aspect-ratio: 900 / 111; margin: 2px auto 10px; background-color: var(--ink); -webkit-mask: url('wsa-logo.png') no-repeat center / contain; mask: url('wsa-logo.png') no-repeat center / contain; }
   .brand-kicker { font-family: 'Barlow Condensed', 'Pretendard', sans-serif; font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
   .brand-title { font-family: 'Hahmlet', serif; font-size: 25px; font-weight: 600; margin: 4px 0 6px; letter-spacing: -0.02em; }
   .brand-sub { font-size: 13px; color: var(--ink-soft); margin: 0; }
@@ -104,8 +105,8 @@
 <body>
   <div class="wrap">
     <header class="brand">
-      <div class="brand-kicker">WE SWEETS ARCHIVE · VINYL GUIDE</div>
-      <h1 class="brand-title">오늘의 바이닐 아카이브</h1>
+      <div class="brand-logo" role="img" aria-label="we sweets archive"></div>
+      <h1 class="brand-title">FROM OUR ARCHIVE — VINYL</h1>
       <p class="brand-sub">앨범을 누르면 소개 글과 수록곡, 가사 링크까지 볼 수 있어요 · ✦ 표시된 앨범은 시그니처 페어링이 있어요</p>
     </header>
 

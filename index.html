@@ -1,0 +1,4041 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>위스위츠 LP 아카이브</title>
+<style>
+  :root {
+    --bg: #F6F1E9;
+    --bg-card: #FFFDF9;
+    --bg-sub: #EFE8DC;
+    --ink: #241C17;
+    --ink-soft: #6C5D53;
+    --ink-muted: #9C8D82;
+    --accent: #9E5B3A;
+    --accent-soft: rgba(158, 91, 58, 0.12);
+    --line: rgba(36, 28, 23, 0.10);
+    --shadow: 0 10px 28px rgba(36, 28, 23, 0.08);
+    --radius: 16px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161210; --bg-card: #211B17; --bg-sub: #2B231E;
+      --ink: #F2EBE1; --ink-soft: #C2B5A8; --ink-muted: #877A70;
+      --accent: #D68C66; --accent-soft: rgba(214, 140, 102, 0.16);
+      --line: rgba(242, 235, 225, 0.10); --shadow: 0 12px 30px rgba(0,0,0,0.40);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0; background: var(--bg); color: var(--ink);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.55; -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 840px; margin: 0 auto; padding: 22px 18px calc(36px + env(safe-area-inset-bottom)); }
+  .brand { text-align: center; padding: 10px 0 18px; border-bottom: 1px solid var(--line); }
+  .brand-kicker { font-family: 'Barlow Condensed', 'Pretendard', sans-serif; font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+  .brand-title { font-family: 'Hahmlet', serif; font-size: 25px; font-weight: 600; margin: 4px 0 6px; letter-spacing: -0.02em; }
+  .brand-sub { font-size: 13px; color: var(--ink-soft); margin: 0; }
+  .controls { margin: 16px 0 18px; display: flex; flex-direction: column; gap: 10px; }
+  .search-box { position: relative; }
+  .search-input { width: 100%; padding: 11px 14px 11px 38px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg-card); color: var(--ink); font-size: 14px; font-family: inherit; outline: none; }
+  .search-input::placeholder { color: var(--ink-muted); }
+  .search-icon { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--ink-muted); font-size: 14px; pointer-events: none; }
+  .chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; min-width: 0; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip { flex: 0 0 auto; padding: 6px 13px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg-card); color: var(--ink-soft); font-size: 13px; font-family: inherit; cursor: pointer; transition: all 0.15s ease; }
+  .chip.active { background: var(--ink); color: var(--bg); border-color: var(--ink); font-weight: 600; }
+  .grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+  @media (min-width: 600px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .album-card { background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; display: flex; gap: 14px; align-items: center; cursor: pointer; box-shadow: var(--shadow); transition: transform 0.15s ease; text-align: left; width: 100%; color: inherit; font-family: inherit; }
+  .album-card:active { transform: scale(0.985); }
+  .cover-wrap { position: relative; width: 88px; height: 88px; flex: 0 0 88px; }
+  .vinyl-peek { position: absolute; right: -10px; top: 6px; width: 76px; height: 76px; border-radius: 50%; background: radial-gradient(circle at center, #B98B68 0 11px, #1B1816 12px 15px, #2A2522 16px 34px, #161412 35px 100%); box-shadow: 0 4px 10px rgba(0,0,0,0.22); }
+  .cover-img { position: relative; z-index: 2; width: 88px; height: 88px; border-radius: 10px; object-fit: cover; display: block; box-shadow: 0 4px 12px rgba(0,0,0,0.18); }
+  .card-info { min-width: 0; flex: 1; padding-left: 6px; }
+  .card-tag { display: inline-block; font-size: 11px; font-weight: 600; color: var(--accent); background: var(--accent-soft); padding: 2px 8px; border-radius: 999px; margin-bottom: 5px; }
+  .card-title { font-family: 'Hahmlet', serif; font-size: 16px; font-weight: 600; margin: 0 0 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .card-artist { font-size: 13px; color: var(--ink-soft); margin: 0 0 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .card-pairing { font-size: 12px; color: var(--ink-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .empty { text-align: center; padding: 40px 16px; color: var(--ink-muted); font-size: 14px; }
+  .detail-view { display: none; }
+  .detail-view.open { display: block; }
+  .list-view.hidden { display: none; }
+  .back-btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg-card); color: var(--ink); font-size: 13px; font-family: inherit; cursor: pointer; margin-bottom: 16px; }
+  .hero { background: var(--bg-card); border: 1px solid var(--line); border-radius: 20px; padding: 18px; box-shadow: var(--shadow); }
+  .hero-top { display: flex; gap: 16px; align-items: center; margin-bottom: 16px; }
+  .hero-cover { width: 108px; height: 108px; border-radius: 12px; object-fit: cover; flex: 0 0 108px; box-shadow: 0 8px 20px rgba(0,0,0,0.18); }
+  .hero-meta { min-width: 0; flex: 1; }
+  .hero-kicker { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 4px; }
+  .hero-title { font-family: 'Hahmlet', serif; font-size: 20px; font-weight: 600; margin: 0 0 4px; line-height: 1.3; }
+  .hero-artist { font-size: 14px; color: var(--ink-soft); margin: 0 0 6px; }
+  .hero-year { font-size: 12px; color: var(--ink-muted); }
+  .note-box { background: var(--bg-sub); border-radius: 14px; padding: 14px 15px; font-size: 14px; color: var(--ink); margin-bottom: 12px; }
+  .note-label { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 6px; }
+  .pairing-box { border: 1px dashed var(--accent); background: var(--accent-soft); border-radius: 14px; padding: 12px 14px; font-size: 13.5px; }
+  .pairing-box strong { color: var(--accent); }
+  .tracks-section { margin-top: 18px; }
+  .section-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; padding: 0 2px; gap: 8px; }
+  .section-title { font-family: 'Hahmlet', serif; font-size: 16px; font-weight: 600; margin: 0; }
+  .section-hint { font-size: 12px; color: var(--ink-muted); }
+  .side-label { font-family: 'Barlow Condensed', sans-serif; font-size: 12px; letter-spacing: 0.16em; color: var(--ink-muted); margin: 14px 4px 6px; font-weight: 600; }
+  .track-list { display: flex; flex-direction: column; gap: 8px; }
+  .track-item { background: var(--bg-card); border: 1px solid var(--line); border-radius: 13px; overflow: hidden; }
+  .track-btn { width: 100%; background: none; border: none; padding: 12px 14px; display: flex; align-items: center; gap: 10px; color: inherit; font-family: inherit; text-align: left; cursor: pointer; }
+  .track-num { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--ink-muted); width: 20px; flex: 0 0 20px; }
+  .track-name { flex: 1; font-size: 14.5px; font-weight: 500; min-width: 0; }
+  .track-badge { font-size: 11px; padding: 2px 7px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-weight: 600; flex: 0 0 auto; }
+  .track-arrow { font-size: 12px; color: var(--ink-muted); transition: transform 0.2s ease; flex: 0 0 auto; }
+  .track-item.open .track-arrow { transform: rotate(180deg); }
+  .lyrics-panel { display: none; padding: 0 15px 15px 44px; border-top: 1px solid var(--line); background: var(--bg-sub); }
+  .track-item.open .lyrics-panel { display: block; }
+  .lyrics-text { white-space: pre-line; font-size: 13.5px; line-height: 1.75; color: var(--ink-soft); margin: 12px 0 0; }
+  .lyrics-empty { font-size: 13px; color: var(--ink-muted); margin: 12px 0 0; }
+  .footer { margin-top: 26px; padding-top: 16px; border-top: 1px solid var(--line); text-align: center; font-size: 12.5px; color: var(--ink-muted); }
+  .footer-link { display: inline-block; margin-top: 8px; padding: 8px 14px; border-radius: 999px; background: var(--bg-card); border: 1px solid var(--line); color: var(--accent); text-decoration: none; font-weight: 600; font-size: 13px; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="brand">
+      <div class="brand-kicker">WE SWEETS ARCHIVE · VINYL GUIDE</div>
+      <h1 class="brand-title">오늘의 바이닐 아카이브</h1>
+      <p class="brand-sub">앨범을 누르면 소개 글과 수록곡 가사를 볼 수 있어요 · ✦ 표시된 앨범은 시그니처 페어링이 있어요</p>
+    </header>
+
+    <main id="listView" class="list-view">
+      <div class="controls">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input id="searchInput" class="search-input" type="search" placeholder="가수, 앨범, 곡 제목으로 찾아보세요">
+        </div>
+        <div class="chips" id="filterChips"></div>
+      </div>
+
+      <div id="albumGrid" class="grid"></div>
+      <div id="emptyMsg" class="empty" style="display:none;">조건에 맞는 앨범이 없어요.</div>
+    </main>
+
+    <section id="detailView" class="detail-view">
+      <button class="back-btn" id="backBtn">← 전체 앨범으로</button>
+      <div id="detailContent"></div>
+    </section>
+
+    <footer class="footer">
+      <div>위스위츠 아카이브 · 동교동 LP & 수제 푸딩</div>
+    </footer>
+  </div>
+
+<script>
+const ALBUMS = [
+  {
+    "id": "cbw-1st",
+    "artist": "찰리빈웍스 (CHARLIE BEAN WORKS)",
+    "title": "찰리빈웍스!",
+    "subtitle": "1st Full Album · 2025",
+    "cover": "cbw1.png",
+    "tags": [
+      "indie"
+    ],
+    "tagLabel": "인디 록 · 빈티지 사운드",
+    "pairing": "커스터드 푸딩 + 아이스 아메리카노",
+    "pairingNote": "경쾌한 로큰롤에는 쫀득한 커스터드 푸딩 한 컵, 쌉쌀한 아메리카노로 마무리하면 딱 좋아요.",
+    "intro": "‘대충 환상의 아날로그 사운드!’ 중학교 시절 퀸의 음악으로 시작된 여정을 혼자만의 연주와 동료들의 목소리로 꾹꾹 눌러 담은 찰리빈웍스의 첫 정규 바이닐입니다. 빈티지한 브라스와 기타 리프, 땀 냄새 나는 진솔한 가사가 매장 스피커를 가득 채웁니다.",
+    "sides": [
+      {
+        "name": "SIDE A",
+        "tracks": [
+          {
+            "no": "01",
+            "title": "FAST",
+            "badge": "타이틀",
+            "lyrics": "오늘도 멈추지 않고 달리는 청춘의 리듬.\n(전체 가사는 요청 시 바로 채워 넣을 수 있어요)"
+          },
+          {
+            "no": "02",
+            "title": "C'MON!",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "03",
+            "title": "FLOWS",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "04",
+            "title": "SSE! SSE! SSE!",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "05",
+            "title": "발버둥",
+            "badge": "가사",
+            "lyrics": "당신 마음에 들고파 헤매었어요\n길을 잃고 또 넘어져 피가 나도요\n내 마음은 내 인생은 깊은 대서양 큰\n쓰레기 섬 같아요\n\n당신 눈가에 띄고파 머물렀어요\n나눌 사랑이 남으면 날 기억해줘요\n내 마음에 내 인생에 새겨진 건\n당신 하나만 있어요\n\n언젠가 내 발버둥을 보신다면\n스며들게 해주세요\n함께 있게 해주세요\n그럼에도 사는 날 다 끝나서라도 괜찮으시면\n스며들게 해주세요\n함께 있게 해주세요\n영원히"
+          }
+        ]
+      },
+      {
+        "name": "SIDE B",
+        "tracks": [
+          {
+            "no": "06",
+            "title": "Mr. Miles",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "07",
+            "title": "우리 사랑은!",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "08",
+            "title": "KEEP LOVE GROWING IN US",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "09",
+            "title": "花樣年華 (화양연화)",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "10",
+            "title": "사랑하는 나의",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "11",
+            "title": "찰리빈웍스!",
+            "badge": "",
+            "lyrics": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cbw-selected",
+    "artist": "찰리빈웍스 (CHARLIE BEAN WORKS)",
+    "title": "Selected Works",
+    "subtitle": "LP Edition · 2026",
+    "cover": "cbw2.png",
+    "tags": [
+      "indie",
+      "night"
+    ],
+    "tagLabel": "밤·감성 · 서정적 록",
+    "pairing": "",
+    "pairingNote": "",
+    "intro": "찰리빈웍스의 초기·주요 작업들 중 아날로그 LP 질감으로 다시 듣고 싶은 12곡을 고른 셀렉션 음반입니다. ‘Purpose’로 문을 열어 ‘유목민’, ‘FINE RAIN’, 마지막 곡 ‘Tale’까지 한 편의 짧은 영화처럼 흘러갑니다.",
+    "sides": [
+      {
+        "name": "SIDE A",
+        "tracks": [
+          {
+            "no": "01",
+            "title": "Purpose",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "02",
+            "title": "유목민",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "03",
+            "title": "충견",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "04",
+            "title": "FINE RAIN",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "05",
+            "title": "그때도 나",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "06",
+            "title": "FAREWELL",
+            "badge": "",
+            "lyrics": ""
+          }
+        ]
+      },
+      {
+        "name": "SIDE B",
+        "tracks": [
+          {
+            "no": "07",
+            "title": "TILL THAT DAY",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "08",
+            "title": "사랑과 평안",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "09",
+            "title": "우리 사랑은 V",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "10",
+            "title": "서로 사랑하는 마음",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "11",
+            "title": "SPRING",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "12",
+            "title": "Tale",
+            "badge": "",
+            "lyrics": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "blackskirts-201",
+    "artist": "검정치마 (The Black Skirts)",
+    "title": "201",
+    "subtitle": "1st Album · Red Vinyl",
+    "cover": "bs201.png",
+    "tags": [
+      "indie",
+      "night"
+    ],
+    "tagLabel": "시그니처 · 인디 명반",
+    "pairing": "초콜릿 무스 + 아메리카노",
+    "pairingNote": "어둑해지는 저녁, 진한 초콜릿 무스와 쌉싸름한 커피로 ‘좋아해줘’를 천천히.",
+    "intro": "한국 인디 록의 한 시대를 연 검정치마의 데뷔 앨범이자 명반 [201]. 선명한 붉은빛 바이닐에서 흘러나오는 ‘좋아해줘’, ‘Antifreeze’의 솔직하고 낭만적인 선율이 카페 공기를 단번에 바꿔 놓습니다.",
+    "sides": [
+      {
+        "name": "SIDE A",
+        "tracks": [
+          {
+            "no": "01",
+            "title": "좋아해줘",
+            "badge": "가사",
+            "lyrics": "날 좋아해줘 아무런 조건 없이\n니 엄마 아니 아빠보다 더\n서울 아니면 뉴욕에서도\n어제 막 찾아온 사춘기처럼\n\n내가 아플 땐 더욱 더 나근대는\n목소리로 속삭여야 해\n뜨거운 말로 내게 믿음을 줘\n그래도 내가 싫어진다면\n그건 아마 너의 잘못일 거야\n\n날 좋아해줘 월요일 아침에도\n내 옆에만 있어줄래 오빠\n날 잡아줘 날 감싸 안아줘\n니 피부 속으로 날 숨겨주겠니"
+          },
+          {
+            "no": "02",
+            "title": "Stand Still",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "03",
+            "title": "강아지",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "04",
+            "title": "상아",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "05",
+            "title": "Antifreeze",
+            "badge": "가사",
+            "lyrics": "우린 오래 전부터 어쩔 수 없는 거였어\n우주 속을 홀로 떠돌며 많이 외로워하다가\n어느 순간 태양과 달이 겹치게 될 때면\n모든 것을 이해할 수 있을 거야\n\n하늘에선 비만 내렸어 뼈 속까지 다 젖었어\n얼마 있다 비가 그쳤어 대신 눈이 내리더니\n영화서도 볼 수 없던 눈보라가 불 때\n너는 내가 처음 봤던 눈동자야"
+          }
+        ]
+      },
+      {
+        "name": "SIDE B",
+        "tracks": [
+          {
+            "no": "06",
+            "title": "Tangled",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "07",
+            "title": "Avant Garde Kim",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "08",
+            "title": "Le Fou Muet",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "09",
+            "title": "Dientes",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "10",
+            "title": "Kiss And Tell",
+            "badge": "",
+            "lyrics": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "blackskirts-2nd",
+    "artist": "검정치마 (The Black Skirts)",
+    "title": "Don't You Worry Baby (I'm Only Swimming)",
+    "subtitle": "2nd Album · 2011",
+    "cover": "bs2.jpg",
+    "tags": [
+      "indie",
+      "night"
+    ],
+    "tagLabel": "인디 록 · 2집",
+    "pairing": "",
+    "pairingNote": "",
+    "intro": "2010년 [201]로 인디씬을 뒤흔든 검정치마가 1년 만에 내놓은 2집. ‘이별노래’, ‘Love Shine’, ‘앵무새’까지, 더 느긋해지고 더 다정해진 조의 목소리가 흰 소매 위 검은 배 한 척처럼 담겨 있습니다.",
+    "sides": [
+      {
+        "name": "SIDE A",
+        "tracks": [
+          {
+            "no": "01",
+            "title": "이별노래",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "02",
+            "title": "무임승차",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "03",
+            "title": "Love Shine",
+            "badge": "타이틀",
+            "lyrics": ""
+          },
+          {
+            "no": "04",
+            "title": "외아들",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "05",
+            "title": "International Love Song",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "06",
+            "title": "날씨",
+            "badge": "",
+            "lyrics": ""
+          }
+        ]
+      },
+      {
+        "name": "SIDE B",
+        "tracks": [
+          {
+            "no": "07",
+            "title": "아침식사",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "08",
+            "title": "음악하는 여자",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "09",
+            "title": "젊은 우리 사랑",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "10",
+            "title": "Ariel",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "11",
+            "title": "기사도",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "12",
+            "title": "앵무새",
+            "badge": "",
+            "lyrics": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "silicagel-3rd",
+    "artist": "실리카겔 (Silica Gel)",
+    "title": "BALLAD OF YOU",
+    "subtitle": "3rd Album · 2026",
+    "cover": "sg3.jpg",
+    "tags": [
+      "indie"
+    ],
+    "tagLabel": "실험 록 · 3집",
+    "pairing": "",
+    "pairingNote": "",
+    "intro": "2집 ‘POWER ANDRE 99’ 이후 3년 만에 나온 실리카겔의 정규 3집. 통일신라 전설의 피리에서 이름을 딴 타이틀곡 ‘만파식적(Manphasickzuck)’을 비롯해 12곡이 록과 전자음을 자유롭게 오갑니다.",
+    "sides": [
+      {
+        "name": "SIDE A",
+        "tracks": [
+          {
+            "no": "01",
+            "title": "Dr. BOB",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "02",
+            "title": "Melatonin 88mg",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "03",
+            "title": "Crybaby",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "04",
+            "title": "Molecular Gastronomy",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "05",
+            "title": "Manphasickzuck",
+            "badge": "타이틀",
+            "lyrics": ""
+          },
+          {
+            "no": "06",
+            "title": "You Just Wanna Have Fun",
+            "badge": "",
+            "lyrics": ""
+          }
+        ]
+      },
+      {
+        "name": "SIDE B",
+        "tracks": [
+          {
+            "no": "07",
+            "title": "Crime Scene",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "08",
+            "title": "Metamorphosing",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "09",
+            "title": "Postpink",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "10",
+            "title": "Up Quark",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "11",
+            "title": "BIG VOID",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "12",
+            "title": "Accident",
+            "badge": "",
+            "lyrics": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "silicagel-1st",
+    "artist": "실리카겔 (Silica Gel)",
+    "title": "실리카겔",
+    "subtitle": "1st Album · 2LP · 2016",
+    "cover": "sg1.jpg",
+    "tags": [
+      "indie",
+      "night"
+    ],
+    "tagLabel": "인디 록 · 1집 2LP",
+    "pairing": "",
+    "pairingNote": "",
+    "intro": "멤버 다섯이 각자 곡을 써 내려간 실리카겔의 첫 정규앨범. ‘9’, ‘모두 그래’, ‘Sister’처럼 저마다 다른 색이 한 장의 LP 안에서 묘하게 맞물립니다. 2LP로 넉넉하게 담았습니다.",
+    "sides": [
+      {
+        "name": "SIDE A",
+        "tracks": [
+          {
+            "no": "01",
+            "title": "비경",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "02",
+            "title": "눈동자",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "03",
+            "title": "9",
+            "badge": "타이틀",
+            "lyrics": ""
+          },
+          {
+            "no": "04",
+            "title": "강",
+            "badge": "",
+            "lyrics": ""
+          }
+        ]
+      },
+      {
+        "name": "SIDE B",
+        "tracks": [
+          {
+            "no": "05",
+            "title": "모두 그래",
+            "badge": "타이틀",
+            "lyrics": ""
+          },
+          {
+            "no": "06",
+            "title": "ORANGE",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "07",
+            "title": "연인",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "08",
+            "title": "Hrm",
+            "badge": "",
+            "lyrics": ""
+          }
+        ]
+      },
+      {
+        "name": "SIDE C",
+        "tracks": [
+          {
+            "no": "09",
+            "title": "Sister",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "10",
+            "title": "Woong's theme",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "11",
+            "title": "Intro (for 기억)",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "12",
+            "title": "기억",
+            "badge": "",
+            "lyrics": ""
+          }
+        ]
+      },
+      {
+        "name": "SIDE D",
+        "tracks": [
+          {
+            "no": "13",
+            "title": "놀자 (Bonus Ver.)",
+            "badge": "보너스",
+            "lyrics": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "daniel-caesar-never-enough",
+    "artist": "Daniel Caesar",
+    "title": "NEVER ENOUGH",
+    "subtitle": "3rd Album · 2LP · 2023",
+    "cover": "dc.jpg",
+    "tags": [
+      "rnb",
+      "night"
+    ],
+    "tagLabel": "R&B·소울 · 3집",
+    "pairing": "",
+    "pairingNote": "",
+    "intro": "그래미 수상에 빛나는 Daniel Caesar의 세 번째 정규앨범. ‘Do You Like Me?’, ‘Let Me Go’, ‘Valentina’를 비롯해 Ty Dolla $ign, Omar Apollo, serpentwithfeet, Mustafa가 함께한 15곡이 담긴 2LP입니다.",
+    "sides": [
+      {
+        "name": "SIDE A",
+        "tracks": [
+          {
+            "no": "01",
+            "title": "Ocho Rios",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "02",
+            "title": "Valentina",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "03",
+            "title": "Toronto 2014 (with Mustafa)",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "04",
+            "title": "Let Me Go",
+            "badge": "",
+            "lyrics": ""
+          }
+        ]
+      },
+      {
+        "name": "SIDE B",
+        "tracks": [
+          {
+            "no": "05",
+            "title": "Do You Like Me?",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "06",
+            "title": "Always",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "07",
+            "title": "Cool",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "08",
+            "title": "Disillusioned (with serpentwithfeet)",
+            "badge": "",
+            "lyrics": ""
+          }
+        ]
+      },
+      {
+        "name": "SIDE C",
+        "tracks": [
+          {
+            "no": "09",
+            "title": "Buyer's Remorse (feat. Omar Apollo)",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "10",
+            "title": "Shot My Baby",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "11",
+            "title": "Pain Is Inevitable",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "12",
+            "title": "Homiesexual (with Ty Dolla $ign)",
+            "badge": "",
+            "lyrics": ""
+          }
+        ]
+      },
+      {
+        "name": "SIDE D",
+        "tracks": [
+          {
+            "no": "13",
+            "title": "Vince Van Gogh",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "14",
+            "title": "Superpowers",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "15",
+            "title": "Unstoppable",
+            "badge": "",
+            "lyrics": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mac-ayres-magic-8ball",
+    "artist": "Mac Ayres",
+    "title": "Magic 8Ball",
+    "subtitle": "Album · 2021",
+    "cover": "ma.jpg",
+    "tags": [
+      "rnb",
+      "night"
+    ],
+    "tagLabel": "R&B·소울 · 소프트",
+    "pairing": "",
+    "pairingNote": "",
+    "intro": "부드러운 건반과 목소리로 유명한 Mac Ayres의 2021년 앨범. ‘Sunny & 62’로 시작해 ‘Almost Home’으로 끝나는 8곡이 오후 매장의 온도를 몇 도쯤 올려 줍니다.",
+    "sides": [
+      {
+        "name": "SIDE A",
+        "tracks": [
+          {
+            "no": "01",
+            "title": "Sunny & 62",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "02",
+            "title": "Sometimes",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "03",
+            "title": "Nothing Else",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "04",
+            "title": "Brand New",
+            "badge": "",
+            "lyrics": ""
+          }
+        ]
+      },
+      {
+        "name": "SIDE B",
+        "tracks": [
+          {
+            "no": "05",
+            "title": "Never Let Me Go (feat. CARRTOONS)",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "06",
+            "title": "Every Time",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "07",
+            "title": "Where U Goin' Tonight?",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "08",
+            "title": "Almost Home",
+            "badge": "",
+            "lyrics": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "charlie-puth-voicenotes",
+    "artist": "Charlie Puth",
+    "title": "VOICENOTES",
+    "subtitle": "2nd Album · 2018",
+    "cover": "cp.jpg",
+    "tags": [
+      "pop"
+    ],
+    "tagLabel": "팝 · 2집",
+    "pairing": "",
+    "pairingNote": "",
+    "intro": "거의 모든 곡을 직접 프로듀싱한 Charlie Puth의 2집. ‘Attention’, ‘How Long’, ‘Done for Me’처럼 귀에 붙는 멜로디가 가득해 매장에서 흐르면 발끝이 먼저 움직입니다.",
+    "sides": [
+      {
+        "name": "SIDE A",
+        "tracks": [
+          {
+            "no": "01",
+            "title": "The Way I Am",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "02",
+            "title": "Attention",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "03",
+            "title": "LA Girls",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "04",
+            "title": "How Long",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "05",
+            "title": "Done for Me (feat. Kehlani)",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "06",
+            "title": "Patient",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "07",
+            "title": "If You Leave Me Now (feat. Boyz II Men)",
+            "badge": "",
+            "lyrics": ""
+          }
+        ]
+      },
+      {
+        "name": "SIDE B",
+        "tracks": [
+          {
+            "no": "08",
+            "title": "BOY",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "09",
+            "title": "Slow It Down",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "10",
+            "title": "Change (feat. James Taylor)",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "11",
+            "title": "Somebody Told Me",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "12",
+            "title": "Empty Cups",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "13",
+            "title": "Through It All",
+            "badge": "",
+            "lyrics": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "home-alone-ost",
+    "artist": "John Williams",
+    "title": "Home Alone (Original Motion Picture Soundtrack)",
+    "subtitle": "OST · 1990",
+    "cover": "ha.jpg",
+    "tags": [
+      "ost",
+      "xmas"
+    ],
+    "tagLabel": "영화 OST · 크리스마스",
+    "pairing": "소프트아이스크림 + 초콜릿라떼",
+    "pairingNote": "영화 보던 기분 그대로, 소프트아이스크림과 초콜릿라떼 한 잔이면 충분해요.",
+    "intro": "존 윌리엄스가 만든 크리스마스 영화의 대표 음악. ‘Somewhere in My Memory’를 비롯해 캐럴과 오케스트라가 어우러져 12월 매장을 가장 따뜻하게 만드는 한 장입니다.",
+    "sides": [
+      {
+        "name": "SIDE A",
+        "tracks": [
+          {
+            "no": "01",
+            "title": "Home Alone Main Title (\"Somewhere in My Memory\")",
+            "badge": "대표곡",
+            "lyrics": "Candles in the window\nShadows painting the ceiling\nGazing at the fire glow\nFeeling that gingerbread feeling"
+          },
+          {
+            "no": "02",
+            "title": "Holiday Flight",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "03",
+            "title": "The House",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "04",
+            "title": "Star of Bethlehem",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "05",
+            "title": "Man of the House",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "06",
+            "title": "White Christmas (The Drifters)",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "07",
+            "title": "Scammed by a Kindergartner",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "08",
+            "title": "Please Come Home for Christmas (Southside Johnny)",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "09",
+            "title": "Follow That Kid!",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "10",
+            "title": "Making the Plane",
+            "badge": "",
+            "lyrics": ""
+          }
+        ]
+      },
+      {
+        "name": "SIDE B",
+        "tracks": [
+          {
+            "no": "11",
+            "title": "O Holy Night",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "12",
+            "title": "Carol of the Bells",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "13",
+            "title": "Star of Bethlehem (with Children's Chorus)",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "14",
+            "title": "Setting the Trap",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "15",
+            "title": "Somewhere in My Memory",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "16",
+            "title": "The Attack on the House",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "17",
+            "title": "Mom Returns and Finale",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "18",
+            "title": "Have Yourself a Merry Little Christmas (Mel Tormé)",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "19",
+            "title": "We Wish You a Merry Christmas / End Title",
+            "badge": "",
+            "lyrics": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "charlie-puth-nine-track-mind",
+    "artist": "Charlie Puth",
+    "title": "Nine Track Mind",
+    "subtitle": "1st Album · 2016",
+    "cover": "nine.jpg",
+    "tags": [
+      "pop",
+      "night"
+    ],
+    "tagLabel": "팝 · 데뷔앨범",
+    "pairing": "",
+    "pairingNote": "",
+    "intro": "Charlie Puth의 데뷔 정규앨범. ‘One Call Away’, ‘Marvin Gaye’, ‘We Don't Talk Anymore’ 등 한 번쯤 들어본 팝이 가득합니다. LP에는 보너스트랙 ‘See You Again’도 함께 담겼습니다.",
+    "sides": [
+      {
+        "name": "SIDE A",
+        "tracks": [
+          {
+            "no": "01",
+            "title": "One Call Away",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "02",
+            "title": "Dangerously",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "03",
+            "title": "Marvin Gaye (feat. Meghan Trainor)",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "04",
+            "title": "Losing My Mind",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "05",
+            "title": "We Don't Talk Anymore (feat. Selena Gomez)",
+            "badge": "대표곡",
+            "lyrics": "We don't talk anymore\nWe don't talk anymore\nWe don't talk anymore\nLike we used to do"
+          },
+          {
+            "no": "06",
+            "title": "My Gospel",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "07",
+            "title": "Up All Night",
+            "badge": "",
+            "lyrics": ""
+          }
+        ]
+      },
+      {
+        "name": "SIDE B",
+        "tracks": [
+          {
+            "no": "08",
+            "title": "Left Right Left",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "09",
+            "title": "Then There's You",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "10",
+            "title": "Suffer",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "11",
+            "title": "As You Are (feat. Shy Carter)",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "12",
+            "title": "Some Type of Love",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "13",
+            "title": "See You Again (feat. Charlie Puth)",
+            "badge": "LP 보너스",
+            "lyrics": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hanroro-home",
+    "artist": "한로로 (HANRORO)",
+    "title": "HOME",
+    "subtitle": "2nd EP · 2024",
+    "cover": "hanroro.jpg",
+    "tags": [
+      "indie",
+      "night"
+    ],
+    "tagLabel": "인디 록 · 2nd EP",
+    "pairing": "",
+    "pairingNote": "",
+    "intro": "‘집’이라는 이름의 2nd EP. 꿈만 같던 비행을 마치고 돌아온 곳에서 다시 살아가는 마음을 ‘귀가’, ‘ㅈㅣㅂ’, ‘재’ 일곱 곡에 담았습니다.",
+    "sides": [
+      {
+        "name": "SIDE A",
+        "tracks": [
+          {
+            "no": "01",
+            "title": "귀가",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "02",
+            "title": "ㅈㅣㅂ",
+            "badge": "타이틀",
+            "lyrics": ""
+          },
+          {
+            "no": "03",
+            "title": "먹이사슬",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "04",
+            "title": "놀이터",
+            "badge": "",
+            "lyrics": ""
+          }
+        ]
+      },
+      {
+        "name": "SIDE B",
+        "tracks": [
+          {
+            "no": "05",
+            "title": "재",
+            "badge": "타이틀",
+            "lyrics": ""
+          },
+          {
+            "no": "06",
+            "title": "생존법",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "07",
+            "title": "보수공사",
+            "badge": "",
+            "lyrics": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "love-actually-ost",
+    "artist": "Various Artists",
+    "title": "Love Actually (Original Soundtrack)",
+    "subtitle": "영화 OST · 2003",
+    "cover": "loveact.jpg",
+    "tags": [
+      "ost",
+      "xmas",
+      "night"
+    ],
+    "tagLabel": "영화 OST · 크리스마스",
+    "pairing": "라즈베리 요거트 푸딩 + 초콜릿라떼",
+    "pairingNote": "크리스마스 런던의 로맨스, 상큼한 라즈베리 요거트 푸딩과 달콤한 초콜릿라떼로.",
+    "intro": "크리스마스 런던을 배경으로 한 영화의 사운드트랙. 노라 존스의 ‘Turn Me On’, 에바 캐시디의 ‘Songbird’, 빌리 맥의 ‘Christmas Is All Around’까지 사랑 노래가 가득합니다.",
+    "sides": [
+      {
+        "name": "SIDE A",
+        "tracks": [
+          {
+            "no": "01",
+            "title": "Jump (Girls Aloud)",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "02",
+            "title": "Too Lost in You (Sugababes)",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "03",
+            "title": "The Trouble with Love Is (Kelly Clarkson)",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "04",
+            "title": "Here with Me (Dido)",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "05",
+            "title": "Christmas Is All Around (Billy Mack)",
+            "badge": "대표곡",
+            "lyrics": "I feel it in my fingers\nI feel it in my toes\nChristmas is all around me\nAnd so the feeling grows"
+          }
+        ]
+      },
+      {
+        "name": "SIDE B",
+        "tracks": [
+          {
+            "no": "06",
+            "title": "Turn Me On (Norah Jones)",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "07",
+            "title": "Songbird (Eva Cassidy)",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "08",
+            "title": "Sweetest Goodbye (Maroon 5)",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "09",
+            "title": "Wherever You Will Go (The Calling)",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "10",
+            "title": "I'll See It Through (Texas)",
+            "badge": "",
+            "lyrics": ""
+          }
+        ]
+      },
+      {
+        "name": "SIDE C",
+        "tracks": [
+          {
+            "no": "11",
+            "title": "Both Sides Now (Joni Mitchell)",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "12",
+            "title": "White Christmas (Otis Redding)",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "13",
+            "title": "Take Me as I Am (Wyclef Jean & Sharissa)",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "14",
+            "title": "All I Want for Christmas Is You (Olivia Olson)",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "15",
+            "title": "God Only Knows (The Beach Boys)",
+            "badge": "",
+            "lyrics": ""
+          }
+        ]
+      },
+      {
+        "name": "SIDE D",
+        "tracks": [
+          {
+            "no": "16",
+            "title": "All You Need Is Love (Lynden David Hall)",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "17",
+            "title": "Sometimes (Gabrielle)",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "18",
+            "title": "Glasgow Love Theme (Craig Armstrong)",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "19",
+            "title": "PM's Love Theme (Craig Armstrong)",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "20",
+            "title": "Portuguese Love Theme (Craig Armstrong)",
+            "badge": "",
+            "lyrics": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sza-sos",
+    "artist": "SZA",
+    "title": "SOS",
+    "subtitle": "2nd Album · 2022",
+    "cover": "sza.jpg",
+    "tags": [
+      "rnb",
+      "night"
+    ],
+    "tagLabel": "R&B·소울 · 2집",
+    "pairing": "아포가토",
+    "pairingNote": "자정을 넘긴 시간, 에스프레소를 아이스크림에 부어 먹는 아포가토와 잘 맞아요.",
+    "intro": "23곡이 담긴 SZA의 두 번째 정규앨범. ‘Kill Bill’, ‘Snooze’, ‘Nobody Gets Me’까지, 쓸쓸함과 유쾌함이 뒤섞인 목소리가 길게 이어집니다.",
+    "sides": [
+      {
+        "name": "SIDE A",
+        "tracks": [
+          {
+            "no": "01",
+            "title": "SOS",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "02",
+            "title": "Kill Bill",
+            "badge": "대표곡",
+            "lyrics": "I'm still a fan even though I was salty\nHate to see you with some other broad, know you happy"
+          },
+          {
+            "no": "03",
+            "title": "Seek & Destroy",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "04",
+            "title": "Low",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "05",
+            "title": "Love Language",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "06",
+            "title": "Blind",
+            "badge": "",
+            "lyrics": ""
+          }
+        ]
+      },
+      {
+        "name": "SIDE B",
+        "tracks": [
+          {
+            "no": "07",
+            "title": "Used (feat. Don Toliver)",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "08",
+            "title": "Snooze",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "09",
+            "title": "Notice Me",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "10",
+            "title": "Gone Girl",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "11",
+            "title": "Smoking on My Ex Pack",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "12",
+            "title": "Ghost in the Machine (feat. Phoebe Bridgers)",
+            "badge": "",
+            "lyrics": ""
+          }
+        ]
+      },
+      {
+        "name": "SIDE C",
+        "tracks": [
+          {
+            "no": "13",
+            "title": "F2F",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "14",
+            "title": "Nobody Gets Me",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "15",
+            "title": "Conceited",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "16",
+            "title": "Special",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "17",
+            "title": "Too Late",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "18",
+            "title": "Far",
+            "badge": "",
+            "lyrics": ""
+          }
+        ]
+      },
+      {
+        "name": "SIDE D",
+        "tracks": [
+          {
+            "no": "19",
+            "title": "Shirt",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "20",
+            "title": "Open Arms (feat. Travis Scott)",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "21",
+            "title": "I Hate U",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "22",
+            "title": "Good Days",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "23",
+            "title": "Forgiveless (feat. Ol' Dirty Bastard)",
+            "badge": "",
+            "lyrics": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "chet-baker-sings",
+    "artist": "Chet Baker",
+    "title": "Chet Baker Sings",
+    "subtitle": "Album · 1956",
+    "cover": "chet.jpg",
+    "tags": [
+      "jazz",
+      "night"
+    ],
+    "tagLabel": "재즈 · 보컬",
+    "pairing": "바스크치즈케이크 + 아메리카노",
+    "pairingNote": "낮고 담백한 목소리에는 크림처럼 부드러운 바스크치즈케이크가 잘 어울려요.",
+    "intro": "트럼펫과 목소리를 함께 다룬 Chet Baker의 대표작. ‘My Funny Valentine’, ‘I Fall in Love Too Easily’ 같은 스탠더드를 가장 조용한 방식으로 불러냅니다.",
+    "sides": [
+      {
+        "name": "SIDE A",
+        "tracks": [
+          {
+            "no": "01",
+            "title": "That Old Feeling",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "02",
+            "title": "It's Always You",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "03",
+            "title": "Like Someone in Love",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "04",
+            "title": "My Ideal",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "05",
+            "title": "I've Never Been in Love Before",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "06",
+            "title": "My Buddy",
+            "badge": "",
+            "lyrics": ""
+          }
+        ]
+      },
+      {
+        "name": "SIDE B",
+        "tracks": [
+          {
+            "no": "07",
+            "title": "But Not for Me",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "08",
+            "title": "Time After Time",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "09",
+            "title": "I Get Along Without You Very Well",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "10",
+            "title": "My Funny Valentine",
+            "badge": "대표곡",
+            "lyrics": "My funny Valentine\nSweet comic Valentine\nYou make me smile with my heart\nYour looks are laughable, unphotographable\nYet you're my favorite work of art"
+          },
+          {
+            "no": "11",
+            "title": "There Will Never Be Another You",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "12",
+            "title": "The Thrill Is Gone",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "13",
+            "title": "I Fall in Love Too Easily",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "14",
+            "title": "Look for the Silver Lining",
+            "badge": "",
+            "lyrics": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "notting-hill-ost",
+    "artist": "Various Artists",
+    "title": "Notting Hill (Original Soundtrack)",
+    "subtitle": "영화 OST · 1999",
+    "cover": "nott.jpg",
+    "tags": [
+      "ost",
+      "night"
+    ],
+    "tagLabel": "영화 OST · 로맨스",
+    "pairing": "",
+    "pairingNote": "",
+    "intro": "노팅힐의 사운드트랙. ‘She’, ‘When You Say Nothing at All’, ‘Ain't No Sunshine’처럼 영화의 장면을 그대로 떠올리게 하는 곡들이 담겨 있습니다.",
+    "sides": [
+      {
+        "name": "SIDE A",
+        "tracks": [
+          {
+            "no": "01",
+            "title": "From the Heart (Another Level)",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "02",
+            "title": "When You Say Nothing at All (Ronan Keating)",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "03",
+            "title": "She (Elvis Costello)",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "04",
+            "title": "How Can You Mend a Broken Heart (Al Green)",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "05",
+            "title": "In Our Lifetime (Texas)",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "06",
+            "title": "I Do (Cherish You) (98°)",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "07",
+            "title": "Born to Cry (Pulp)",
+            "badge": "",
+            "lyrics": ""
+          }
+        ]
+      },
+      {
+        "name": "SIDE B",
+        "tracks": [
+          {
+            "no": "08",
+            "title": "Ain't No Sunshine (Lighthouse Family)",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "09",
+            "title": "You've Got a Way (Shania Twain)",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "10",
+            "title": "Gimme Some Lovin' (The Spencer Davis Group)",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "11",
+            "title": "Will and Anna (Trevor Jones)",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "12",
+            "title": "Notting Hill (Trevor Jones)",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "13",
+            "title": "Ain't No Sunshine (Bill Withers)",
+            "badge": "보너스",
+            "lyrics": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hahyunsang-calibrate",
+    "artist": "하현상 (HA HYUN SANG)",
+    "title": "Calibrate (Remastered)",
+    "subtitle": "3rd EP · LP · 2022",
+    "cover": "hyun-cal.jpg",
+    "tags": [
+      "indie",
+      "night"
+    ],
+    "tagLabel": "인디 · 3rd EP",
+    "pairing": "",
+    "pairingNote": "",
+    "intro": "하현상이 처음으로 돌아가는 마음을 담아 만든 3번째 EP의 리마스터 LP. ‘하이웨이’, ‘등대’, ‘파랑 골목’ 등 6곡을 45RPM으로 담았습니다.",
+    "sides": [
+      {
+        "name": "SIDE A",
+        "tracks": [
+          {
+            "no": "01",
+            "title": "하이웨이",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "02",
+            "title": "등대",
+            "badge": "타이틀",
+            "lyrics": ""
+          },
+          {
+            "no": "03",
+            "title": "파랑 골목",
+            "badge": "",
+            "lyrics": ""
+          }
+        ]
+      },
+      {
+        "name": "SIDE B",
+        "tracks": [
+          {
+            "no": "04",
+            "title": "죽은 새",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "05",
+            "title": "데려가 줘",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "06",
+            "title": "어떤 이의 편지",
+            "badge": "",
+            "lyrics": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "vince-guaraldi-charlie-brown",
+    "artist": "Vince Guaraldi Trio",
+    "title": "A Charlie Brown Christmas",
+    "subtitle": "Soundtrack · 1965",
+    "cover": "cbx.jpg",
+    "tags": [
+      "jazz",
+      "xmas",
+      "ost"
+    ],
+    "tagLabel": "크리스마스 재즈",
+    "pairing": "",
+    "pairingNote": "",
+    "intro": "1965년 TV 스페셜과 함께 나온 크리스마스 재즈의 고전. ‘Linus and Lucy’, ‘Christmas Time Is Here’, ‘O Tannenbaum’이 매장을 포근하게 만듭니다.",
+    "sides": [
+      {
+        "name": "SIDE A",
+        "tracks": [
+          {
+            "no": "01",
+            "title": "O Tannenbaum",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "02",
+            "title": "What Child Is This",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "03",
+            "title": "My Little Drum",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "04",
+            "title": "Linus and Lucy",
+            "badge": "대표곡",
+            "lyrics": ""
+          },
+          {
+            "no": "05",
+            "title": "Christmas Time Is Here (instrumental)",
+            "badge": "",
+            "lyrics": ""
+          }
+        ]
+      },
+      {
+        "name": "SIDE B",
+        "tracks": [
+          {
+            "no": "06",
+            "title": "Christmas Time Is Here (vocal)",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "07",
+            "title": "Skating",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "08",
+            "title": "Hark! The Herald Angels Sing",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "09",
+            "title": "Christmas Is Coming",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "10",
+            "title": "Für Elise",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "11",
+            "title": "The Christmas Song",
+            "badge": "",
+            "lyrics": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hahyunsang-new-boat",
+    "artist": "하현상 (HA HYUN SANG)",
+    "title": "New Boat (Remastered)",
+    "subtitle": "2nd Album · LP · 2026",
+    "cover": "hyun-boat.jpg",
+    "tags": [
+      "indie",
+      "night"
+    ],
+    "tagLabel": "인디 록 · 2집",
+    "pairing": "",
+    "pairingNote": "",
+    "intro": "익숙한 항로를 넘어 더 넓은 바다로 향하는 하현상의 정규 2집 리마스터 LP. 타이틀곡 ‘오디세이’를 비롯한 9곡이 아날로그 사운드로 다시 담겼습니다.",
+    "sides": [
+      {
+        "name": "SIDE A",
+        "tracks": [
+          {
+            "no": "01",
+            "title": "Playback",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "02",
+            "title": "No wayway",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "03",
+            "title": "Tiny dance",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "04",
+            "title": "biscuit (feat. SUMIN)",
+            "badge": "",
+            "lyrics": ""
+          }
+        ]
+      },
+      {
+        "name": "SIDE B",
+        "tracks": [
+          {
+            "no": "05",
+            "title": "RADIO RADIO",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "06",
+            "title": "러브레터",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "07",
+            "title": "+++",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "08",
+            "title": "오디세이",
+            "badge": "타이틀",
+            "lyrics": ""
+          },
+          {
+            "no": "09",
+            "title": "New Boat",
+            "badge": "",
+            "lyrics": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "jazz-loves-disney-2",
+    "artist": "Various Artists",
+    "title": "Jazz Loves Disney 2",
+    "subtitle": "A Kind of Magic · 2017",
+    "cover": "jazzdisney2.jpg",
+    "tags": [
+      "jazz",
+      "ost"
+    ],
+    "tagLabel": "재즈 · 디즈니",
+    "pairing": "",
+    "pairingNote": "",
+    "intro": "디즈니 명곡을 재즈로 다시 부른 두 번째 앨범. ‘Beauty and the Beast’, ‘Under the Sea’, ‘Try Everything’을 Jamie Cullum, Jacob Collier, George Benson 등이 각자의 색으로 해석했습니다.",
+    "sides": [
+      {
+        "name": "SIDE A",
+        "tracks": [
+          {
+            "no": "01",
+            "title": "Beauty and the Beast (Bebel Gilberto)",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "02",
+            "title": "Some Day My Prince Will Come (Imany)",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "03",
+            "title": "Be Our Guest (Jamie Cullum & Eric Cantona)",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "04",
+            "title": "Under the Sea (Jacob Collier)",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "05",
+            "title": "Try Everything (Angélique Kidjo)",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "06",
+            "title": "Steamboat Willie (The Amazing Keystone Big Band)",
+            "badge": "",
+            "lyrics": ""
+          }
+        ]
+      },
+      {
+        "name": "SIDE B",
+        "tracks": [
+          {
+            "no": "07",
+            "title": "Les corbeaux / When I See an Elephant Fly (Thomas Dutronc)",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "08",
+            "title": "So This Is Love (Selah Sue)",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "09",
+            "title": "The Golden Touch (Madeleine Peyroux)",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "10",
+            "title": "You'll Be in My Heart (George Benson)",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "11",
+            "title": "Stay Awake (Laura Mvula)",
+            "badge": "",
+            "lyrics": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "10cm-1-0",
+    "artist": "10CM (십센치)",
+    "title": "1.0",
+    "subtitle": "1st Album · 2011",
+    "cover": "tcm.jpg",
+    "tags": [
+      "indie",
+      "night"
+    ],
+    "tagLabel": "인디 · 포크",
+    "pairing": "",
+    "pairingNote": "",
+    "intro": "권정열과 윤철종의 첫 정규앨범. ‘사랑은 은하수 다방에서’, ‘그게 아니고’, ‘죽겠네’처럼 나른하고 위트 있는 곡 12개가 담겨 있습니다.",
+    "sides": [
+      {
+        "name": "SIDE A",
+        "tracks": [
+          {
+            "no": "01",
+            "title": "Kingstar",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "02",
+            "title": "우정, 그 씁쓸함에 대하여",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "03",
+            "title": "그게 아니고",
+            "badge": "타이틀",
+            "lyrics": ""
+          },
+          {
+            "no": "04",
+            "title": "Talk",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "05",
+            "title": "사랑은 은하수 다방에서",
+            "badge": "대표곡",
+            "lyrics": ""
+          },
+          {
+            "no": "06",
+            "title": "Beautiful",
+            "badge": "",
+            "lyrics": ""
+          }
+        ]
+      },
+      {
+        "name": "SIDE B",
+        "tracks": [
+          {
+            "no": "07",
+            "title": "죽겠네 (Album Ver.)",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "08",
+            "title": "살",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "09",
+            "title": "곱슬머리",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "10",
+            "title": "Rebirth",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "11",
+            "title": "Hey Billy",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "12",
+            "title": "Beautiful Moon",
+            "badge": "",
+            "lyrics": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "disney-peaceful-piano",
+    "artist": "Disney",
+    "title": "Disney Peaceful Piano",
+    "subtitle": "Piano Compilation · 2023",
+    "cover": "dpp.jpg",
+    "tags": [
+      "ost",
+      "jazz"
+    ],
+    "tagLabel": "피아노 · 디즈니",
+    "pairing": "",
+    "pairingNote": "",
+    "intro": "디즈니 명곡을 피아노 연주로 다시 담은 LP. ‘A Whole New World’, ‘Beauty and the Beast’, ‘Remember Me’ 등 14곡이 매장을 차분하게 채웁니다.",
+    "sides": [
+      {
+        "name": "SIDE A",
+        "tracks": [
+          {
+            "no": "01",
+            "title": "A Dream Is a Wish Your Heart Makes",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "02",
+            "title": "All Is Found",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "03",
+            "title": "A Whole New World",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "04",
+            "title": "Beauty and the Beast",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "05",
+            "title": "Can You Feel the Love Tonight",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "06",
+            "title": "How Far I'll Go",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "07",
+            "title": "The Family Madrigal",
+            "badge": "",
+            "lyrics": ""
+          }
+        ]
+      },
+      {
+        "name": "SIDE B",
+        "tracks": [
+          {
+            "no": "08",
+            "title": "Do You Want to Build a Snowman?",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "09",
+            "title": "You've Got a Friend in Me",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "10",
+            "title": "Reflection",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "11",
+            "title": "Bella Notte",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "12",
+            "title": "Once Upon a Dream",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "13",
+            "title": "Remember Me",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "14",
+            "title": "Baby Mine",
+            "badge": "",
+            "lyrics": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ryo-fukui-mellow-dream",
+    "artist": "Ryo Fukui (후쿠이 료)",
+    "title": "Mellow Dream",
+    "subtitle": "Album · 1977",
+    "cover": "mellow.jpg",
+    "tags": [
+      "jazz",
+      "night"
+    ],
+    "tagLabel": "재즈 · 피아노 트리오",
+    "pairing": "",
+    "pairingNote": "",
+    "intro": "삿포로의 피아니스트 후쿠이 료가 1977년에 남긴 두 번째 앨범. ‘Mellow Dream’과 ‘Horizon’의 긴 피아노 솔로가 매장을 조용히 가라앉힙니다.",
+    "sides": [
+      {
+        "name": "SIDE A",
+        "tracks": [
+          {
+            "no": "01",
+            "title": "Mellow Dream",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "02",
+            "title": "My Foolish Heart",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "03",
+            "title": "Baron Potato Blues",
+            "badge": "",
+            "lyrics": ""
+          }
+        ]
+      },
+      {
+        "name": "SIDE B",
+        "tracks": [
+          {
+            "no": "04",
+            "title": "What's New",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "05",
+            "title": "Horizon",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "06",
+            "title": "My Funny Valentine",
+            "badge": "",
+            "lyrics": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pride-prejudice-ost",
+    "artist": "Dario Marianelli · Jean-Yves Thibaudet",
+    "title": "Pride & Prejudice (Music from the Motion Picture)",
+    "subtitle": "영화 OST · 2005",
+    "cover": "pride.jpg",
+    "tags": [
+      "ost",
+      "night"
+    ],
+    "tagLabel": "영화 OST · 클래식",
+    "pairing": "",
+    "pairingNote": "",
+    "intro": "제인 오스틴의 소설을 영화화한 2005년 작품의 스코어. 피아니스트 장이브 티보데와 영국 실내악단이 연주한 ‘Dawn’, ‘Liz on Top of the World’가 아침 매장에 잘 맞습니다.",
+    "sides": [
+      {
+        "name": "SIDE A",
+        "tracks": [
+          {
+            "no": "01",
+            "title": "Dawn",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "02",
+            "title": "Stars and Butterflies",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "03",
+            "title": "The Living Sculptures of Pemberley",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "04",
+            "title": "Meryton Townhall",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "05",
+            "title": "The Militia Marches In",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "06",
+            "title": "Georgiana",
+            "badge": "",
+            "lyrics": ""
+          }
+        ]
+      },
+      {
+        "name": "SIDE B",
+        "tracks": [
+          {
+            "no": "07",
+            "title": "Arrival at Netherfield",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "08",
+            "title": "A Postcard to Henry Purcell",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "09",
+            "title": "Liz on Top of the World",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "10",
+            "title": "Leaving Netherfield",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "11",
+            "title": "Another Dance",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "12",
+            "title": "The Secret Life of Daydreams",
+            "badge": "",
+            "lyrics": ""
+          }
+        ]
+      },
+      {
+        "name": "SIDE C",
+        "tracks": [
+          {
+            "no": "13",
+            "title": "Darcy's Letter",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "14",
+            "title": "Can't Slow Down",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "15",
+            "title": "Your Hands Are Cold",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "16",
+            "title": "Mrs. Darcy",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "17",
+            "title": "Credits",
+            "badge": "",
+            "lyrics": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ocean-waves-ost",
+    "artist": "Shigeru Nagata (나가타 시게루)",
+    "title": "바다가 들린다 (海がきこえる) OST",
+    "subtitle": "지브리 · LP · 1993/2025",
+    "cover": "ocean.jpg",
+    "tags": [
+      "ost",
+      "night"
+    ],
+    "tagLabel": "지브리 OST · 청춘",
+    "pairing": "",
+    "pairingNote": "",
+    "intro": "1993년 TV 스페셜로 만들어진 지브리 작품의 사운드트랙. ‘1st Impression’, ‘海がきこえる’와 엔딩곡 ‘海になれたら’까지, 고등학교 청춘의 공기가 그대로 담겨 있습니다.",
+    "sides": [
+      {
+        "name": "SIDE A",
+        "tracks": [
+          {
+            "no": "01",
+            "title": "First Impression",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "02",
+            "title": "海がきこえる",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "03",
+            "title": "シーサイド・ストリート",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "04",
+            "title": "少女の想い",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "05",
+            "title": "夜更けにひとり",
+            "badge": "",
+            "lyrics": ""
+          }
+        ]
+      },
+      {
+        "name": "SIDE B",
+        "tracks": [
+          {
+            "no": "06",
+            "title": "ある晴れた日",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "07",
+            "title": "陽気なよっぱらい",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "08",
+            "title": "風の並木道",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "09",
+            "title": "心が旅立つ時",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "10",
+            "title": "海になれたら (엔딩)",
+            "badge": "",
+            "lyrics": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "adele-21",
+    "artist": "Adele",
+    "title": "21",
+    "subtitle": "2nd Album · 2011",
+    "cover": "adele21.jpg",
+    "tags": [
+      "pop",
+      "night"
+    ],
+    "tagLabel": "팝 · 2집",
+    "pairing": "",
+    "pairingNote": "",
+    "intro": "전 세계를 울린 Adele의 두 번째 앨범. ‘Rolling in the Deep’, ‘Someone Like You’를 비롯해 이별과 회복을 담은 11곡이 담겨 있습니다.",
+    "sides": [
+      {
+        "name": "SIDE A",
+        "tracks": [
+          {
+            "no": "01",
+            "title": "Rolling in the Deep",
+            "badge": "대표곡",
+            "lyrics": ""
+          },
+          {
+            "no": "02",
+            "title": "Rumour Has It",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "03",
+            "title": "Turning Tables",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "04",
+            "title": "Don't You Remember",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "05",
+            "title": "Set Fire to the Rain",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "06",
+            "title": "He Won't Go",
+            "badge": "",
+            "lyrics": ""
+          }
+        ]
+      },
+      {
+        "name": "SIDE B",
+        "tracks": [
+          {
+            "no": "07",
+            "title": "Take It All",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "08",
+            "title": "I'll Be Waiting",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "09",
+            "title": "One and Only",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "10",
+            "title": "Lovesong",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "11",
+            "title": "Someone Like You",
+            "badge": "대표곡",
+            "lyrics": "I heard that you're settled down\nThat you found a girl and you're married now\nI heard that your dreams came true\nGuess she gave you things I didn't give to you"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bill-evans-waltz-for-debby",
+    "artist": "Bill Evans Trio",
+    "title": "Waltz for Debby",
+    "subtitle": "Live Album · 1962",
+    "cover": "debby.jpg",
+    "tags": [
+      "jazz",
+      "night"
+    ],
+    "tagLabel": "재즈 · 라이브",
+    "pairing": "",
+    "pairingNote": "",
+    "intro": "빌리지 뱅가드에서 열린 1961년 라이브 실황을 담은 앨범. ‘My Foolish Heart’, ‘Waltz for Debby’의 부드러운 트리오 연주가 매장 공기를 천천히 눌러 줍니다.",
+    "sides": [
+      {
+        "name": "SIDE A",
+        "tracks": [
+          {
+            "no": "01",
+            "title": "My Foolish Heart",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "02",
+            "title": "Waltz for Debby",
+            "badge": "대표곡",
+            "lyrics": ""
+          },
+          {
+            "no": "03",
+            "title": "Detour Ahead",
+            "badge": "",
+            "lyrics": ""
+          }
+        ]
+      },
+      {
+        "name": "SIDE B",
+        "tracks": [
+          {
+            "no": "04",
+            "title": "My Romance",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "05",
+            "title": "Some Other Time",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "06",
+            "title": "Milestones",
+            "badge": "",
+            "lyrics": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "christmas-hits-jazz-lounge",
+    "artist": "Various Artists",
+    "title": "Christmas Hits (Jazz, Lounge & Rhythm & Blues)",
+    "subtitle": "Compilation · 2021",
+    "cover": "xhits.jpg",
+    "tags": [
+      "xmas",
+      "jazz"
+    ],
+    "tagLabel": "크리스마스 · 재즈",
+    "pairing": "",
+    "pairingNote": "",
+    "intro": "엘비스, 프랭크 시나트라, 엘라 피츠제럴드, 쳇 베이커 등이 부른 크리스마스 명곡 20곡을 모은 컴필레이션입니다. 12월 매장의 배경음악으로 가장 손이 가는 한 장.",
+    "sides": [
+      {
+        "name": "SIDE A",
+        "tracks": [
+          {
+            "no": "01",
+            "title": "Blue Christmas (Elvis Presley)",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "02",
+            "title": "Let It Snow! Let It Snow! Let It Snow! (Frank Sinatra)",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "03",
+            "title": "Jingle Bell Rock (Bobby Helms)",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "04",
+            "title": "Mary's Boy Child (Harry Belafonte)",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "05",
+            "title": "I've Got My Love to Keep Me Warm (Billie Holiday)",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "06",
+            "title": "Sleigh Ride (Johnny Mathis)",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "07",
+            "title": "Santa Claus Is Coming to Town (Frankie Valli & The Four Seasons)",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "08",
+            "title": "Frosty the Snowman (Ella Fitzgerald)",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "09",
+            "title": "Winter Wonderland (Chet Baker)",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "10",
+            "title": "White Christmas (Louis Armstrong)",
+            "badge": "",
+            "lyrics": ""
+          }
+        ]
+      },
+      {
+        "name": "SIDE B",
+        "tracks": [
+          {
+            "no": "11",
+            "title": "Let It Snow! Let It Snow! Let It Snow! (Dean Martin)",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "12",
+            "title": "Jingle Bells (Frank Sinatra)",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "13",
+            "title": "I'd Like You for Christmas (Julie London)",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "14",
+            "title": "Run Rudolph Run (Chuck Berry)",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "15",
+            "title": "Please Come Home for Christmas (Charles Brown)",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "16",
+            "title": "Have Yourself a Merry Little Christmas (Judy Garland)",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "17",
+            "title": "The Christmas Song (Nat King Cole)",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "18",
+            "title": "White Christmas (Bing Crosby)",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "19",
+            "title": "Sleigh Ride (Ella Fitzgerald)",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "20",
+            "title": "Here Comes Santa Claus (Elvis Presley)",
+            "badge": "",
+            "lyrics": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nat-king-cole-christmas-song",
+    "artist": "Nat King Cole",
+    "title": "The Christmas Song",
+    "subtitle": "Album · 1963",
+    "cover": "natking.jpg",
+    "tags": [
+      "xmas",
+      "jazz"
+    ],
+    "tagLabel": "크리스마스 · 보컬",
+    "pairing": "",
+    "pairingNote": "",
+    "intro": "‘The Christmas Song’으로 크리스마스의 온도를 정한 목소리. 캐럴 14곡을 가장 차분하고 다정하게 부른 앨범입니다.",
+    "sides": [
+      {
+        "name": "SIDE A",
+        "tracks": [
+          {
+            "no": "01",
+            "title": "The Christmas Song (Merry Christmas to You)",
+            "badge": "대표곡",
+            "lyrics": "Chestnuts roasting on an open fire\nJack Frost nipping at your nose\nYuletide carols being sung by a choir\nAnd folks dressed up like Eskimos"
+          },
+          {
+            "no": "02",
+            "title": "Deck the Hall",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "03",
+            "title": "Adeste Fideles",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "04",
+            "title": "O Tannenbaum",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "05",
+            "title": "O Little Town of Bethlehem",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "06",
+            "title": "I Saw Three Ships",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "07",
+            "title": "O Holy Night",
+            "badge": "",
+            "lyrics": ""
+          }
+        ]
+      },
+      {
+        "name": "SIDE B",
+        "tracks": [
+          {
+            "no": "08",
+            "title": "Hark! The Herald Angels Sing",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "09",
+            "title": "A Cradle in Bethlehem",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "10",
+            "title": "Away in a Manger",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "11",
+            "title": "Joy to the World",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "12",
+            "title": "The First Noel",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "13",
+            "title": "Caroling, Caroling",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "14",
+            "title": "Silent Night",
+            "badge": "",
+            "lyrics": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mariah-carey-merry-christmas",
+    "artist": "Mariah Carey",
+    "title": "Merry Christmas",
+    "subtitle": "Holiday Album · 1994",
+    "cover": "mariah.jpg",
+    "tags": [
+      "xmas",
+      "pop"
+    ],
+    "tagLabel": "크리스마스 · 팝",
+    "pairing": "",
+    "pairingNote": "",
+    "intro": "매년 12월이면 다시 돌아오는 앨범. ‘All I Want for Christmas Is You’를 비롯한 캐럴 11곡이 담겨 있습니다.",
+    "sides": [
+      {
+        "name": "SIDE A",
+        "tracks": [
+          {
+            "no": "01",
+            "title": "Silent Night",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "02",
+            "title": "All I Want for Christmas Is You",
+            "badge": "대표곡",
+            "lyrics": "I don't want a lot for Christmas\nThere is just one thing I need\nI don't care about the presents\nUnderneath the Christmas tree"
+          },
+          {
+            "no": "03",
+            "title": "O Holy Night",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "04",
+            "title": "Christmas (Baby Please Come Home)",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "05",
+            "title": "Miss You Most (At Christmas Time)",
+            "badge": "",
+            "lyrics": ""
+          }
+        ]
+      },
+      {
+        "name": "SIDE B",
+        "tracks": [
+          {
+            "no": "06",
+            "title": "Joy to the World",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "07",
+            "title": "Jesus Born on This Day",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "08",
+            "title": "Santa Claus Is Comin' to Town",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "09",
+            "title": "Hark! The Herald Angels Sing / Gloria (In Excelsis Deo)",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "10",
+            "title": "Jesus Oh What a Wonderful Child",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "11",
+            "title": "God Rest Ye Merry, Gentlemen",
+            "badge": "",
+            "lyrics": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "naul-principle-of-my-soul",
+    "artist": "나얼 (NAUL)",
+    "title": "Principle of My Soul",
+    "subtitle": "1st Album · LP · 2012",
+    "cover": "naul.jpg",
+    "tags": [
+      "rnb",
+      "night"
+    ],
+    "tagLabel": "R&B·소울 · 1집",
+    "pairing": "",
+    "pairingNote": "",
+    "intro": "나얼의 솔로 데뷔 앨범 10주년 기념 LP. ‘바람기억’, ‘기억리듬’, ‘Soul Fever’처럼 진한 소울이 10곡에 담겨 있습니다.",
+    "sides": [
+      {
+        "name": "SIDE A",
+        "tracks": [
+          {
+            "no": "01",
+            "title": "Soul Fever",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "02",
+            "title": "기억리듬",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "03",
+            "title": "You & Me",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "04",
+            "title": "My Girl",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "05",
+            "title": "Missing You",
+            "badge": "",
+            "lyrics": ""
+          }
+        ]
+      },
+      {
+        "name": "SIDE B",
+        "tracks": [
+          {
+            "no": "06",
+            "title": "Love Dawn",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "07",
+            "title": "바람기억",
+            "badge": "대표곡",
+            "lyrics": ""
+          },
+          {
+            "no": "08",
+            "title": "이별시작",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "09",
+            "title": "여전히 난",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "10",
+            "title": "Stone of Zion",
+            "badge": "",
+            "lyrics": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "coldplay-parachutes",
+    "artist": "Coldplay",
+    "title": "Parachutes",
+    "subtitle": "1st Album · 2000",
+    "cover": "parachutes.jpg",
+    "tags": [
+      "pop",
+      "night"
+    ],
+    "tagLabel": "록 · 1집",
+    "pairing": "",
+    "pairingNote": "",
+    "intro": "Coldplay의 데뷔 앨범. ‘Yellow’, ‘Trouble’, ‘Don't Panic’처럼 조용하지만 오래 남는 멜로디가 가득합니다.",
+    "sides": [
+      {
+        "name": "SIDE A",
+        "tracks": [
+          {
+            "no": "01",
+            "title": "Don't Panic",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "02",
+            "title": "Shiver",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "03",
+            "title": "Spies",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "04",
+            "title": "Sparks",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "05",
+            "title": "Yellow",
+            "badge": "대표곡",
+            "lyrics": "Look at the stars\nLook how they shine for you\nAnd everything you do\nYeah, they were all yellow"
+          }
+        ]
+      },
+      {
+        "name": "SIDE B",
+        "tracks": [
+          {
+            "no": "06",
+            "title": "Trouble",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "07",
+            "title": "Parachutes",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "08",
+            "title": "High Speed",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "09",
+            "title": "We Never Change",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "10",
+            "title": "Everything's Not Lost",
+            "badge": "",
+            "lyrics": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "beatles-abbey-road",
+    "artist": "The Beatles",
+    "title": "Abbey Road",
+    "subtitle": "Album · 1969",
+    "cover": "abbey.jpg",
+    "tags": [
+      "pop",
+      "night"
+    ],
+    "tagLabel": "록 · 명반",
+    "pairing": "",
+    "pairingNote": "",
+    "intro": "비틀스의 마지막 녹음 앨범. ‘Come Together’, ‘Something’, ‘Here Comes the Sun’과 후반부 메들리가 한 장에 이어집니다.",
+    "sides": [
+      {
+        "name": "SIDE A",
+        "tracks": [
+          {
+            "no": "01",
+            "title": "Come Together",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "02",
+            "title": "Something",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "03",
+            "title": "Maxwell's Silver Hammer",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "04",
+            "title": "Oh! Darling",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "05",
+            "title": "Octopus's Garden",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "06",
+            "title": "I Want You (She's So Heavy)",
+            "badge": "",
+            "lyrics": ""
+          }
+        ]
+      },
+      {
+        "name": "SIDE B",
+        "tracks": [
+          {
+            "no": "07",
+            "title": "Here Comes the Sun",
+            "badge": "대표곡",
+            "lyrics": "Here comes the sun\nHere comes the sun\nAnd I say it's all right"
+          },
+          {
+            "no": "08",
+            "title": "Because",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "09",
+            "title": "You Never Give Me Your Money",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "10",
+            "title": "Sun King",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "11",
+            "title": "Mean Mr. Mustard",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "12",
+            "title": "Polythene Pam",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "13",
+            "title": "She Came in Through the Bathroom Window",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "14",
+            "title": "Golden Slumbers",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "15",
+            "title": "Carry That Weight",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "16",
+            "title": "The End",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "17",
+            "title": "Her Majesty",
+            "badge": "",
+            "lyrics": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "radiohead-pablo-honey",
+    "artist": "Radiohead",
+    "title": "Pablo Honey",
+    "subtitle": "1st Album · 1993",
+    "cover": "pablo.jpg",
+    "tags": [
+      "pop",
+      "night"
+    ],
+    "tagLabel": "록 · 1집",
+    "pairing": "",
+    "pairingNote": "",
+    "intro": "Radiohead의 데뷔 앨범. ‘Creep’을 비롯해 90년대 초 영국 기타 록의 질감이 그대로 담겨 있습니다.",
+    "sides": [
+      {
+        "name": "SIDE A",
+        "tracks": [
+          {
+            "no": "01",
+            "title": "You",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "02",
+            "title": "Creep",
+            "badge": "대표곡",
+            "lyrics": "When you were here before\nCouldn't look you in the eye\nYou're just like an angel\nYour skin makes me cry"
+          },
+          {
+            "no": "03",
+            "title": "How Do You?",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "04",
+            "title": "Stop Whispering",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "05",
+            "title": "Thinking About You",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "06",
+            "title": "Anyone Can Play Guitar",
+            "badge": "",
+            "lyrics": ""
+          }
+        ]
+      },
+      {
+        "name": "SIDE B",
+        "tracks": [
+          {
+            "no": "07",
+            "title": "Ripcord",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "08",
+            "title": "Vegetable",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "09",
+            "title": "Prove Yourself",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "10",
+            "title": "I Can't",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "11",
+            "title": "Lurgee",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "12",
+            "title": "Blow Out",
+            "badge": "",
+            "lyrics": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ydbb-1-25",
+    "artist": "유다빈밴드 (YdBB)",
+    "title": "YdBB 1.25",
+    "subtitle": "Compilation Album · LP · 2026",
+    "cover": "ydbb.jpg",
+    "tags": [
+      "indie"
+    ],
+    "tagLabel": "인디 록 · 컴필레이션",
+    "intro": "유다빈밴드의 정규 1집과 2집 사이, 그 시간에 하나씩 전해졌던 싱글들을 모은 컴필레이션 LP. '꿈보다 더'에서 '계속 웃을 순 없어!'까지, 오래 전에 써 둔 편지를 다시 펼쳐보는 마음으로 8곡을 담았습니다. 180g 블랙 바이닐로 2026년 11월에 나온 신보예요.",
+    "sides": [
+      {
+        "name": "SIDE A",
+        "tracks": [
+          {
+            "no": "01",
+            "title": "꿈보다 더",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "02",
+            "title": "Calling",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "03",
+            "title": "Once",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "04",
+            "title": "오늘은 잠에 들 거에요",
+            "badge": "",
+            "lyrics": ""
+          }
+        ]
+      },
+      {
+        "name": "SIDE B",
+        "tracks": [
+          {
+            "no": "05",
+            "title": "털어버리자 (Feat. 하현상)",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "06",
+            "title": "항해",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "07",
+            "title": "Get Lucky!",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "08",
+            "title": "계속 웃을 순 없어!",
+            "badge": "",
+            "lyrics": ""
+          }
+        ]
+      }
+    ],
+    "pairing": "",
+    "pairingNote": ""
+  },
+  {
+    "id": "big-naughty-cobalt-navy",
+    "artist": "빅나티 (BIG Naughty)",
+    "title": "코발트와 네이비 그 사이",
+    "subtitle": "6th EP · LP · 2026",
+    "cover": "bn.jpg",
+    "tags": [
+      "rnb",
+      "night"
+    ],
+    "tagLabel": "R&B·소울 · 6th EP",
+    "intro": "저녁에서 깊은 새벽의 네이비를 지나 어렴풋이 동이 트는 코발트빛까지, 그 고요한 시간의 흐름을 13곡에 담은 빅나티의 새 EP. 개리, 10CM, 선우정아, 이성우 of NoBrain, 식케이 등이 함께했고 '안녕'과 '메아리'가 타이틀입니다. 밤 늦게 매장에 두기 좋은 한 장이에요.",
+    "sides": [
+      {
+        "name": "SIDE A",
+        "tracks": [
+          {
+            "no": "01",
+            "title": "안녕",
+            "badge": "타이틀",
+            "lyrics": ""
+          },
+          {
+            "no": "02",
+            "title": "은닉 (Feat. Glen Check)",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "03",
+            "title": "December (Feat. 신인류)",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "04",
+            "title": "무리했었던 약속들 (Feat. 개리)",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "05",
+            "title": "딱 1년만 (Feat. 10CM)",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "06",
+            "title": "팔과 다리 (Feat. 이성우 of NoBrain)",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "07",
+            "title": "ㄱㅅㄲ (Feat. 식케이 (Sik-K))",
+            "badge": "",
+            "lyrics": ""
+          }
+        ]
+      },
+      {
+        "name": "SIDE B",
+        "tracks": [
+          {
+            "no": "08",
+            "title": "난리블루스 (Feat. 최성)",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "09",
+            "title": "이제우린뭣도아니고 (Feat. 밍기뉴)",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "10",
+            "title": "메아리 (Feat. 선우정아)",
+            "badge": "타이틀",
+            "lyrics": ""
+          },
+          {
+            "no": "11",
+            "title": "전화해주세요 (Feat. jisokuryClub)",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "12",
+            "title": "Let Me Love You (Feat. blah)",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "13",
+            "title": "For the First Time, I'm In Love (Feat. Yescoba)",
+            "badge": "",
+            "lyrics": ""
+          }
+        ]
+      }
+    ],
+    "pairing": "",
+    "pairingNote": ""
+  },
+  {
+    "id": "hyukoh-through-love",
+    "artist": "혁오 (HYUKOH)",
+    "title": "사랑으로 (through love)",
+    "subtitle": "5th Album · LP · 2020",
+    "cover": "hyukoh.jpg",
+    "tags": [
+      "indie",
+      "night"
+    ],
+    "tagLabel": "인디 록 · 5집",
+    "intro": "혁오의 다섯 번째 정규앨범. 6곡 모두가 타이틀이자 하나의 긴 곡처럼 이어지도록 마스터링했고, 커버에는 볼프강 틸만스의 사진 〈Osterwaldstrasse〉(2011)가 쓰였습니다. 화단의 식물들이 서로 다른 속도로 시들어가는 사진처럼, 매장에서도 한 면을 통째로 천천히 들어 보시길 권해요.",
+    "sides": [
+      {
+        "name": "SIDE A",
+        "tracks": [
+          {
+            "no": "01",
+            "title": "Help",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "02",
+            "title": "Hey Sun",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "03",
+            "title": "Silverhair Express",
+            "badge": "",
+            "lyrics": ""
+          }
+        ]
+      },
+      {
+        "name": "SIDE B",
+        "tracks": [
+          {
+            "no": "04",
+            "title": "Flat Dog",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "05",
+            "title": "World of the Forgotten",
+            "badge": "",
+            "lyrics": ""
+          },
+          {
+            "no": "06",
+            "title": "New Born",
+            "badge": "",
+            "lyrics": ""
+          }
+        ]
+      }
+    ],
+    "pairing": "",
+    "pairingNote": ""
+  }
+];
+
+const FILTERS = [
+  { key: "all", label: "전체" },
+  { key: "indie", label: "인디 록" },
+  { key: "rnb", label: "R&B·소울" },
+  { key: "jazz", label: "재즈" },
+  { key: "pop", label: "팝·록" },
+  { key: "ost", label: "OST·클래식" },
+  { key: "xmas", label: "크리스마스" },
+  { key: "night", label: "밤·감성" },
+  { key: "pairing", label: "추천 페어링" }
+];
+
+const albumGrid = document.getElementById("albumGrid");
+const emptyMsg = document.getElementById("emptyMsg");
+const listView = document.getElementById("listView");
+const detailView = document.getElementById("detailView");
+const detailContent = document.getElementById("detailContent");
+const chipsEl = document.getElementById("filterChips");
+
+let currentFilter = "all";
+let searchQuery = "";
+
+function countFor(key) {
+  if (key === "all") return ALBUMS.length;
+  if (key === "pairing") return ALBUMS.filter(a => a.pairing).length;
+  return ALBUMS.filter(a => a.tags.includes(key)).length;
+}
+
+function renderChips() {
+  chipsEl.innerHTML = "";
+  FILTERS.forEach(f => {
+    const b = document.createElement("button");
+    b.className = "chip" + (f.key === currentFilter ? " active" : "");
+    b.dataset.filter = f.key;
+    b.textContent = f.label + " (" + countFor(f.key) + ")";
+    chipsEl.appendChild(b);
+  });
+}
+
+function renderList() {
+  const q = searchQuery.trim().toLowerCase();
+  const filtered = ALBUMS.filter(a => {
+    const matchFilter = currentFilter === "all"
+      || (currentFilter === "pairing" ? !!a.pairing : a.tags.includes(currentFilter));
+    if (!matchFilter) return false;
+    if (!q) return true;
+    const inAlbum = a.title.toLowerCase().includes(q) || a.artist.toLowerCase().includes(q) || (a.subtitle || "").toLowerCase().includes(q);
+    const inTracks = a.sides.some(s => s.tracks.some(t => t.title.toLowerCase().includes(q)));
+    return inAlbum || inTracks;
+  });
+
+  albumGrid.innerHTML = "";
+  emptyMsg.style.display = filtered.length ? "none" : "block";
+
+  filtered.forEach(a => {
+    const btn = document.createElement("button");
+    btn.className = "album-card";
+    const trackCount = a.sides.reduce((n, s) => n + s.tracks.length, 0);
+    const cardLine = a.pairing
+      ? `✦ ${a.pairing}`
+      : (a.subtitle || `총 ${trackCount}곡`);
+    btn.innerHTML = `
+      <div class="cover-wrap">
+        <div class="vinyl-peek"></div>
+        <img class="cover-img" src="${a.cover}" alt="${a.title}" loading="lazy">
+      </div>
+      <div class="card-info">
+        <span class="card-tag">${a.tagLabel}</span>
+        <h2 class="card-title">${a.title}</h2>
+        <p class="card-artist">${a.artist}</p>
+        <div class="card-pairing">${cardLine}</div>
+      </div>
+    `;
+    btn.addEventListener("click", () => openDetail(a.id));
+    albumGrid.appendChild(btn);
+  });
+}
+
+function openDetail(id) {
+  const album = ALBUMS.find(a => a.id === id);
+  if (!album) return;
+
+  let sidesHtml = "";
+  album.sides.forEach(side => {
+    sidesHtml += `<div class="side-label">${side.name}</div><div class="track-list">`;
+    side.tracks.forEach((t, idx) => {
+      const badge = t.badge ? `<span class="track-badge">${t.badge}</span>` : "";
+      const lyricsBody = t.lyrics
+        ? `<p class="lyrics-text">${t.lyrics.replace(/&/g,"&amp;").replace(/</g,"&lt;")}</p>`
+        : `<p class="lyrics-empty">이 곡의 가사는 곧 채워질 예정이에요. 듣고 싶으신 곡은 직원에게 말씀해 주세요!</p>`;
+      sidesHtml += `
+        <div class="track-item" data-track="${side.name}-${idx}">
+          <button class="track-btn" type="button">
+            <span class="track-num">${t.no}</span>
+            <span class="track-name">${t.title}</span>
+            ${badge}
+            <span class="track-arrow">▾</span>
+          </button>
+          <div class="lyrics-panel">${lyricsBody}</div>
+        </div>
+      `;
+    });
+    sidesHtml += `</div>`;
+  });
+
+  detailContent.innerHTML = `
+    <div class="hero">
+      <div class="hero-top">
+        <img class="hero-cover" src="${album.cover}" alt="${album.title}">
+        <div class="hero-meta">
+          <div class="hero-kicker">FROM OUR ARCHIVE</div>
+          <h2 class="hero-title">${album.title}</h2>
+          <p class="hero-artist">${album.artist}</p>
+          <div class="hero-year">${album.subtitle}</div>
+        </div>
+      </div>
+      <div class="note-box">
+        <div class="note-label">ALBUM NOTE</div>
+        <div>${album.intro}</div>
+      </div>
+      ${album.pairing ? `<div class="pairing-box">
+        <strong>✦ 시그니처 페어링 · ${album.pairing}</strong><br>
+        ${album.pairingNote}
+      </div>` : ""}
+    </div>
+
+    <div class="tracks-section">
+      <div class="section-head">
+        <h3 class="section-title">수록곡 & 가사</h3>
+        <span class="section-hint">곡을 누르면 가사가 펼쳐져요</span>
+      </div>
+      ${sidesHtml}
+    </div>
+  `;
+
+  detailContent.querySelectorAll(".track-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const item = btn.closest(".track-item");
+      item.classList.toggle("open");
+    });
+  });
+
+  listView.classList.add("hidden");
+  detailView.classList.add("open");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+document.getElementById("backBtn").addEventListener("click", () => {
+  detailView.classList.remove("open");
+  listView.classList.remove("hidden");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+document.getElementById("searchInput").addEventListener("input", (e) => {
+  searchQuery = e.target.value;
+  renderList();
+});
+
+chipsEl.addEventListener("click", (e) => {
+  const chip = e.target.closest(".chip");
+  if (!chip) return;
+  document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+  chip.classList.add("active");
+  currentFilter = chip.dataset.filter;
+  renderList();
+});
+
+renderChips();
+renderList();
+</script>
+</body>
+</html>

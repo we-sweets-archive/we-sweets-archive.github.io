@@ -80,6 +80,33 @@
   .note-label { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 6px; }
   .pairing-box { border: 1px dashed var(--accent); background: var(--accent-soft); border-radius: 14px; padding: 12px 14px; font-size: 13.5px; }
   .pairing-box strong { color: var(--accent); }
+
+  /* ---------- 한 줄 방명록 ---------- */
+  .guest-section { margin-top: 20px; }
+  .guest-card { background: var(--bg-card); border: 1px solid var(--line); border-radius: 18px; padding: 16px 15px 15px; box-shadow: var(--shadow); }
+  .guest-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 0 2px 11px; }
+  .guest-title { font-family: 'Hahmlet', serif; font-size: 16px; font-weight: 600; margin: 0; }
+  .guest-head-hint { font-size: 11.5px; color: var(--ink-muted); }
+  .guest-form { display: block; }
+  .guest-fields { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 8px; }
+  .guest-field { width: 100%; min-width: 0; padding: 10px 12px; border-radius: 11px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); font-size: 13.5px; font-family: inherit; outline: none; }
+  .guest-field:focus { border-color: var(--ink-muted); background: var(--bg-card); }
+  .guest-field::placeholder { color: var(--ink-muted); }
+  .guest-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 8px; }
+  .guest-length { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: var(--ink-muted); }
+  .guest-submit { padding: 9px 20px; border-radius: 999px; border: 1px solid var(--ink); background: var(--ink); color: var(--bg); font-family: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; transition: opacity 0.15s ease; }
+  .guest-submit:active { transform: scale(0.985); }
+  .guest-submit:disabled { opacity: 0.45; cursor: default; }
+  .guest-note { font-size: 12.5px; color: var(--ink-soft); margin: 10px 2px 0; }
+  .guest-note:empty { display: none; }
+  .guest-note.good { color: var(--accent); font-weight: 600; }
+  .guest-list { list-style: none; margin: 6px 0 0; padding: 0; }
+  .guest-item { padding: 11px 2px; border-top: 1px solid var(--line); }
+  .guest-item-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .guest-item-name { font-size: 12.5px; font-weight: 700; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .guest-item-date { flex: 0 0 auto; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink-muted); }
+  .guest-item-msg { margin: 3px 0 0; font-size: 14px; line-height: 1.55; color: var(--ink); overflow-wrap: anywhere; }
+  .guest-empty { border-top: 0; color: var(--ink-muted); font-size: 13px; text-align: center; padding: 18px 0 8px; }
   .tracks-section { margin-top: 18px; }
   .section-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; padding: 0 2px; gap: 8px; }
   .section-title { font-family: 'Hahmlet', serif; font-size: 16px; font-weight: 600; margin: 0; }
@@ -217,8 +244,7 @@ const ALBUMS = [
     "subtitle": "1st Full Album · 2025",
     "cover": "cbw1.png",
     "tags": [
-      "indie",
-      "day"
+      "indie"
     ],
     "tagLabel": "인디 록 · 빈티지 사운드",
     "pairing": "커스터드 푸딩 + 아이스 아메리카노",
@@ -346,7 +372,7 @@ const ALBUMS = [
     "tags": [
       "indie"
     ],
-    "tagLabel": "밤·감성 · 서정적 록",
+    "tagLabel": "서정적 록",
     "pairing": "",
     "pairingNote": "",
     "intro": "찰리빈웍스의 초기·주요 작업들 중 아날로그 LP 질감으로 다시 듣고 싶은 12곡을 고른 셀렉션 음반입니다. ‘Purpose’로 문을 열어 ‘유목민’, ‘FINE RAIN’, 마지막 곡 ‘Tale’까지 한 편의 짧은 영화처럼 흘러갑니다.",
@@ -478,8 +504,7 @@ const ALBUMS = [
     "subtitle": "1st Album · Red Vinyl",
     "cover": "bs201.jpg",
     "tags": [
-      "indie",
-      "day"
+      "indie"
     ],
     "tagLabel": "시그니처 · 인디 명반",
     "pairing": "초콜릿 무스 + 아메리카노",
@@ -900,8 +925,7 @@ const ALBUMS = [
     "subtitle": "3rd Album · 2LP · 2023",
     "cover": "dc.jpg",
     "tags": [
-      "rnb",
-      "night"
+      "rnb"
     ],
     "tagLabel": "R&B·소울 · 3집",
     "pairing": "",
@@ -1072,8 +1096,7 @@ const ALBUMS = [
     "subtitle": "Album · 2021",
     "cover": "ma.jpg",
     "tags": [
-      "rnb",
-      "day"
+      "rnb"
     ],
     "tagLabel": "R&B·소울 · 소프트",
     "pairing": "",
@@ -1171,8 +1194,7 @@ const ALBUMS = [
     "subtitle": "2nd Album · 2018",
     "cover": "cp.jpg",
     "tags": [
-      "pop",
-      "day"
+      "pop"
     ],
     "tagLabel": "팝 · 2집",
     "pairing": "",
@@ -1316,8 +1338,7 @@ const ALBUMS = [
     "cover": "ha.jpg",
     "tags": [
       "ost",
-      "xmas",
-      "day"
+      "xmas"
     ],
     "tagLabel": "영화 OST · 크리스마스",
     "pairing": "소프트아이스크림 + 초콜릿라떼",
@@ -1514,8 +1535,7 @@ const ALBUMS = [
     "subtitle": "1st Album · 2016",
     "cover": "nine.jpg",
     "tags": [
-      "pop",
-      "day"
+      "pop"
     ],
     "tagLabel": "팝 · 데뷔앨범",
     "pairing": "",
@@ -1748,8 +1768,7 @@ const ALBUMS = [
     "cover": "loveact.jpg",
     "tags": [
       "ost",
-      "xmas",
-      "night"
+      "xmas"
     ],
     "tagLabel": "영화 OST · 크리스마스",
     "pairing": "라즈베리 요거트 푸딩 + 초콜릿라떼",
@@ -1965,8 +1984,7 @@ const ALBUMS = [
     "subtitle": "2nd Album · 2022",
     "cover": "sza.jpg",
     "tags": [
-      "rnb",
-      "night"
+      "rnb"
     ],
     "tagLabel": "R&B·소울 · 2집",
     "pairing": "아포가토",
@@ -2209,8 +2227,7 @@ const ALBUMS = [
     "subtitle": "Album · 1956",
     "cover": "chet.jpg",
     "tags": [
-      "jazz",
-      "night"
+      "jazz"
     ],
     "tagLabel": "재즈 · 보컬",
     "pairing": "바스크치즈케이크 + 아메리카노",
@@ -2362,8 +2379,7 @@ const ALBUMS = [
     "subtitle": "영화 OST · 1999",
     "cover": "nott.jpg",
     "tags": [
-      "ost",
-      "night"
+      "ost"
     ],
     "tagLabel": "영화 OST · 로맨스",
     "pairing": "",
@@ -2588,8 +2604,7 @@ const ALBUMS = [
     "tags": [
       "jazz",
       "xmas",
-      "ost",
-      "night"
+      "ost"
     ],
     "tagLabel": "크리스마스 재즈",
     "pairing": "",
@@ -2714,8 +2729,7 @@ const ALBUMS = [
     "subtitle": "2nd Album · LP · 2026",
     "cover": "hyun-boat.jpg",
     "tags": [
-      "indie",
-      "day"
+      "indie"
     ],
     "tagLabel": "인디 록 · 2집",
     "pairing": "",
@@ -2823,8 +2837,7 @@ const ALBUMS = [
     "cover": "jazzdisney2.jpg",
     "tags": [
       "jazz",
-      "ost",
-      "day"
+      "ost"
     ],
     "tagLabel": "재즈 · 디즈니",
     "pairing": "",
@@ -2949,8 +2962,7 @@ const ALBUMS = [
     "subtitle": "1st Album · 2011",
     "cover": "tcm.jpg",
     "tags": [
-      "indie",
-      "day"
+      "indie"
     ],
     "tagLabel": "인디 · 포크",
     "pairing": "",
@@ -3085,8 +3097,7 @@ const ALBUMS = [
     "cover": "dpp.jpg",
     "tags": [
       "ost",
-      "jazz",
-      "day"
+      "jazz"
     ],
     "tagLabel": "피아노 · 디즈니",
     "pairing": "",
@@ -3238,8 +3249,7 @@ const ALBUMS = [
     "subtitle": "Album · 1977",
     "cover": "mellow.jpg",
     "tags": [
-      "jazz",
-      "night"
+      "jazz"
     ],
     "tagLabel": "재즈 · 피아노 트리오",
     "pairing": "",
@@ -3319,8 +3329,7 @@ const ALBUMS = [
     "subtitle": "영화 OST · 2005",
     "cover": "pride.jpg",
     "tags": [
-      "ost",
-      "day"
+      "ost"
     ],
     "tagLabel": "영화 OST · 클래식",
     "pairing": "",
@@ -3620,8 +3629,7 @@ const ALBUMS = [
     "subtitle": "2nd Album · 2011",
     "cover": "adele21.jpg",
     "tags": [
-      "pop",
-      "day"
+      "pop"
     ],
     "tagLabel": "팝 · 2집",
     "pairing": "",
@@ -3746,8 +3754,7 @@ const ALBUMS = [
     "subtitle": "Live Album · 1962",
     "cover": "debby.jpg",
     "tags": [
-      "jazz",
-      "night"
+      "jazz"
     ],
     "tagLabel": "재즈 · 라이브",
     "pairing": "",
@@ -3828,8 +3835,7 @@ const ALBUMS = [
     "cover": "xhits.jpg",
     "tags": [
       "xmas",
-      "jazz",
-      "day"
+      "jazz"
     ],
     "tagLabel": "크리스마스 · 재즈",
     "pairing": "",
@@ -4036,8 +4042,7 @@ const ALBUMS = [
     "cover": "natking.jpg",
     "tags": [
       "xmas",
-      "jazz",
-      "night"
+      "jazz"
     ],
     "tagLabel": "크리스마스 · 보컬",
     "pairing": "",
@@ -4190,8 +4195,7 @@ const ALBUMS = [
     "cover": "mariah.jpg",
     "tags": [
       "xmas",
-      "pop",
-      "day"
+      "pop"
     ],
     "tagLabel": "크리스마스 · 팝",
     "pairing": "",
@@ -4316,8 +4320,7 @@ const ALBUMS = [
     "subtitle": "1st Album · LP · 2012",
     "cover": "naul.jpg",
     "tags": [
-      "rnb",
-      "night"
+      "rnb"
     ],
     "tagLabel": "R&B·소울 · 1집",
     "pairing": "",
@@ -4433,8 +4436,7 @@ const ALBUMS = [
     "subtitle": "1st Album · 2000",
     "cover": "parachutes.jpg",
     "tags": [
-      "pop",
-      "day"
+      "pop"
     ],
     "tagLabel": "록 · 1집",
     "pairing": "",
@@ -4550,8 +4552,7 @@ const ALBUMS = [
     "subtitle": "Album · 1969",
     "cover": "abbey.jpg",
     "tags": [
-      "pop",
-      "day"
+      "pop"
     ],
     "tagLabel": "록 · 명반",
     "pairing": "",
@@ -4730,8 +4731,7 @@ const ALBUMS = [
     "subtitle": "1st Album · 1993",
     "cover": "pablo.jpg",
     "tags": [
-      "pop",
-      "day"
+      "pop"
     ],
     "tagLabel": "록 · 1집",
     "pairing": "",
@@ -4865,8 +4865,7 @@ const ALBUMS = [
     "subtitle": "Compilation Album · LP · 2026",
     "cover": "ydbb.jpg",
     "tags": [
-      "indie",
-      "day"
+      "indie"
     ],
     "tagLabel": "인디 록 · 컴필레이션",
     "intro": "유다빈밴드의 정규 1집과 2집 사이, 그 시간에 하나씩 전해졌던 싱글들을 모은 컴필레이션 LP. '꿈보다 더'에서 '계속 웃을 순 없어!'까지, 오래 전에 써 둔 편지를 다시 펼쳐보는 마음으로 8곡을 담았습니다. 180g 블랙 바이닐로 2026년 11월에 나온 신보예요.",
@@ -4964,8 +4963,7 @@ const ALBUMS = [
     "subtitle": "6th EP · LP · 2026",
     "cover": "bn.jpg",
     "tags": [
-      "rnb",
-      "night"
+      "rnb"
     ],
     "tagLabel": "R&B·소울 · 6th EP",
     "intro": "저녁에서 깊은 새벽의 네이비를 지나 어렴풋이 동이 트는 코발트빛까지, 그 고요한 시간의 흐름을 13곡에 담은 빅나티의 새 EP. 개리, 10CM, 선우정아, 이성우 of NoBrain, 식케이 등이 함께했고 '안녕'과 '메아리'가 타이틀입니다. 밤 늦게 매장에 두기 좋은 한 장이에요.",
@@ -5108,8 +5106,7 @@ const ALBUMS = [
     "subtitle": "5th Album · LP · 2020",
     "cover": "hyukoh.jpg",
     "tags": [
-      "indie",
-      "night"
+      "indie"
     ],
     "tagLabel": "인디 록 · 5집",
     "intro": "혁오의 다섯 번째 정규앨범. 6곡 모두가 타이틀이자 하나의 긴 곡처럼 이어지도록 마스터링했고, 커버에는 볼프강 틸만스의 사진 〈Osterwaldstrasse〉(2011)가 쓰였습니다. 화단의 식물들이 서로 다른 속도로 시들어가는 사진처럼, 매장에서도 한 면을 통째로 천천히 들어 보시길 권해요.",
@@ -5191,8 +5188,7 @@ const ALBUMS = [
     "tags": [
       "xmas",
       "jazz",
-      "pop",
-      "day"
+      "pop"
     ],
     "tagLabel": "크리스마스 · 보컬",
     "intro": "데이비드 포스터와 밥 록이 프로듀싱한 마이클 부블레의 첫 크리스마스 앨범. 빅밴드 편성으로 다시 부른 ‘It’s Beginning to Look a Lot Like Christmas’, ‘Have Yourself a Merry Little Christmas’에 샤니아 트웨인과의 ‘White Christmas’, 탈리아와 함께한 ‘Mis Deseos / Feliz Navidad’가 담겼습니다. 부블레가 직접 쓴 신곡 ‘Cold December Night’도 한 자리를 차지해요. LP에는 마지막에 짧은 크리스마스 인사말까지 담겨 있어, 12월 매장에서 가장 자주 손이 가는 한 장입니다.",
@@ -5362,8 +5358,7 @@ const ALBUMS = [
     "subtitle": "1st EP · LP · 2014/2026",
     "cover": "hyuk20.jpg",
     "tags": [
-      "indie",
-      "day"
+      "indie"
     ],
     "tagLabel": "인디 록 · EP",
     "intro": "2014년 가을 혁오가 처음 내놓은 EP [20]. ‘위잉위잉’ 한 곡이 입소문을 타고 퍼지면서 밴드의 이름이 세상에 알려졌습니다. Lonely부터 I Have No Hometown까지 담백한 여섯 곡이 2026년 1월, 180g 블랙 바이닐 게이트폴드로 다시 나왔어요.",
@@ -5443,8 +5438,7 @@ const ALBUMS = [
     "subtitle": "2nd EP · LP · 2015/2026",
     "cover": "hyuk22.jpg",
     "tags": [
-      "indie",
-      "day"
+      "indie"
     ],
     "tagLabel": "인디 록 · EP",
     "intro": "이듬해인 2015년에 나온 두 번째 EP [22]. ‘와리가리’의 느긋한 그루브, ‘큰새’와 ‘공드리’의 여백이 A면과 B면에 세 곡씩 나뉘어 담겼습니다. 2026년 재발매반이라 매장에서 틀면 저음이 한결 편안해요.",
@@ -5524,8 +5518,7 @@ const ALBUMS = [
     "subtitle": "3rd EP · LP · 2018/2026",
     "cover": "hyuk24.jpg",
     "tags": [
-      "indie",
-      "day"
+      "indie"
     ],
     "tagLabel": "인디 록 · EP",
     "intro": "2018년 EP [24 : How to find true love and happiness]. ‘LOVE YA!’와 ‘Citizen Kane’, ‘Gang Gang Schiele’까지, 스물넷의 혁오가 사랑과 서울을 이야기하는 여섯 곡입니다. 2026년 1월 클리어 레드 컬러반으로 다시 나왔어요.",
@@ -5606,8 +5599,7 @@ const ALBUMS = [
     "cover": "shinjihoon1.jpg",
     "favorite": true,
     "tags": [
-      "indie",
-      "night"
+      "indie"
     ],
     "tagLabel": "발라드 · 1집",
     "intro": "신지훈의 첫 정규앨범 [별과 추억과 시] (2022). ‘스물하나 열다섯’과 ‘밤의 창가에서’를 더블 타이틀로, 스물하나가 지나온 열 개의 시절을 담담하게 노래합니다. 2026년에 처음 LP로 나온 반이에요.",
@@ -5723,8 +5715,7 @@ const ALBUMS = [
     "subtitle": "EP · LP · 2026",
     "cover": "phs-ae.jpg",
     "tags": [
-      "pop",
-      "night"
+      "pop"
     ],
     "tagLabel": "발라드 · EP",
     "intro": "박효신의 2026년 EP [A & E]. Stellar Night로 문을 열어 AE, Any Love를 지나 Prayer로 닫는 일곱 곡이 A면 세 곡, B면 네 곡으로 나뉩니다. 아기 사진을 콜라주한 표지처럼, 시작과 끝을 한 장에 나란히 놓은 앨범이에요.",
@@ -5813,8 +5804,7 @@ const ALBUMS = [
     "subtitle": "Best Album · LP · 2024/2026",
     "cover": "byunjinsub.jpg",
     "tags": [
-      "pop",
-      "day"
+      "pop"
     ],
     "tagLabel": "발라드 · 베스트",
     "intro": "1980~90년대를 대표하는 변진섭의 히트곡 12곡을 한 장에 모은 [GREAT HITS]. ‘홀로 된다는 것’, ‘새들처럼’, ‘숙녀에게’, ‘너에게로 또 다시’까지 MRC 사운드랩이 리마스터한 180g LP입니다. 부모님 세대도, 저희 세대도 같이 흥얼거리게 되는 앨범이에요.",
@@ -5948,8 +5938,7 @@ const ALBUMS = [
     "subtitle": "4th Album pt.1 · 45RPM LP · 2025",
     "cover": "jannabi41.jpg",
     "tags": [
-      "indie",
-      "day"
+      "indie"
     ],
     "tagLabel": "아트 록 · 4집 pt.1",
     "intro": "잔나비 정규 4집의 앞쪽 절반, [사운드 오브 뮤직 pt.1] (2025). aespa 카리나가 함께한 ‘사랑의이름으로!’가 타이틀이고, ‘뮤직’부터 ‘모든 소년 소녀들2 : 무지개’까지 여덟 곡이 45RPM LP 한 장에 담겼습니다. pt.2와 나란히 세워 두고 들어 보세요.",
@@ -6047,8 +6036,7 @@ const ALBUMS = [
     "subtitle": "4th Album pt.2 · LP · 2025",
     "cover": "jannabi42.jpg",
     "tags": [
-      "indie",
-      "day"
+      "indie"
     ],
     "tagLabel": "아트 록 · 4집 pt.2",
     "intro": "같은 해 가을에 나온 [사운드 오브 뮤직 pt.2 : LIFE]. ‘첫사랑은 안녕히-’가 타이틀이고, 양희은이 함께한 ‘잭 케루악’과 이수현이 함께한 ‘마더’까지 열두 곡입니다. pt.1이 가벼운 쪽이라면 이쪽은 묵직한 쪽이라, 해 질 무렵 매장에 잘 어울려요.",
@@ -6299,8 +6287,7 @@ const ALBUMS = [
     "cover": "akmu-flowering.jpg",
     "tags": [
       "pop",
-      "indie",
-      "day"
+      "indie"
     ],
     "tagLabel": "포크 팝 · 정규 4집",
     "intro": "악뮤의 정규 4집 [개화] (2026). ‘기쁨, 슬픔, 아름다운 마음’이 타이틀이고, ‘소문의 낙원’에서 ‘얼룩’까지 열한 곡이 A면 다섯 곡, B면 여섯 곡으로 나뉩니다. 흰 자켓 가운데 두 송이 꽃 그림이 인상적인 2026년 10월 게이트폴드 1LP예요.",
@@ -6426,8 +6413,7 @@ const ALBUMS = [
     "cover": "hyunchang-blue.jpg",
     "favorite": true,
     "tags": [
-      "indie",
-      "night"
+      "indie"
     ],
     "tagLabel": "인디 포크 · EP 1집",
     "intro": "2020년 가을, 밤을 지내기 어려웠던 계절에서 시작된 김현창의 첫 EP. 파랑에게 손을 흔들면 늘 검정이 찾아왔다는 마음을 다섯 곡에 담았고, 2026년 SSE RECORD LP에는 LP에만 담긴 ‘겨울의 병 (with 이예린)’까지 여섯 곡으로 완성됐습니다. 검정과 스카이 블루가 섞인 갤럭시 컬러 180g 45RPM, 체코 프레싱. 표지 그림은 최산호.",
@@ -6507,8 +6493,7 @@ const ALBUMS = [
     "subtitle": "Album · 180g LP · 1964/2014",
     "cover": "getz-gilberto.jpg",
     "tags": [
-      "jazz",
-      "day"
+      "jazz"
     ],
     "tagLabel": "보사노바 · 재즈 명반",
     "intro": "1964년 스탄 게츠의 테너 색소폰과 주앙 질베르투의 기타, 안토니우 카를루스 조빔의 피아노가 만나 보사노바를 세계에 알린 명반. 아스트루드 질베르투가 나른하게 부르는 ‘The Girl from Ipanema’ 한 곡만으로도 매장 공기가 바뀝니다. 2014년 애비 로드 리마스터 180g반이라 저음이 깊고 조용해요.",
@@ -6722,8 +6707,7 @@ const ALBUMS = [
     "subtitle": "2nd Album · 2LP · 2026",
     "cover": "kimfeel-journey.jpg",
     "tags": [
-      "pop",
-      "night"
+      "pop"
     ],
     "tagLabel": "발라드 · 2집 2LP",
     "intro": "김필의 두 번째 정규앨범이 게이트폴드 2LP로 나왔습니다. ‘5am’으로 조용히 문을 열어 타이틀곡 ‘Life Is Life’, ‘사라져 가 (Feat. 박지윤)’, ‘Old Friends’까지 점점 넓어지는 아홉 곡의 여정. A~D면에 나눠 담아 한 면씩 천천히 듣기 좋아요.",
@@ -6974,8 +6958,7 @@ const ALBUMS = [
     "subtitle": "3rd Album · 180g LP · 2000/2026",
     "cover": "jaurim-3.jpg",
     "tags": [
-      "indie",
-      "day"
+      "indie"
     ],
     "tagLabel": "록 · 3집 명반",
     "intro": "밀레니엄의 문을 연 자우림 3집 《the Wonderland》가 2026년 180g 블랙 바이닐로 다시 나왔습니다. ‘매직 카펫 라이드’의 파란 하늘, ‘뱀’과 ‘마왕’의 잔혹동화 같은 세계가 한 장에 담겼어요. 1,000장 한정반입니다.",
@@ -7109,8 +7092,7 @@ const ALBUMS = [
     "subtitle": "4th Album · Clear EcoRecord LP · 2008/2025",
     "cover": "coldplay-viva.jpg",
     "tags": [
-      "pop",
-      "day"
+      "pop"
     ],
     "tagLabel": "팝·록 · 4집",
     "intro": "브라이언 이노와 함께 만든 콜드플레이의 네 번째 앨범. ‘Viva La Vida’, ‘Violet Hill’, ‘Strawberry Swing’이 담긴 2008년 명반을 2025년 클리어 에코레코드로 다시 찍었습니다. 재생 플라스틱병 아홉 개로 만든 반이라 소리도, 이야기도 반짝여요.",
@@ -7226,8 +7208,7 @@ const ALBUMS = [
     "subtitle": "1st Album · 180g LP · 2003/2025",
     "cover": "tim-first.jpg",
     "tags": [
-      "rnb",
-      "night"
+      "rnb"
     ],
     "tagLabel": "R&B 발라드 · 1집",
     "intro": "2003년 데뷔와 함께 ‘사랑합니다’를 히트시킨 팀의 첫 정규앨범. 윤상, 심현보, 황성제 등이 함께한 ‘가끔씩 눈물이 나죠’, ‘재회’, ‘예전처럼’까지 열한 곡이 2025년 180g 바이닐로 돌아왔습니다.",
@@ -7487,8 +7468,7 @@ const ALBUMS = [
     "cover": "greatest-showman-ost.jpg",
     "tags": [
       "ost",
-      "pop",
-      "day"
+      "pop"
     ],
     "tagLabel": "뮤지컬 OST · 팝",
     "intro": "휴 잭맨과 젠데이아가 무대에서 부른 노래들이 그대로 담긴 2017년 영화 사운드트랙 LP입니다. 벤지 파섹과 저스틴 폴이 쓴 ‘The Greatest Show’, ‘A Million Dreams’, ‘This Is Me’까지 열한 곡을 A면 여섯 곡, B면 다섯 곡으로 나눠 담았어요. 매장에서 가장 밝게 트이는 한 장입니다.",
@@ -7613,8 +7593,7 @@ const ALBUMS = [
     "subtitle": "EP · 180g Blue Marbled LP · 2026",
     "cover": "cargarden-blue-heart.jpg",
     "tags": [
-      "rnb",
-      "night"
+      "rnb"
     ],
     "tagLabel": "R&B · 싱어송라이터",
     "intro": "카더가든이 2026년에 낸 EP 《Blue Heart》의 바이닐. A면에는 ‘LOVERS’, ‘귤피차’, ‘가만히 가만히’, ‘몽상가 아저씨’, ‘오! 형제여’ 다섯 곡을, B면에는 같은 곡들의 인스트루멘털 다섯 곡을 담아 목소리와 연주를 나눠 들을 수 있게 했습니다. 180g 블루 마블 컬러, 독일 프레싱이에요.",
@@ -7730,8 +7709,7 @@ const ALBUMS = [
     "subtitle": "Album · Blue Note Classic Vinyl · 180g LP · 1958",
     "cover": "blakey-moanin.jpg",
     "tags": [
-      "jazz",
-      "day"
+      "jazz"
     ],
     "tagLabel": "재즈 · 하드밥",
     "intro": "1958년 블루노트에서 녹음한 아트 블레이키 & 재즈 메신저스의 대표작입니다. 리 모건, 베니 골슨, 보비 티먼스가 함께한 ‘Moanin’’, ‘Along Came Betty’, ‘Blues March’까지 여섯 곡을 A면 세 곡, B면 세 곡으로 담았어요. Blue Note Classic Vinyl Reissue Series 180g으로 다시 눌렀고, 전곡 연주곡이라 가사 없이 드럼과 호른만으로 채워집니다.",
@@ -7811,8 +7789,7 @@ const ALBUMS = [
     "subtitle": "3rd Album · 180g Yellow Swirl LP · 2025",
     "cover": "kwonjina-dreamest.jpg",
     "tags": [
-      "rnb",
-      "night"
+      "rnb"
     ],
     "tagLabel": "R&B · 정규 3집",
     "intro": "권진아의 2025년 정규 3집. ‘재회’를 축으로 ‘놓아줘’, ‘Love & Hate’, ‘어른이 된 아이’까지 열 곡을 A면 다섯, B면 다섯으로 나눴습니다. 게이트폴드 커버에 180g 옐로 스월 컬러, 가사 인서트 4p와 라이너 노트 2p가 함께 들어 있어요.",
@@ -8053,8 +8030,7 @@ const ALBUMS = [
     "subtitle": "1st Album · 150g Baby Blue LP · 1998/2023",
     "cover": "koyote-1.jpg",
     "tags": [
-      "pop",
-      "day"
+      "pop"
     ],
     "tagLabel": "댄스 · 1집",
     "intro": "1998년 데뷔앨범 《순정》을 2023년에 리마스터해 150g 베이비 블루 컬러로 다시 냈습니다. ‘순정(純情)’과 ‘금지된 사랑’, ‘만남’까지 A면 여섯 곡, B면에는 ‘그래’부터 리믹스와 인스트루멘털까지 다섯 곡이 들어 있어요. 오리지널 아웃케이스 아트를 살린 이너슬리브, 400장 한정반입니다.",
@@ -8179,8 +8155,7 @@ const ALBUMS = [
     "subtitle": "2nd Album · 150g Transparent Orange LP · 1999/2023",
     "cover": "koyote-2.jpg",
     "tags": [
-      "pop",
-      "day"
+      "pop"
     ],
     "tagLabel": "댄스 · 2집",
     "intro": "1999년 2집 《실연》의 2023 리마스터 LP. 타이틀 ‘실연’과 ‘미련’, ‘가(假)’까지 A면 여섯 곡, B면 여섯 곡(‘Party Party’ 인스트루멘털 포함)을 담았습니다. 150g 트랜스패런트 오렌지 컬러 400장 한정이고, 300×300 가사지가 함께 옵니다.",
@@ -8315,8 +8290,7 @@ const ALBUMS = [
     "cover": "mj-number-ones.jpg",
     "tags": [
       "pop",
-      "rnb",
-      "day"
+      "rnb"
     ],
     "tagLabel": "팝 · 히트 모음",
     "intro": "마이클 잭슨의 히트 모음 《Number Ones》가 2026년에 처음으로 바이닐이 되었습니다. ‘Billie Jean’, ‘Beat It’, ‘Thriller’부터 ‘Earth Song’, ‘You Rock My World’까지 열여덟 곡을 2LP 레드 컬러에 A·B·C·D면으로 나눠 담았어요. CD판과 달리 ‘Human Nature’와 ‘Blood on the Dance Floor’가 들어 있습니다.",
@@ -8514,8 +8488,7 @@ const ALBUMS = [
     "subtitle": "5th Album · 180g LP · 1988/2024",
     "cover": "leemunsae-5.jpg",
     "tags": [
-      "pop",
-      "day"
+      "pop"
     ],
     "tagLabel": "발라드 · 5집",
     "intro": "이영훈과 이문세 콤비 3부작의 완결판인 1988년 5집. ‘광화문 연가’, ‘가로수 그늘 아래 서면’, ‘붉은 노을’까지 열 곡을 A면 다섯, B면 다섯으로 나눴습니다. 180g 블랙반에 인서트와 스티커가 들어 있어요.",
@@ -8998,8 +8971,7 @@ const ALBUMS = [
     "subtitle": "3rd Album · 180g 45rpm 2LP · 2017",
     "cover": "ed-sheeran-divide.jpg",
     "tags": [
-      "pop",
-      "day"
+      "pop"
     ],
     "tagLabel": "팝 · 3집",
     "intro": "에드 시런의 2017년 3집. ‘Shape of You’, ‘Castle on the Hill’, ‘Perfect’까지 열여섯 곡을 45rpm 2LP로 나눠 A·B·C·D면에 네 곡씩 담았습니다. 180g 헤비 바이닐이에요.",
@@ -9295,8 +9267,7 @@ const ALBUMS = [
     "subtitle": "5th Album · Standard Vinyl LP · 2026",
     "cover": "bts-arirang.jpg",
     "tags": [
-      "pop",
-      "day"
+      "pop"
     ],
     "tagLabel": "K-POP · 5집",
     "intro": "방탄소년단의 2026년 5집 《ARIRANG》 스탠다드 바이닐. ‘SWIM’을 타이틀로 ‘Body to Body’, ‘Hooligan’, ‘No. 29’까지 열네 곡을 A면 일곱, B면 일곱으로 담았습니다. 멤버별 컬러 8종 중 랜덤 발송이고, 아웃슬리브와 포스터, 가사지가 함께 와요.",
@@ -9449,8 +9420,7 @@ const ALBUMS = [
     "cover": "covers-sprite.jpg",
     "favorite": true,
     "tags": [
-      "ost",
-      "night"
+      "ost"
     ],
     "tagLabel": "영화 OST · 피아노 스코어",
     "intro": "이와이 슌지 감독의 《러브레터》 개봉 30주년 기념반입니다. 레메디오스의 피아노 스코어 열다섯 곡을 A면 일곱, B면 여덟으로 담았고, 퓨어 바이닐에 게이트폴드 재킷·30주년 오비·A4 미니 포스터가 함께 들어 있어요. ‘A Winter Story’를 틀어 두면 겨울 손님이 유난히 오래 앉아 계시는 한 장입니다.",
@@ -9711,8 +9681,7 @@ const ALBUMS = [
     "subtitle": "3rd Album · 45rpm 180g 2LP · 2020/2026",
     "cover": "covers-sprite.jpg",
     "tags": [
-      "pop",
-      "day"
+      "pop"
     ],
     "tagLabel": "J-POP · 3집",
     "intro": "아이묭의 3집 《おいしいパスタがあると聞いて》가 데뷔 10주년을 맞아 45rpm 2LP 180g 컬러반으로 처음 LP가 되었습니다. ‘ハルノヒ’, ‘真夏の夜の匂いがする’, ‘裸の心’까지 열두 곡을 A·B·C·D면에 나눠 담았어요.",
@@ -10092,8 +10061,7 @@ const ALBUMS = [
     "subtitle": "EP · 45rpm Clear Color LP · 2023",
     "cover": "covers-sprite.jpg",
     "tags": [
-      "rnb",
-      "night"
+      "rnb"
     ],
     "tagLabel": "R&B · EP",
     "intro": "오왠의 두 번째 EP 《When It Loves》를 45rpm 투명 컬러 LP로 냈습니다. ‘처음이니까’를 타이틀로 사랑의 여러 감정을 담은 여섯 곡이 A면 세 곡, B면 세 곡으로 들어 있어요. 체코에서 찍은 완제품에 4페이지 인서트가 함께 옵니다.",
@@ -10174,8 +10142,7 @@ const ALBUMS = [
     "subtitle": "1st Album · 180g 2LP · 1999/2022",
     "cover": "covers-sprite.jpg",
     "tags": [
-      "pop",
-      "day"
+      "pop"
     ],
     "tagLabel": "J-POP · 1집",
     "intro": "1999년 데뷔앨범 《First Love》의 2022년 180g 2LP 재발매반입니다. ‘Automatic’, ‘Movin' on without you’부터 보너스 트랙 ‘First Love -John Luongo Remix-’까지 열세 곡을 네 면에 나눠 담았어요.",
@@ -10329,8 +10296,7 @@ const ALBUMS = [
     "subtitle": "1st Album · 45rpm 180g 2LP · 2017/2026",
     "cover": "covers-sprite.jpg",
     "tags": [
-      "pop",
-      "day"
+      "pop"
     ],
     "tagLabel": "J-POP · 1집",
     "intro": "아이묭의 1집 《青春のエキサイトメント》이 데뷔 10주년 기념으로 45rpm 2LP 180g 컬러반이 되었습니다. ‘君はロックを聴かない’, ‘マトリョーシカ’, ‘愛を伝えたいだとか’까지 열한 곡을 A·B·C·D면에 나눠 담았어요.",
@@ -10466,8 +10432,7 @@ const ALBUMS = [
     "subtitle": "4th Album · 180g LP · 1987/2024",
     "cover": "covers-sprite.jpg",
     "tags": [
-      "pop",
-      "night"
+      "pop"
     ],
     "tagLabel": "발라드 · 4집",
     "intro": "1987년 이영훈과 함께 만든 이문세 4집을 180g 블랙반으로 다시 냈습니다. ‘사랑이 지나가면’, ‘이별이야기’, ‘깊은 밤을 날아서’, ‘그女의 웃음소리뿐’까지 아홉 곡을 A면 다섯, B면 넷으로 담았어요. 일본 도요화성 프레싱에 인서트와 스티커가 들어 있습니다.",
@@ -10575,8 +10540,7 @@ const ALBUMS = [
     "subtitle": "4th Album · 180g 2LP · 2022/2026",
     "cover": "covers-sprite.jpg",
     "tags": [
-      "pop",
-      "day"
+      "pop"
     ],
     "tagLabel": "J-POP · 4집",
     "intro": "아이묭의 4집 《瞳へ落ちるよレコード》 2LP입니다. ‘桜が降る夜は’, ‘ハート’, ‘愛を知るまでは’까지 열세 곡을 네 면에 나눠 담았고, 2026년 데뷔 10주년 기념으로 180g 컬러반으로 다시 눌렀어요.",
@@ -10730,8 +10694,7 @@ const ALBUMS = [
     "subtitle": "12\" EP · Clear Green LP · 2003/2026",
     "cover": "covers-sprite.jpg",
     "tags": [
-      "pop",
-      "day"
+      "pop"
     ],
     "tagLabel": "시티팝 · EP",
     "intro": "2003년 싱글 《スウィートソウル ep》를 클리어 그린 12인치로 다시 낸 2026년반입니다. 인스트루멘털을 빼고 ‘スウィートソウル’, ‘愛のCoda’, ‘クレイジー・サマー’ 등 여섯 곡에 ‘愛のCoda’와 ‘クレイジー・サマー’ 리믹스 두 곡을 더해 여덟 곡으로 담았어요.",
@@ -10830,8 +10793,7 @@ const ALBUMS = [
     "subtitle": "1st Studio Album · Vampirehollie Edition LP · 2024",
     "cover": "covers-sprite.jpg",
     "tags": [
-      "pop",
-      "day"
+      "pop"
     ],
     "tagLabel": "팝 · 1집",
     "intro": "로제의 첫 정규 《rosie》 바이닐, vampirehollie 에디션입니다. ‘APT.’와 ‘number one girl’부터 보너스 트랙 ‘vampirehollie’까지 열세 곡을 A면 여섯, B면 일곱으로 담았어요.",
@@ -10975,8 +10937,7 @@ const ALBUMS = [
     "subtitle": "Album · 180g LP · 1982/2023",
     "cover": "covers-sprite.jpg",
     "tags": [
-      "pop",
-      "day"
+      "pop"
     ],
     "tagLabel": "시티팝",
     "intro": "1982년 여름을 채운 야마시타 타츠로의 《FOR YOU》입니다. ‘SPARKLE’부터 ‘YOUR EYES’까지 열두 곡이 인터루드와 함께 A면 여섯, B면 여섯으로 흐르고, 2023년 RCA/AIR YEARS 180g 리마스터반으로 다시 나왔어요.",
@@ -11112,8 +11073,7 @@ const ALBUMS = [
     "cover": "covers-sprite.jpg",
     "favorite": true,
     "tags": [
-      "pop",
-      "day"
+      "pop"
     ],
     "tagLabel": "J-POP · 1집",
     "intro": "1980년 8월, 마츠다 세이코의 첫 정규앨범 《SQUALL》입니다. 데뷔 싱글 ‘裸足の季節’과 ‘青い珊瑚礁’까지 열 곡을 A면 다섯, B면 다섯으로 담았어요.",
@@ -11230,8 +11190,7 @@ const ALBUMS = [
     "subtitle": "EP · 12\" Reissue · 2012",
     "cover": "covers-sprite.jpg",
     "tags": [
-      "rnb",
-      "night"
+      "rnb"
     ],
     "tagLabel": "드림팝 · EP",
     "intro": "2012년에 나온 카세트 에프터 섹스의 첫 EP 《I.》 리이슈 12인치입니다. ‘Nothing's Gonna Hurt You Baby’, ‘I'm A Firefighter’, ‘Dreaming Of You’, ‘Starry Eyes’ 네 곡을 A면 둘, B면 둘로 담았어요.",
@@ -11295,8 +11254,7 @@ const ALBUMS = [
     "cover": "covers-sprite.jpg",
     "tags": [
       "pop",
-      "rnb",
-      "day"
+      "rnb"
     ],
     "tagLabel": "팝 · 1집",
     "intro": "브루노 마스의 2010년 데뷔앨범입니다. ‘Grenade’, ‘Just the Way You Are’, ‘The Lazy Song’, ‘Marry You’까지 열 곡을 A면 다섯, B면 다섯으로 담았어요.",
@@ -11503,8 +11461,7 @@ const ALBUMS = [
     "subtitle": "Compilation · Color LP · 2026",
     "cover": "covers-sprite.jpg",
     "tags": [
-      "pop",
-      "day"
+      "pop"
     ],
     "tagLabel": "시티팝 · 컴필레이션",
     "intro": "빅터의 80년대 음원만 골라 엮은 DJ NOTOYA의 《Tokyo 1980s Victor Edition》 2026 컬러반 리프레스입니다. 나가이 히로의 재킷 그대로, 디스코·부기·모던 소울 여덟 곡을 A면 넷, B면 넷으로 담았어요.",
@@ -11604,8 +11561,7 @@ const ALBUMS = [
     "cover": "covers-sprite.jpg",
     "tags": [
       "ost",
-      "jazz",
-      "day"
+      "jazz"
     ],
     "tagLabel": "지브리 커버 · 컴필레이션",
     "intro": "하시모토 토오루(SUBURBIA)가 고르고 FJD가 디자인한 지브리 커버 컴필레이션입니다. 고니시 야스하루, 소카베 케이이치, bird 등 열두 팀이 ‘ひこうき雲’, ‘やさしさに包まれたなら’, ‘テルーの唄’를 새로 녹음해 A면 여섯, B면 여섯으로 담았어요.",
@@ -11740,8 +11696,7 @@ const ALBUMS = [
     "subtitle": "12\" Single · 45rpm · 2026",
     "cover": "covers-sprite.jpg",
     "tags": [
-      "pop",
-      "day"
+      "pop"
     ],
     "tagLabel": "J-POP · 싱글",
     "intro": "극장판 《체인소 맨 레제편》 주제가 ‘IRIS OUT’과 엔딩 테마 ‘JANE DOE’, 그리고 ‘KICK BACK’까지 A면에, ‘KICK BACK’ 리믹스 세 곡을 B면에 담은 45rpm 12인치입니다.",
@@ -11822,8 +11777,7 @@ const ALBUMS = [
     "subtitle": "1986 LP",
     "cover": "covers-sprite.jpg",
     "tags": [
-      "pop",
-      "day"
+      "pop"
     ],
     "tagLabel": "포크 · 1986",
     "intro": "1986년 송창식이 한국음반에서 낸 《참새의 하루》입니다. ‘참새의 하루’, ‘선운사’, ‘담배가게 아가씨’, ‘비오네’부터 건전가요 ‘나라사랑 이웃사랑’까지 열 곡을 A면 다섯, B면 다섯으로 담았어요.",
@@ -11940,8 +11894,7 @@ const ALBUMS = [
     "subtitle": "6th Album · Baby Blue LP · 2024",
     "cover": "covers-sprite.jpg",
     "tags": [
-      "pop",
-      "day"
+      "pop"
     ],
     "tagLabel": "팝 · 6집",
     "intro": "사브리나 카펜터의 2024년 앨범을 베이비 블루 컬러 LP로 냈습니다. ‘Taste’, ‘Please Please Please’, ‘Espresso’부터 ‘Juno’, ‘Don't Smile’까지 열두 곡을 A면 여섯, B면 여섯으로 담았어요.",
@@ -12328,8 +12281,7 @@ const ALBUMS = [
     "subtitle": "3rd Album · 180g White 2LP · 2026",
     "cover": "covers-sprite.jpg",
     "tags": [
-      "rnb",
-      "night"
+      "rnb"
     ],
     "tagLabel": "R&B · 3집",
     "intro": "백예린의 2026년 정규 3집 《Flash and Core》 180g 화이트 2LP입니다. ‘DUST ON YOUR MIND’부터 ‘Teary lover’까지 열다섯 곡을 네 면에 나눠 담았고, 애비 로드의 마일스 쇼웰이 래커 커팅을 맡았어요.",
@@ -12501,8 +12453,7 @@ const ALBUMS = [
     "subtitle": "2LP · Silver Vinyl · 2024",
     "cover": "covers-sprite.jpg",
     "tags": [
-      "pop",
-      "day"
+      "pop"
     ],
     "tagLabel": "컨트리 팝 · 6집",
     "intro": "포스트 말론이 처음으로 컨트리를 부른 2024년 앨범입니다. ‘I Had Some Help’, ‘Pour Me A Drink’부터 ‘Yours’까지 열여덟 곡을 실버 컬러 2LP 네 면에 나눠 담았어요.",
@@ -12701,8 +12652,7 @@ const ALBUMS = [
     "subtitle": "2LP · 2022",
     "cover": "covers-sprite.jpg",
     "tags": [
-      "pop",
-      "day"
+      "pop"
     ],
     "tagLabel": "팝 · 4집",
     "intro": "포스트 말론의 2022년 4집입니다. ‘Cooped Up’, ‘I Like You (A Happier Song)’, ‘One Right Now’까지 열네 곡을 2LP A·B·C·D면에 나눠 담았어요.",
@@ -12866,8 +12816,7 @@ const ALBUMS = [
     "cover": "covers-sprite.jpg",
     "tags": [
       "rnb",
-      "jazz",
-      "day"
+      "jazz"
     ],
     "tagLabel": "재즈 팝 · 2집",
     "intro": "2013년 발매 10주년을 맞아 2023년에 바이닐로 나온 선우정아 2집입니다. ‘주인공의 노래’, ‘뱁새’, ‘Purple Daddy’부터 조 코커의 ‘You Are So Beautiful’을 자기 색으로 다시 부른 곡과 ‘비온다’까지 아홉 곡을 A면 넷, B면 다섯으로 담았어요. 게이트폴드 블랙반입니다.",
@@ -12975,8 +12924,7 @@ const ALBUMS = [
     "subtitle": "GSI Edition · 180g LP · 2026",
     "cover": "covers-sprite.jpg",
     "tags": [
-      "indie",
-      "day"
+      "indie"
     ],
     "tagLabel": "인디 록 · GSI 에디션",
     "intro": "M.net 밴드 서바이벌 《그레이트 서울 인베이전》에서 슈퍼루키를 증명한 유다빈밴드의 GSI 에디션입니다. ‘백일몽’, ‘곁에 (NEXT to)’, ‘우리의 밤 (Feat. 유승우)’, ‘좋지 아니한가’, ‘FLY’ 다섯 곡을 A면에, ‘고열 (Acoustic ver.)’과 다섯 곡의 인스트루멘털을 B면에 담았어요. 180g 블랙바이닐, 국내 프레싱에 2p 인서트가 들어 있습니다.",
@@ -13106,8 +13054,6 @@ const FILTERS = [
   { key: "pop", label: "팝·록" },
   { key: "ost", label: "OST·클래식" },
   { key: "xmas", label: "크리스마스" },
-  { key: "night", label: "밤·감성" },
-  { key: "day", label: "소중한 사람과" },
   { key: "pairing", label: "추천 페어링" }
 ];
 
@@ -13264,10 +13210,33 @@ function openDetail(id) {
       </div>
       ${sidesHtml}
     </div>
+
+    <div class="guest-section">
+      <div class="guest-card">
+        <div class="guest-head">
+          <h3 class="guest-title">한 줄 방명록</h3>
+          <span class="guest-head-hint">최근 10개</span>
+        </div>
+        <form class="guest-form" id="guestForm" novalidate>
+          <div class="guest-fields">
+            <input class="guest-field" id="guestName" type="text" maxlength="12" placeholder="이름 (선택)" autocomplete="name" aria-label="이름 (선택)">
+            <input class="guest-field" id="guestMessage" type="text" maxlength="80" placeholder="이 앨범에 한 줄 남겨 주세요" aria-label="한 줄 방명록 내용">
+          </div>
+          <div class="guest-actions">
+            <span class="guest-length" id="guestLength">0/80</span>
+            <button class="guest-submit" id="guestSubmit" type="submit">남기기</button>
+          </div>
+        </form>
+        <p class="guest-note" id="guestNote" role="status" aria-live="polite"></p>
+        <ul class="guest-list" id="guestList"></ul>
+      </div>
+    </div>
   `;
 
   const detailCardBtn = document.getElementById("detailCardBtn");
   if (detailCardBtn) detailCardBtn.addEventListener("click", () => openCard(album.id, "detail"));
+
+  initGuestbook(album);
 
   detailContent.querySelectorAll(".track-btn").forEach(btn => {
     btn.addEventListener("click", () => {
@@ -13281,7 +13250,198 @@ function openDetail(id) {
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
+/* ================= 한 줄 방명록 ================= */
+const GUEST_DIRECT = "https://hmvgkxxicoghtruprxxh.supabase.co/rest/v1/guestbook";
+const GUEST_KEY = "sb_publishable__u8FjiDDMpf6ouM7Zic9kA_wTTUb-yV";
+const GUEST_LIMIT = 10;
+const GUEST_NAME_MAX = 12;
+const GUEST_MSG_MAX = 80;
+let guestTransport = null;   // "direct"(Supabase) 또는 "proxy"(미니앱 백엔드)
+let guestSeq = 0;
+
+function guestFetch(url, init, ms) {
+  if (typeof AbortController === "undefined") return fetch(url, init || {});
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), ms);
+  const opts = Object.assign({}, init || {}, { signal: ctrl.signal });
+  return fetch(url, opts).then(
+    (res) => { clearTimeout(timer); return res; },
+    (err) => { clearTimeout(timer); throw err; }
+  );
+}
+
+function guestHeaders(init) {
+  const out = Object.assign({}, init || {});
+  out.headers = Object.assign({ apikey: GUEST_KEY, Accept: "application/json" }, (init && init.headers) || {});
+  return out;
+}
+
+// 공개 사이트는 Supabase를 바로 부른다. 미니앱 화면은 바깥 네트워크가 막혀 있어
+// 미니앱 백엔드(api/guestbook)가 대신 물어보므로, 그 답이 없을 때만 그쪽으로 넘어간다.
+async function guestCall(query, init) {
+  const proxy = async () => {
+    const res = await guestFetch("api/guestbook" + (query || ""), init, 9000);
+    const type = res.headers.get("content-type") || "";
+    if (type.indexOf("json") === -1) throw new Error("no-proxy");
+    return res;
+  };
+  if (guestTransport === "proxy") return proxy();
+  try {
+    const res = await guestFetch(GUEST_DIRECT + (query || ""), guestHeaders(init), 5000);
+    const type = res.headers.get("content-type") || "";
+    if (res.ok || type.indexOf("json") !== -1) { guestTransport = "direct"; return res; }
+    throw new Error("no-direct");
+  } catch (err) {
+    const res = await proxy();
+    guestTransport = "proxy";
+    return res;
+  }
+}
+
+function guestDateLabel(iso) {
+  const d = new Date(iso);
+  if (isNaN(d.getTime())) return "";
+  const diff = (Date.now() - d.getTime()) / 1000;
+  if (diff < 60) return "방금";
+  if (diff < 3600) return Math.floor(diff / 60) + "분 전";
+  if (diff < 86400) return Math.floor(diff / 3600) + "시간 전";
+  const pad = (n) => (n < 10 ? "0" + n : "" + n);
+  const md = pad(d.getMonth() + 1) + "." + pad(d.getDate());
+  return d.getFullYear() === new Date().getFullYear() ? md : d.getFullYear() + "." + md;
+}
+
+function guestEntryNode(entry) {
+  const li = document.createElement("li");
+  li.className = "guest-item";
+
+  const top = document.createElement("div");
+  top.className = "guest-item-top";
+
+  const who = document.createElement("span");
+  who.className = "guest-item-name";
+  who.textContent = entry.name || "익명";
+
+  const when = document.createElement("span");
+  when.className = "guest-item-date";
+  when.textContent = guestDateLabel(entry.created_at);
+
+  const msg = document.createElement("p");
+  msg.className = "guest-item-msg";
+  msg.textContent = entry.message || "";
+
+  top.appendChild(who);
+  top.appendChild(when);
+  li.appendChild(top);
+  li.appendChild(msg);
+  return li;
+}
+
+function initGuestbook(album) {
+  const form = document.getElementById("guestForm");
+  const nameEl = document.getElementById("guestName");
+  const msgEl = document.getElementById("guestMessage");
+  const lenEl = document.getElementById("guestLength");
+  const btn = document.getElementById("guestSubmit");
+  const noteEl = document.getElementById("guestNote");
+  const listEl = document.getElementById("guestList");
+  if (!form || !nameEl || !msgEl || !lenEl || !btn || !noteEl || !listEl) return;
+
+  const token = ++guestSeq;
+  const alive = () => token === guestSeq;
+  let sending = false;
+
+  const setNote = (text, good) => {
+    if (!alive()) return;
+    noteEl.textContent = text || "";
+    noteEl.className = "guest-note" + (good ? " good" : "");
+  };
+  const countLength = () => { lenEl.textContent = msgEl.value.length + "/" + GUEST_MSG_MAX; };
+
+  const showEmpty = () => {
+    const li = document.createElement("li");
+    li.className = "guest-item guest-empty";
+    li.textContent = "아직 남긴 글이 없어요. 이 앨범의 첫 한 줄을 남겨 보세요.";
+    listEl.appendChild(li);
+  };
+
+  const placeEntry = (entry, toTop) => {
+    const empty = listEl.querySelector(".guest-empty");
+    if (empty) empty.remove();
+    const node = guestEntryNode(entry);
+    if (toTop && listEl.firstChild) listEl.insertBefore(node, listEl.firstChild);
+    else listEl.appendChild(node);
+    while (listEl.children.length > GUEST_LIMIT) listEl.removeChild(listEl.lastChild);
+  };
+
+  msgEl.addEventListener("input", countLength);
+  countLength();
+
+  const query = "?album_id=eq." + encodeURIComponent(album.id)
+    + "&select=name,message,created_at&order=created_at.desc&limit=" + GUEST_LIMIT;
+  guestCall(query, { method: "GET" })
+    .then((res) => {
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return res.json();
+    })
+    .then((rows) => {
+      if (!alive()) return;
+      listEl.textContent = "";
+      if (!Array.isArray(rows) || !rows.length) { showEmpty(); return; }
+      rows.slice(0, GUEST_LIMIT).forEach((row) => listEl.appendChild(guestEntryNode(row)));
+    })
+    .catch(() => {
+      if (!alive()) return;
+      listEl.textContent = "";
+      setNote("지금은 방명록을 불러오지 못했어요.");
+    });
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (sending) return;
+    const message = msgEl.value.trim().slice(0, GUEST_MSG_MAX);
+    if (!message) {
+      setNote("한 줄 내용을 적어 주세요.");
+      msgEl.focus();
+      return;
+    }
+    const name = (nameEl.value.trim() || "익명").slice(0, GUEST_NAME_MAX) || "익명";
+    sending = true;
+    btn.disabled = true;
+    btn.textContent = "남기는 중";
+    try {
+      const res = await guestCall("", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Prefer: "return=representation" },
+        body: JSON.stringify({ album_id: album.id, album_title: album.title, name: name, message: message })
+      });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      let row = null;
+      try {
+        const data = await res.json();
+        row = Array.isArray(data) ? data[0] : data;
+      } catch (err) { row = null; }
+      if (!alive()) return;
+      placeEntry((row && row.message) ? row : { name: name, message: message, created_at: new Date().toISOString() }, true);
+      msgEl.value = "";
+      countLength();
+      setNote("남겨 주셔서 고마워요!", true);
+      setTimeout(() => {
+        if (alive() && noteEl.textContent === "남겨 주셔서 고마워요!") setNote("");
+      }, 4000);
+    } catch (err) {
+      if (alive()) setNote("지금은 방명록을 남기지 못했어요. 잠시 뒤에 다시 남겨 주세요.");
+    } finally {
+      if (alive()) {
+        sending = false;
+        btn.disabled = false;
+        btn.textContent = "남기기";
+      }
+    }
+  });
+}
+
 document.getElementById("backBtn").addEventListener("click", () => {
+  guestSeq++;
   detailView.classList.remove("open");
   listView.classList.remove("hidden");
   window.scrollTo({ top: 0, behavior: "smooth" });

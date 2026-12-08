@@ -13257,7 +13257,7 @@ const GUEST_KEY = "sb_publishable__u8FjiDDMpf6ouM7Zic9kA_wTTUb-yV";
 const GUEST_LIMIT = 10;
 const GUEST_NAME_MAX = 12;
 const GUEST_MSG_MAX = 80;
-let guestTransport = null;   // "direct"(Supabase) 또는 "proxy"(미니앱 백엔드)
+let guestTransport = (typeof window !== "undefined" && window.initialData) ? "proxy" : null;   // "direct"(Supabase) 또는 "proxy"(미니앱 백엔드)
 let guestSeq = 0;
 
 function guestFetch(url, init, ms) {

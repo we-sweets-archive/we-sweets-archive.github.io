@@ -100,6 +100,7 @@
   .guest-note { font-size: 12.5px; color: var(--ink-soft); margin: 10px 2px 0; }
   .guest-note:empty { display: none; }
   .guest-note.good { color: var(--accent); font-weight: 600; }
+  .guest-retry { border: 0; background: none; padding: 0; margin: 0; color: var(--ink); font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
   .guest-list { list-style: none; margin: 6px 0 0; padding: 0; }
   .guest-item { padding: 11px 2px; border-top: 1px solid var(--line); }
   .guest-item-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
@@ -13153,12 +13154,12 @@ function openDetail(id) {
   const melonSearch = (t) => "https://www.melon.com/search/total/index.htm?q=" + encodeURIComponent((album.artist + " " + t.title).trim());
   const trackPanel = (t) => {
     if (t.note) {
-      const info = (t.info && t.src) ? `<a class="lyrics-link" href="${t.src}" target="_blank" rel="noopener">멜론에서 곡 정보 보기 ↗</a>` : "";
+      const info = (t.info && t.src) ? `<a class="lyrics-link" href="${t.src}" rel="noopener">멜론에서 곡 정보 보기 ↗</a>` : "";
       return `<p class="track-memo">${t.note}</p>${info}`;
     }
     if (t.inst) return `<p class="track-memo">🎹 가사 없이 멜로디로 감상하는 곡이에요</p>`;
-    if (t.src) return `<a class="lyrics-link" href="${t.src}" target="_blank" rel="noopener">멜론에서 가사 전체 보기 ↗</a>`;
-    return `<a class="lyrics-link" href="${melonSearch(t)}" target="_blank" rel="noopener">멜론에서 이 곡 찾기 ↗</a>`;
+    if (t.src) return `<a class="lyrics-link" href="${t.src}" rel="noopener">멜론에서 가사 전체 보기 ↗</a>`;
+    return `<a class="lyrics-link" href="${melonSearch(t)}" rel="noopener">멜론에서 가사 확인하기 ↗</a>`;
   };
 
   let sidesHtml = "";
@@ -13270,10 +13271,11 @@ function guestFetch(url, init, ms) {
   );
 }
 
-function guestHeaders(init) {
-  const out = Object.assign({}, init || {});
-  out.headers = Object.assign({ apikey: GUEST_KEY, Accept: "application/json" }, (init && init.headers) || {});
-  return out;
+// 키를 헤더가 아니라 주소에 실으면 브라우저가 프리플라이트(OPTIONS)를 보내지 않아
+// 요청 한 번에 끝나고, 그만큼 막힐 곳이 줄어든다(Supabase도 이 방식을 받는다).
+function guestUrl(base, query) {
+  const key = "apikey=" + encodeURIComponent(GUEST_KEY);
+  return query ? base + query + "&" + key : base + "?" + key;
 }
 
 // 공개 사이트는 Supabase를 바로 부른다. 미니앱 화면은 바깥 네트워크가 막혀 있어
@@ -13287,7 +13289,8 @@ async function guestCall(query, init) {
   };
   if (guestTransport === "proxy") return proxy();
   try {
-    const res = await guestFetch(GUEST_DIRECT + (query || ""), guestHeaders(init), 5000);
+    const opts = Object.assign({ cache: "no-store" }, init || {});
+    const res = await guestFetch(guestUrl(GUEST_DIRECT, query), opts, 7000);
     const type = res.headers.get("content-type") || "";
     if (res.ok || type.indexOf("json") !== -1) { guestTransport = "direct"; return res; }
     throw new Error("no-direct");
@@ -13378,22 +13381,40 @@ function initGuestbook(album) {
 
   const query = "?album_id=eq." + encodeURIComponent(album.id)
     + "&select=name,message,created_at&order=created_at.desc&limit=" + GUEST_LIMIT;
-  guestCall(query, { method: "GET" })
-    .then((res) => {
+
+  const showRetry = () => {
+    setNote("지금은 방명록을 불러오지 못했어요. ");
+    const retry = document.createElement("button");
+    retry.type = "button";
+    retry.className = "guest-retry";
+    retry.textContent = "다시 시도";
+    retry.addEventListener("click", () => { setNote(""); loadEntries(0); });
+    noteEl.appendChild(retry);
+  };
+
+  const loadEntries = async (attempt) => {
+    try {
+      const res = await guestCall(query, { method: "GET" });
       if (!res.ok) throw new Error("HTTP " + res.status);
-      return res.json();
-    })
-    .then((rows) => {
+      const rows = await res.json();
       if (!alive()) return;
+      setNote("");
       listEl.textContent = "";
       if (!Array.isArray(rows) || !rows.length) { showEmpty(); return; }
       rows.slice(0, GUEST_LIMIT).forEach((row) => listEl.appendChild(guestEntryNode(row)));
-    })
-    .catch(() => {
+    } catch (err) {
       if (!alive()) return;
+      if (attempt < 1) {
+        await new Promise((resolve) => setTimeout(resolve, 700));
+        if (alive()) loadEntries(attempt + 1);
+        return;
+      }
       listEl.textContent = "";
-      setNote("지금은 방명록을 불러오지 못했어요.");
-    });
+      showRetry();
+    }
+  };
+
+  loadEntries(0);
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault();

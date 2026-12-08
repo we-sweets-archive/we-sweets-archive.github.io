@@ -13279,23 +13279,37 @@ function guestUrl(base, query) {
 }
 
 // 공개 사이트는 Supabase를 바로 부른다. 미니앱 화면은 바깥 네트워크가 막혀 있어
-// 미니앱 백엔드(api/guestbook)가 대신 물어보므로, 그 답이 없을 때만 그쪽으로 넘어간다.
+// 미니앱 백엔드(api/guestbook)가 대신 물어보므로, 한쪽이 막히면 다른 쪽으로 넘어간다.
 async function guestCall(query, init) {
-  const proxy = async () => {
+  const viaProxy = async () => {
     const res = await guestFetch("api/guestbook" + (query || ""), init, 9000);
     const type = res.headers.get("content-type") || "";
     if (type.indexOf("json") === -1) throw new Error("no-proxy");
     return res;
   };
-  if (guestTransport === "proxy") return proxy();
-  try {
+  const viaDirect = async () => {
     const opts = Object.assign({ cache: "no-store" }, init || {});
     const res = await guestFetch(guestUrl(GUEST_DIRECT, query), opts, 7000);
     const type = res.headers.get("content-type") || "";
-    if (res.ok || type.indexOf("json") !== -1) { guestTransport = "direct"; return res; }
+    if (res.ok || type.indexOf("json") !== -1) return res;
     throw new Error("no-direct");
+  };
+
+  if (guestTransport === "proxy") {
+    try {
+      return await viaProxy();
+    } catch (err) {
+      const res = await viaDirect();
+      guestTransport = "direct";
+      return res;
+    }
+  }
+  try {
+    const res = await viaDirect();
+    guestTransport = "direct";
+    return res;
   } catch (err) {
-    const res = await proxy();
+    const res = await viaProxy();
     guestTransport = "proxy";
     return res;
   }

@@ -243,7 +243,7 @@ const ALBUMS = [
     "artist": "찰리빈웍스 (CHARLIE BEAN WORKS)",
     "title": "찰리빈웍스!",
     "subtitle": "1st Full Album · 2025",
-    "cover": "cbw1.png",
+    "cover": "covers-sprite.jpg",
     "tags": [
       "indie"
     ],
@@ -361,14 +361,15 @@ const ALBUMS = [
           }
         ]
       }
-    ]
+    ],
+    "sprite": 28
   },
   {
     "id": "cbw-selected",
     "artist": "찰리빈웍스 (CHARLIE BEAN WORKS)",
     "title": "Selected Works",
     "subtitle": "LP Edition · 2026",
-    "cover": "cbw2.png",
+    "cover": "covers-sprite.jpg",
     "favorite": true,
     "tags": [
       "indie"
@@ -496,7 +497,8 @@ const ALBUMS = [
           }
         ]
       }
-    ]
+    ],
+    "sprite": 29
   },
   {
     "id": "blackskirts-201",
@@ -3266,7 +3268,7 @@ const ALBUMS = [
     "artist": "Disney",
     "title": "Disney Peaceful Piano",
     "subtitle": "Piano Compilation · 2023",
-    "cover": "dpp.jpg",
+    "cover": "covers-sprite.jpg",
     "tags": [
       "ost",
       "jazz"
@@ -3412,7 +3414,8 @@ const ALBUMS = [
           }
         ]
       }
-    ]
+    ],
+    "sprite": 33
   },
   {
     "id": "ryo-fukui-mellow-dream",
@@ -3683,7 +3686,7 @@ const ALBUMS = [
     "artist": "Shigeru Nagata (나가타 시게루)",
     "title": "바다가 들린다 (海がきこえる) OST",
     "subtitle": "지브리 · LP · 1993/2025",
-    "cover": "ocean-2025-jacket.jpg",
+    "cover": "covers-sprite.jpg",
     "tags": [
       "ost"
     ],
@@ -3792,7 +3795,8 @@ const ALBUMS = [
           }
         ]
       }
-    ]
+    ],
+    "sprite": 30
   },
   {
     "id": "adele-21",
@@ -5688,7 +5692,7 @@ const ALBUMS = [
     "artist": "혁오 (HYUKOH)",
     "title": "24 : How to find true love and happiness",
     "subtitle": "3rd EP · LP · 2018/2026",
-    "cover": "hyuk24.jpg",
+    "cover": "covers-sprite.jpg",
     "tags": [
       "indie"
     ],
@@ -5761,7 +5765,8 @@ const ALBUMS = [
       }
     ],
     "pairing": "",
-    "pairingNote": ""
+    "pairingNote": "",
+    "sprite": 32
   },
   {
     "id": "shin-jihoon-1st",
@@ -5885,7 +5890,7 @@ const ALBUMS = [
     "artist": "박효신 (PARK HYO SHIN)",
     "title": "A & E",
     "subtitle": "EP · LP · 2026",
-    "cover": "phs-ae.jpg",
+    "cover": "covers-sprite.jpg",
     "tags": [
       "pop"
     ],
@@ -5967,7 +5972,8 @@ const ALBUMS = [
       }
     ],
     "pairing": "",
-    "pairingNote": ""
+    "pairingNote": "",
+    "sprite": 31
   },
   {
     "id": "byun-jinsub-great-hits",
@@ -14528,7 +14534,7 @@ function renderChips() {
   });
 }
 
-const SPRITE_COLS = 7, SPRITE_ROWS = 4;
+const SPRITE_COLS = 7, SPRITE_ROWS = 5;
 function coverStyle(a) {
   const c = a.sprite % SPRITE_COLS, r = Math.floor(a.sprite / SPRITE_COLS);
   const x = c / (SPRITE_COLS - 1) * 100, y = r / (SPRITE_ROWS - 1) * 100;

@@ -59,6 +59,7 @@
   .cover-img.sprite, .hero-cover.sprite { background-repeat: no-repeat; background-color: var(--bg-sub); }
   .card-info { min-width: 0; flex: 1; padding-left: 6px; }
   .card-tag { display: inline-block; font-size: 11px; font-weight: 600; color: var(--accent); background: var(--accent-soft); padding: 2px 8px; border-radius: 999px; margin-bottom: 5px; }
+  .rank-mark { position: absolute; z-index: 3; top: 6px; left: 6px; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: rgba(255,255,255,0.95); color: #111111; font-family: Outfit, 'Helvetica Neue', Arial, sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.04em; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 1px 4px rgba(17,17,17,0.16); }
   .card-title { font-family: 'Hahmlet', serif; font-size: 16px; font-weight: 600; margin: 0 0 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .fav-mark { color: var(--accent); font-size: 14px; }
   .card-artist { font-size: 13px; color: var(--ink-soft); margin: 0 0 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -14996,8 +14997,146 @@ const ALBUMS = [
   }
 ];
 
+/* ================= 많이 찾는 앨범 (TOP 10) ================= */
+// 칩 이름과 초기 10장은 서현 님이 정한 값이다(1위부터 순서대로 album id).
+const POPULAR_LABEL = "실시간 TOP 10 ♥️";
+const POPULAR_SEEDS = [
+  "charlie-puth-nine-track-mind",
+  "love-actually-ost",
+  "sza-sos",
+  "adele-21",
+  "chet-baker-sings",
+  "leemunsae-4",
+  "byun-jinsub-great-hits",
+  "yerin-baek-flash-and-core",
+  "mariah-carey-merry-christmas",
+  "beatles-abbey-road",
+];
+const POPULAR_SIZE = 10;
+const POPULAR_KEY = "wsa:popular-views:";   // 앨범 하나에 키 하나 — 손님이 연 횟수
+
+function popularViews() {
+  const out = {};
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i) || "";
+      if (k.indexOf(POPULAR_KEY) === 0) out[k.slice(POPULAR_KEY.length)] = parseInt(localStorage.getItem(k), 10) || 0;
+    }
+  } catch (err) {}
+  return out;
+}
+
+function recordView(id) {
+  try {
+    const k = POPULAR_KEY + id;
+    localStorage.setItem(k, String((parseInt(localStorage.getItem(k), 10) || 0) + 1));
+  } catch (err) {}
+}
+
+// 처음엔 시드 점수(1위 10점 … 10위 1점) 그대로 보이고, 손님이 앨범을 열 때마다 1점씩 쌓여 순위가 바뀐다.
+function popularScore(a, views) {
+  const i = POPULAR_SEEDS.indexOf(a.id);
+  return (i >= 0 ? POPULAR_SEEDS.length - i : 0) + (views[a.id] || 0);
+}
+
+function popularTop() {
+  const views = popularViews();
+  return ALBUMS.slice()
+    .sort((x, y) => popularScore(y, views) - popularScore(x, views)
+      || POPULAR_SEEDS.indexOf(x.id) - POPULAR_SEEDS.indexOf(y.id))
+    .slice(0, POPULAR_SIZE);
+}
+
+/* ================= 검색 별칭 (한글 이름·띄어쓰기 없이도 찾기) ================= */
+// 아티스트 이름의 라틴 표기 → 손님이 칠 만한 한글 별칭. 띄어쓰기·대소문자는 무시하고 찾는다.
+const SEARCH_ARTIST_ALIASES = {
+  "the beatles": "비틀즈 비틀스",
+  "charlie puth": "찰리푸스 찰리 푸스",
+  "adele": "아델",
+  "chet baker": "쳇베이커 쳇 베이커",
+  "mariah carey": "머라이어캐리 마라이어캐리 머라이어 캐리",
+  "sza": "시저 스자 에스지에이",
+  "keshi": "케시",
+  "daniel caesar": "다니엘시저 다니엘 카이사르",
+  "coldplay": "콜드플레이",
+  "ed sheeran": "에드시런 에드 시런",
+  "bruno mars": "브루노마스 브루노 마스",
+  "michael bublé": "마이클부블레 마이클 부블레",
+  "michael jackson": "마이클잭슨",
+  "post malone": "포스트말론 포스트 말론",
+  "sabrina carpenter": "사브리나카펜터 사브리나 카펜터",
+  "mac ayres": "맥에어스 맥 에어스",
+  "bill evans": "빌에반스",
+  "chet": "쳇",
+  "vince guaraldi": "빈스과랄디 찰리브라운",
+  "nat king cole": "냇킹콜 냇 킹 콜",
+  "gloria gaynor": "글로리아게이너",
+  "four tops": "포탑스",
+  "the afros": "아프로스",
+  "cigarettes after sex": "시가렛애프터섹스 시가렛",
+  "dj notoya": "디제이노토야",
+  "radiohead": "라디오헤드",
+  "john williams": "존윌리엄스",
+  "disney": "디즈니",
+  "ryo fukui": "후쿠이료 료후쿠이",
+  "stan getz": "스탄게츠",
+  "joão gilberto": "주앙질베르투 주앙 질베르투",
+  "art blakey": "아트블래키",
+  "jazz messengers": "재즈메신저스",
+  "kenshi yonezu": "요네즈켄시",
+  "dario marianelli": "다리오마리아넬리",
+  "thibaudet": "장이브티보",
+  "shigeru nagata": "나가타시게루",
+  "various artists": "컴필레이션",
+};
+// OST·대표곡처럼 앨범 제목만으로는 안 잡히는 것들
+const SEARCH_ALBUM_ALIASES = {
+  "notting-hill-ost": "노팅힐 노팅힐OST",
+  "love-actually-ost": "러브액츄얼리 러브액츄얼리OST",
+  "home-alone-ost": "나홀로집에",
+  "greatest-showman-ost": "위대한쇼맨",
+  "queen-of-tears-ost": "눈물의여왕",
+  "crash-landing-on-you-ost": "사랑의불시착",
+  "king-warden-ost": "왕과사는남자",
+  "extraordinary-attorney-woo-ost": "이상한변호사우영우 우영우",
+  "pride-prejudice-ost": "오만과편견",
+  "love-letter-ost": "러브레터",
+  "ocean-waves-ost": "바다가들린다",
+  "rainy-day-watercolor-ost": "비오는날수채화",
+  "ghibli-orange-lp": "지브리 스튜디오지브리",
+  "cafe-apres-midi-ghibli": "지브리 카페지브리",
+  "spirited-away-image-album": "센과치히로",
+  "jazz-loves-disney-2": "디즈니",
+  "disney-peaceful-piano": "디즈니",
+  "vince-guaraldi-charlie-brown": "찰리브라운",
+  "beatles-abbey-road": "애비로드",
+  "utada-first-love": "첫사랑",
+  "bts-arirang": "아리랑",
+  "charlie-puth-nine-track-mind": "나인트랙마인드",
+  "sza-sos": "에스오에스",
+  "adele-21": "아델21",
+  "christmas-hits-jazz-lounge": "크리스마스",
+  "nat-king-cole-christmas-song": "크리스마스",
+  "mariah-carey-merry-christmas": "크리스마스",
+  "michael-buble-christmas": "크리스마스",
+};
+
+function searchNorm(s) {
+  return (s || "").toLowerCase().replace(/[\s·.,'"’“”&()\[\]\-_\/!?]/g, "");
+}
+
+function artistAliasText(artist) {
+  const a = searchNorm(artist);
+  let out = "";
+  for (const key in SEARCH_ARTIST_ALIASES) {
+    if (a.indexOf(searchNorm(key)) !== -1) out += " " + SEARCH_ARTIST_ALIASES[key];
+  }
+  return out;
+}
+
 const FILTERS = [
   { key: "all", label: "전체" },
+  ...(POPULAR_SEEDS.length ? [{ key: "popular", label: POPULAR_LABEL }] : []),
   { key: "indie", label: "인디 록" },
   { key: "rnb", label: "R&B·소울" },
   { key: "jazz", label: "재즈" },
@@ -15015,11 +15154,12 @@ const detailView = document.getElementById("detailView");
 const detailContent = document.getElementById("detailContent");
 const chipsEl = document.getElementById("filterChips");
 
-let currentFilter = "all";
+let currentFilter = POPULAR_SEEDS.length ? "popular" : "all";
 let searchQuery = "";
 
 function countFor(key) {
   if (key === "all") return ALBUMS.length;
+  if (key === "popular") return popularTop().length;
   if (key === "pairing") return ALBUMS.filter(a => a.pairing).length;
   if (key === "favorite") return ALBUMS.filter(a => a.favorite).length;
   return ALBUMS.filter(a => a.tags.includes(key)).length;
@@ -15052,33 +15192,38 @@ function coverTag(a, cls, lazy) {
 }
 
 function renderList() {
-  const q = searchQuery.trim().toLowerCase();
-  const filtered = ALBUMS.filter(a => {
-    const matchFilter = currentFilter === "all"
+  const q = searchNorm(searchQuery);
+  const matchQuery = a => {
+    if (!q) return true;
+    const hay = searchNorm([a.title, a.artist, a.subtitle || "", a.tagLabel || "",
+      SEARCH_ALBUM_ALIASES[a.id] || "", artistAliasText(a.artist)].join(" "));
+    if (hay.indexOf(q) !== -1) return true;
+    return a.sides.some(s => s.tracks.some(t => searchNorm(t.title).indexOf(q) !== -1));
+  };
+  const base = currentFilter === "popular"
+    ? popularTop()
+    : ALBUMS.filter(a => currentFilter === "all"
       || (currentFilter === "pairing" ? !!a.pairing
         : currentFilter === "favorite" ? !!a.favorite
-        : a.tags.includes(currentFilter));
-    if (!matchFilter) return false;
-    if (!q) return true;
-    const inAlbum = a.title.toLowerCase().includes(q) || a.artist.toLowerCase().includes(q) || (a.subtitle || "").toLowerCase().includes(q);
-    const inTracks = a.sides.some(s => s.tracks.some(t => t.title.toLowerCase().includes(q)));
-    return inAlbum || inTracks;
-  });
+        : a.tags.includes(currentFilter)));
+  const filtered = base.filter(matchQuery);
 
   albumGrid.innerHTML = "";
   emptyMsg.style.display = filtered.length ? "none" : "block";
 
-  filtered.forEach(a => {
+  filtered.forEach((a, idx) => {
     const btn = document.createElement("button");
     btn.className = "album-card";
     const trackCount = a.sides.reduce((n, s) => n + s.tracks.length, 0);
     const cardLine = a.pairing
       ? `✦ ${a.pairing}`
       : (a.subtitle || `총 ${trackCount}곡`);
+    const rankMark = currentFilter === "popular" ? `<span class="rank-mark">${String(idx + 1).padStart(2, "0")}</span>` : "";
     btn.innerHTML = `
       <div class="cover-wrap">
         <div class="vinyl-peek"></div>
         ${coverTag(a, "cover-img", true)}
+        ${rankMark}
       </div>
       <div class="card-info">
         <span class="card-tag">${a.tagLabel}</span>
@@ -15095,6 +15240,7 @@ function renderList() {
 function openDetail(id) {
   const album = ALBUMS.find(a => a.id === id);
   if (!album) return;
+  recordView(album.id);
 
   const allInst = album.sides.every(s => s.tracks.every(t => t.inst));
   const hasSrc = album.sides.some(s => s.tracks.some(t => t.src));
@@ -15429,6 +15575,7 @@ document.getElementById("backBtn").addEventListener("click", () => {
   guestSeq++;
   detailView.classList.remove("open");
   listView.classList.remove("hidden");
+  if (currentFilter === "popular") renderList();   // 방금 연 앨범이 순위에 반영되도록 다시 그린다
   window.scrollTo({ top: 0, behavior: "smooth" });
 });
 

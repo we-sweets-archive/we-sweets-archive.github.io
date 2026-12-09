@@ -14836,7 +14836,7 @@ const ALBUMS = [
 ];
 
 /* ================= 많이 찾는 앨범 (TOP 10) ================= */
-// 칩 이름과 초기 10장은 서현 님이 정한 값이다(1위부터 순서대로 album id).
+// 칩 이름과 10장은 서현 님이 정한 값이다(1위부터 순서대로 album id). 이 순서로 고정한다.
 const POPULAR_LABEL = "실시간 TOP 10 ♥️";
 const POPULAR_SEEDS = [
   "charlie-puth-nine-track-mind",
@@ -14851,37 +14851,13 @@ const POPULAR_SEEDS = [
   "beatles-abbey-road",
 ];
 const POPULAR_SIZE = 10;
-const POPULAR_KEY = "wsa:popular-views:";   // 앨범 하나에 키 하나 — 손님이 연 횟수
 
-function popularViews() {
-  const out = {};
-  try {
-    for (let i = 0; i < localStorage.length; i++) {
-      const k = localStorage.key(i) || "";
-      if (k.indexOf(POPULAR_KEY) === 0) out[k.slice(POPULAR_KEY.length)] = parseInt(localStorage.getItem(k), 10) || 0;
-    }
-  } catch (err) {}
-  return out;
-}
-
-function recordView(id) {
-  try {
-    const k = POPULAR_KEY + id;
-    localStorage.setItem(k, String((parseInt(localStorage.getItem(k), 10) || 0) + 1));
-  } catch (err) {}
-}
-
-// 처음엔 시드 점수(1위 10점 … 10위 1점) 그대로 보이고, 손님이 앨범을 열 때마다 1점씩 쌓여 순위가 바뀐다.
-function popularScore(a, views) {
-  const i = POPULAR_SEEDS.indexOf(a.id);
-  return (i >= 0 ? POPULAR_SEEDS.length - i : 0) + (views[a.id] || 0);
-}
-
+// 손님 클릭 수와 상관없이 POPULAR_SEEDS 순서(1~10위) 그대로 고정해서 보여 준다.
 function popularTop() {
-  const views = popularViews();
-  return ALBUMS.slice()
-    .sort((x, y) => popularScore(y, views) - popularScore(x, views)
-      || POPULAR_SEEDS.indexOf(x.id) - POPULAR_SEEDS.indexOf(y.id))
+  const byId = new Map(ALBUMS.map(a => [a.id, a]));
+  return POPULAR_SEEDS
+    .map(id => byId.get(id))
+    .filter(Boolean)
     .slice(0, POPULAR_SIZE);
 }
 
@@ -15079,7 +15055,6 @@ function renderList() {
 function openDetail(id) {
   const album = ALBUMS.find(a => a.id === id);
   if (!album) return;
-  recordView(album.id);
 
   const allInst = album.sides.every(s => s.tracks.every(t => t.inst));
   const hasSrc = album.sides.some(s => s.tracks.some(t => t.src));
@@ -15414,7 +15389,6 @@ document.getElementById("backBtn").addEventListener("click", () => {
   guestSeq++;
   detailView.classList.remove("open");
   listView.classList.remove("hidden");
-  if (currentFilter === "popular") renderList();   // 방금 연 앨범이 순위에 반영되도록 다시 그린다
   window.scrollTo({ top: 0, behavior: "smooth" });
 });
 

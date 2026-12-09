@@ -15155,6 +15155,7 @@ const detailContent = document.getElementById("detailContent");
 const chipsEl = document.getElementById("filterChips");
 
 let currentFilter = POPULAR_SEEDS.length ? "popular" : "all";
+let searchTookOver = false;
 let searchQuery = "";
 
 function countFor(key) {
@@ -15218,7 +15219,7 @@ function renderList() {
     const cardLine = a.pairing
       ? `✦ ${a.pairing}`
       : (a.subtitle || `총 ${trackCount}곡`);
-    const rankMark = currentFilter === "popular" ? `<span class="rank-mark">${String(idx + 1).padStart(2, "0")}</span>` : "";
+    const rankMark = (currentFilter === "popular" && !q) ? `<span class="rank-mark">${String(idx + 1).padStart(2, "0")}</span>` : "";
     btn.innerHTML = `
       <div class="cover-wrap">
         <div class="vinyl-peek"></div>
@@ -15579,8 +15580,22 @@ document.getElementById("backBtn").addEventListener("click", () => {
   window.scrollTo({ top: 0, behavior: "smooth" });
 });
 
+function activateChip(key) {
+  currentFilter = key;
+  chipsEl.querySelectorAll(".chip").forEach(c => c.classList.toggle("active", c.dataset.filter === key));
+}
+
 document.getElementById("searchInput").addEventListener("input", (e) => {
   searchQuery = e.target.value;
+  // TOP 10 탭이 열린 채로 검색하면 그 10장 안에서만 찾게 되므로, 검색을 시작하면 전체로 넓혔다가
+  // 검색어를 지우면 다시 TOP 10으로 돌아온다.
+  if (searchQuery.trim() && currentFilter === "popular") {
+    searchTookOver = true;
+    activateChip("all");
+  } else if (!searchQuery.trim() && searchTookOver && currentFilter === "all") {
+    searchTookOver = false;
+    activateChip("popular");
+  }
   renderList();
 });
 
@@ -15590,6 +15605,7 @@ chipsEl.addEventListener("click", (e) => {
   document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
   chip.classList.add("active");
   currentFilter = chip.dataset.filter;
+  searchTookOver = false;   // 칩을 직접 골랐으면 검색어를 지워도 그 칩에 그대로 머문다
   renderList();
 });
 

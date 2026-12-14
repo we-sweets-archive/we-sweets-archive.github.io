@@ -15415,6 +15415,7 @@ function renderList() {
 function openDetail(id) {
   const album = ALBUMS.find(a => a.id === id);
   if (!album) return;
+  visitRecord("album", album);
 
   const allInst = album.sides.every(s => s.tracks.every(t => t.inst));
   const hasSrc = album.sides.some(s => s.tracks.some(t => t.src));
@@ -16150,6 +16151,45 @@ cardSaveBtn.addEventListener("click", (e) => {
 document.getElementById("listCardBtn").addEventListener("click", () => openCard(null, "list"));
 document.getElementById("listCardBtnBottom").addEventListener("click", () => openCard(null, "list"));
 document.getElementById("cardBackBtn").addEventListener("click", closeCard);
+
+/* ================= 방문 기록 (집계용 · 손님 화면에는 아무것도 보이지 않음) ================= */
+// 몇 명이 와서 어떤 앨범을 열어 보는지만 조용히 남긴다. 화면·동작은 그대로이고, 실패하면 그냥 넘어간다.
+// 기록은 공개 사이트(GitHub Pages)에서만 보낸다. 미니앱 화면은 바깥 네트워크가 막혀 있고,
+// 그 화면을 여는 사람은 사장님과 초대받은 사람이라 방문자 수에 섞이지 않도록 아예 보내지 않는다.
+const VISIT_DIRECT = "https://hmvgkxxicoghtruprxxh.supabase.co/rest/v1/visits";
+const VISIT_VID_KEY = "wsa_vid";
+
+function visitId() {
+  try {
+    let vid = localStorage.getItem(VISIT_VID_KEY);
+    if (!vid) {
+      vid = "v-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 10);
+      localStorage.setItem(VISIT_VID_KEY, vid);
+    }
+    return vid;
+  } catch (err) {
+    return "";   // 저장이 막힌 브라우저에서도 기록은 계속된다(순방문자 구분만 안 됨)
+  }
+}
+
+function visitRecord(page, album) {
+  try {
+    if (typeof window !== "undefined" && window.initialData) return;
+    const body = { page: page, visitor_id: visitId() };
+    if (album) {
+      body.album_id = album.id;
+      body.album_title = album.title;
+    }
+    fetch(VISIT_DIRECT + "?apikey=" + encodeURIComponent(GUEST_KEY), {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Prefer": "return=minimal" },
+      body: JSON.stringify(body),
+      keepalive: true
+    }).catch(() => {});
+  } catch (err) { /* 집계 실패는 손님 화면에 영향을 주지 않는다 */ }
+}
+
+visitRecord("home");
 </script>
 </body>
 </html>

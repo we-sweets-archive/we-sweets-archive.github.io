@@ -15421,8 +15421,12 @@ function openDetail(id) {
   const hasSrc = album.sides.some(s => s.tracks.some(t => t.src));
   const lyricHint = allInst
     ? "전곡 연주곡이라 가사 없이 감상해요 🎹"
-    : (hasSrc ? "곡을 누르면 가사 링크가 열려요" : "곡을 누르면 멜론에서 가사를 찾아볼 수 있어요");
-  const melonSearch = (t) => "https://www.melon.com/search/total/index.htm?q=" + encodeURIComponent((album.artist + " " + t.title).trim());
+    : (hasSrc ? "곡을 누르면 가사 링크가 열려요" : "곡을 누르면 구글에서 가사를 찾아볼 수 있어요");
+  const googleLyrics = (t) => {
+    const q = (t.title + " " + album.artist).trim();
+    const lang = /[가-힣]/.test(q) ? "가사" : "lyrics";
+    return "https://www.google.com/search?q=" + encodeURIComponent(q + " " + lang);
+  };
   const trackPanel = (t) => {
     if (t.note) {
       const info = (t.info && t.src) ? `<a class="lyrics-link" href="${t.src}" rel="noopener">멜론에서 곡 정보 보기 ↗</a>` : "";
@@ -15430,7 +15434,7 @@ function openDetail(id) {
     }
     if (t.inst) return `<p class="track-memo">🎹 가사 없이 멜로디로 감상하는 곡이에요</p>`;
     if (t.src) return `<a class="lyrics-link" href="${t.src}" rel="noopener">${t.src.includes("/search/") ? "멜론에서 곡 찾아보기" : "멜론에서 가사 전체 보기"} ↗</a>`;
-    return `<a class="lyrics-link" href="${melonSearch(t)}" rel="noopener">멜론에서 가사 확인하기 ↗</a>`;
+    return `<a class="lyrics-link" href="${googleLyrics(t)}" rel="noopener">구글에서 가사 검색하기 ↗</a>`;
   };
 
   let sidesHtml = "";

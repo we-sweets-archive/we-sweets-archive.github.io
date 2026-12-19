@@ -82,6 +82,23 @@
   .pairing-box { border: 1px dashed var(--accent); background: var(--accent-soft); border-radius: 14px; padding: 12px 14px; font-size: 13.5px; }
   .pairing-box strong { color: var(--accent); }
 
+  /* ---------- 원클릭 리액션 ---------- */
+  .react-section { margin-top: 20px; }
+  .react-card { background: var(--bg-card); border: 1px solid var(--line); border-radius: 18px; padding: 16px 15px 15px; box-shadow: var(--shadow); }
+  .react-head { margin: 0 2px 11px; }
+  .react-title { font-family: 'Hahmlet', serif; font-size: 16px; font-weight: 600; margin: 0; }
+  .react-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .react-btn { display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-height: 44px; width: 100%; min-width: 0; padding: 10px 8px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg-card); color: var(--ink); font-family: inherit; font-size: 13px; font-weight: 500; line-height: 1.25; cursor: pointer; transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.15s ease; }
+  .react-btn:active { transform: scale(0.98); }
+  .react-btn.active { background: var(--ink); color: var(--bg); border-color: var(--ink); font-weight: 600; cursor: default; }
+  .react-btn.active:active { transform: none; }
+  .react-label { min-width: 0; white-space: nowrap; }
+  .react-count { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 500; opacity: 0.8; }
+  .react-count:empty { display: none; }
+  @media (max-width: 350px) {
+    .react-btn { font-size: 12px; padding: 10px 5px; gap: 4px; }
+  }
+
   /* ---------- 한 줄 방명록 ---------- */
   .guest-section { margin-top: 20px; }
   .guest-card { background: var(--bg-card); border: 1px solid var(--line); border-radius: 18px; padding: 16px 15px 15px; box-shadow: var(--shadow); }
@@ -15820,6 +15837,15 @@ function openDetail(id) {
       ${sidesHtml}
     </div>
 
+    <div class="react-section">
+      <div class="react-card">
+        <div class="react-head">
+          <h3 class="react-title">이 앨범, 어땠어요?</h3>
+        </div>
+        <div class="react-grid" id="reactGrid" role="group" aria-label="앨범 리액션"></div>
+      </div>
+    </div>
+
     <div class="guest-section">
       <div class="guest-card">
         <div class="guest-head">
@@ -15845,6 +15871,7 @@ function openDetail(id) {
   const detailCardBtn = document.getElementById("detailCardBtn");
   if (detailCardBtn) detailCardBtn.addEventListener("click", () => openCard(album.id, "detail"));
 
+  initReactions(album);
   initGuestbook(album);
 
   detailContent.querySelectorAll(".track-btn").forEach(btn => {
@@ -15857,6 +15884,171 @@ function openDetail(id) {
   listView.classList.add("hidden");
   detailView.classList.add("open");
   window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+/* ================= 원클릭 리액션 ================= */
+// 앨범별로 한 번씩 누르는 4가지 리액션. 기존 방문 집계(public.visits)에 page="react:..."로 쌓고,
+// 방문 집계(home/album)와 섞이지 않게 조회도 react:* 페이지만 본다.
+const REACT_DIRECT = "https://hmvgkxxicoghtruprxxh.supabase.co/rest/v1/visits";
+const REACT_PAGES = ["react:like", "react:monggle", "react:taste", "react:replay"];
+const REACT_ITEMS = [
+  { key: "react:like", label: "♥ 좋아요" },
+  { key: "react:monggle", label: "🫧 몽글몽글" },
+  { key: "react:taste", label: "🎶 취향 저격" },
+  { key: "react:replay", label: "🔁 또 듣고 싶어요" }
+];
+const REACT_KEY_PREFIX = "wsa_react_";
+let reactTransport = (typeof window !== "undefined" && window.initialData) ? "proxy" : null;   // "direct"(Supabase) 또는 "proxy"(미니앱 백엔드)
+let reactSeq = 0;
+
+function reactStorageKey(albumId, page) { return REACT_KEY_PREFIX + albumId + "_" + page; }
+
+function reactIsPressed(albumId, page) {
+  try { return localStorage.getItem(reactStorageKey(albumId, page)) === "1"; } catch (err) { return false; }
+}
+
+function reactSetPressed(albumId, page, on) {
+  try {
+    const key = reactStorageKey(albumId, page);
+    if (on) localStorage.setItem(key, "1"); else localStorage.removeItem(key);
+  } catch (err) {}
+}
+
+function reactUrl(query) {
+  const key = "apikey=" + encodeURIComponent(GUEST_KEY);
+  return query ? REACT_DIRECT + query + "&" + key : REACT_DIRECT + "?" + key;
+}
+
+// 공개 사이트는 Supabase를 바로 부른다. 미니앱 화면은 바깥 네트워크가 막혀 있어
+// 미니앱 백엔드(api/reactions)가 대신 물어보므로, 한쪽이 막히면 다른 쪽으로 넘어간다.
+async function reactCall(query, init) {
+  const viaProxy = async () => {
+    const res = await guestFetch("api/reactions" + (query || ""), init, 9000);
+    const type = res.headers.get("content-type") || "";
+    if (type.indexOf("json") === -1) throw new Error("no-proxy");
+    return res;
+  };
+  const viaDirect = async () => {
+    const opts = Object.assign({ cache: "no-store" }, init || {});
+    const res = await guestFetch(reactUrl(query), opts, 7000);
+    const type = res.headers.get("content-type") || "";
+    if (res.ok || type.indexOf("json") !== -1) return res;
+    throw new Error("no-direct");
+  };
+
+  if (reactTransport === "proxy") {
+    try {
+      return await viaProxy();
+    } catch (err) {
+      const res = await viaDirect();
+      reactTransport = "direct";
+      return res;
+    }
+  }
+  try {
+    const res = await viaDirect();
+    reactTransport = "direct";
+    return res;
+  } catch (err) {
+    const res = await viaProxy();
+    reactTransport = "proxy";
+    return res;
+  }
+}
+
+function initReactions(album) {
+  const grid = document.getElementById("reactGrid");
+  if (!grid) return;
+
+  const token = ++reactSeq;
+  const alive = () => token === reactSeq;
+  const states = {};
+  grid.textContent = "";
+
+  const render = () => {
+    REACT_ITEMS.forEach((item) => {
+      const st = states[item.key];
+      st.btn.classList.toggle("active", st.pressed);
+      st.btn.setAttribute("aria-pressed", st.pressed ? "true" : "false");
+      st.countEl.textContent = st.count > 0 ? String(st.count) : "";
+    });
+  };
+
+  const pressReaction = async (item, st) => {
+    if (st.pressed || st.sending) return;
+    st.sending = true;
+    st.pressed = true;
+    st.count += 1;
+    reactSetPressed(album.id, item.key, true);
+    if (alive()) render();
+    try {
+      const res = await reactCall("", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Prefer: "return=minimal" },
+        body: JSON.stringify({ page: item.key, album_id: album.id, album_title: album.title, visitor_id: visitId() })
+      });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+    } catch (err) {
+      st.pressed = false;
+      st.count = Math.max(0, st.count - 1);
+      reactSetPressed(album.id, item.key, false);
+      if (alive()) render();
+    } finally {
+      st.sending = false;
+    }
+  };
+
+  REACT_ITEMS.forEach((item) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "react-btn";
+    btn.dataset.page = item.key;
+
+    const label = document.createElement("span");
+    label.className = "react-label";
+    label.textContent = item.label;
+
+    const countEl = document.createElement("span");
+    countEl.className = "react-count";
+
+    btn.appendChild(label);
+    btn.appendChild(countEl);
+    grid.appendChild(btn);
+
+    states[item.key] = { btn: btn, countEl: countEl, count: 0, pressed: reactIsPressed(album.id, item.key), sending: false };
+    btn.addEventListener("click", () => pressReaction(item, states[item.key]));
+  });
+
+  render();
+
+  const loadCounts = async () => {
+    try {
+      const res = await reactCall("?album_id=eq." + encodeURIComponent(album.id), { method: "GET" });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const rows = await res.json();
+      if (!alive() || !Array.isArray(rows)) return;
+      const myVid = visitId();
+      const voters = {};
+      REACT_PAGES.forEach((page) => { voters[page] = new Set(); });
+      rows.forEach((row) => {
+        if (voters[row.page] && row.visitor_id) voters[row.page].add(row.visitor_id);
+      });
+      REACT_PAGES.forEach((page) => {
+        const st = states[page];
+        if (!st) return;
+        st.count = voters[page].size;
+        if (myVid && voters[page].has(myVid)) {
+          st.pressed = true;
+          reactSetPressed(album.id, page, true);
+        } else if (st.pressed) {
+          st.count += 1;
+        }
+      });
+      render();
+    } catch (err) { /* 조회가 안 되면 지금 보이는 상태 그대로 둔다 */ }
+  };
+
+  loadCounts();
 }
 
 /* ================= 한 줄 방명록 ================= */
@@ -16085,6 +16277,7 @@ function initGuestbook(album) {
 
 document.getElementById("backBtn").addEventListener("click", () => {
   guestSeq++;
+  reactSeq++;
   detailView.classList.remove("open");
   listView.classList.remove("hidden");
   window.scrollTo({ top: 0, behavior: "smooth" });

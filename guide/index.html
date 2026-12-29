@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#F5F6F7">
+<meta name="color-scheme" content="light">
+<title>LP 청음 안내 | we sweets archive</title>
+<meta name="description" content="위스위츠 아카이브 LP 청음권 안내와 턴테이블 6단계 사용법 — 한국어 · English · 日本語 · 中文">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%23111'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%23fff' stroke-opacity='.35' stroke-width='1.5'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%23F0F0EE'/%3E%3Ccircle cx='32' cy='32' r='2.4' fill='%23111'/%3E%3C/svg%3E">
+<style>
+  @font-face { font-family: 'Outfit'; font-style: normal; font-weight: 300 700; font-display: swap; src: url('../outfit-latin.ttf') format('truetype'); }
+  :root {
+    --bg: #F5F6F7;
+    --card: #FFFFFF;
+    --ink: #111111;
+    --soft: #6B7280;
+    --muted: #9CA3AF;
+    --line: #E5E7EB;
+    --line-soft: #ECECEA;
+    --tile: #FAFAF8;
+    --shadow: 0 8px 24px rgba(17, 17, 17, 0.05);
+    --radius: 20px;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; padding: 0;
+    background: var(--bg); color: var(--ink);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  html[lang="en"] body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Liberation Sans', 'Noto Sans CJK KR', sans-serif; }
+  html[lang="ja"] body { font-family: 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Noto Sans JP', 'Noto Sans CJK JP', 'Noto Sans CJK KR', sans-serif; }
+  html[lang="zh-Hans"] body { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Noto Sans CJK KR', sans-serif; }
+  .wrap { max-width: 560px; margin: 0 auto; padding: 0 16px calc(40px + env(safe-area-inset-bottom)); }
+
+  /* language switcher */
+  .topbar {
+    position: sticky; top: 0; z-index: 30;
+    margin: 0 -16px; padding: 10px 16px 14px;
+    background: linear-gradient(to bottom, rgba(245,246,247,.97) 0%, rgba(245,246,247,.92) 68%, rgba(245,246,247,0) 100%);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    pointer-events: none;
+  }
+  .langbar { display: flex; justify-content: center; pointer-events: auto; }
+  .langbar-in {
+    display: inline-flex; gap: 2px; padding: 4px;
+    background: var(--card); border: 1px solid var(--line); border-radius: 999px;
+    box-shadow: 0 4px 14px rgba(17, 17, 17, 0.06);
+  }
+  .langbar button {
+    appearance: none; -webkit-appearance: none; border: 0; background: transparent;
+    color: var(--soft); font-family: inherit; font-size: 13px; font-weight: 600;
+    letter-spacing: 0.01em; padding: 7px 12px; border-radius: 999px; cursor: pointer;
+    line-height: 1; transition: background .18s ease, color .18s ease;
+  }
+  .langbar button:hover { color: var(--ink); }
+  .langbar button.active { background: var(--ink); color: #FFFFFF; }
+
+  /* header */
+  .hero { padding: 22px 0 2px; text-align: center; }
+  .logo { display: block; width: min(196px, 52vw); height: auto; margin: 0 auto 13px; filter: brightness(0); opacity: .92; }
+  .kicker { font-family: 'Outfit', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.26em; text-indent: 0.26em; color: var(--soft); text-transform: uppercase; }
+
+  /* cards */
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+
+  /* pass card */
+  .pass { margin-top: 18px; padding: 24px 22px 24px; text-align: center; }
+  .pass-kicker { font-family: 'Outfit', sans-serif; font-size: 10.5px; font-weight: 600; letter-spacing: 0.24em; text-indent: 0.24em; color: var(--muted); }
+  .pass-title { margin: 8px 0 0; font-size: 20px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.35; }
+  .pass-price { margin-top: 10px; line-height: 1.3; font-variant-numeric: tabular-nums; }
+  .pass-price .amt { font-size: 32px; font-weight: 700; letter-spacing: -0.02em; }
+  .pass-price .pw { font-size: 20px; font-weight: 400; color: #C5C8CE; margin: 0 3px; }
+  .pass-price .dur { font-size: 22px; font-weight: 600; color: #3F4650; letter-spacing: -0.01em; }
+  .pass-rule { height: 1px; background: var(--line); margin: 20px 6px 18px; }
+  .zone-note { margin: 0; font-size: 15px; line-height: 1.68; font-weight: 500; color: #1B1B1B; text-wrap: balance; word-break: keep-all; overflow-wrap: anywhere; }
+  html[lang="en"] .zone-note, html[lang="ja"] .zone-note, html[lang="zh-Hans"] .zone-note { word-break: normal; }
+
+  .sub-link {
+    display: block; width: max-content; margin: 14px auto 0; padding: 4px 6px;
+    font-size: 13.5px; font-weight: 500; color: var(--soft); text-decoration: none;
+    border-bottom: 1px solid #D9DCE1; line-height: 1.5;
+  }
+  .sub-link:hover { color: var(--ink); border-bottom-color: var(--ink); }
+
+  /* guide */
+  .guide { margin-top: 38px; }
+  .sec-head { text-align: center; margin-bottom: 18px; }
+  .sec-kicker { font-family: 'Outfit', sans-serif; font-size: 10.5px; font-weight: 600; letter-spacing: 0.24em; text-indent: 0.24em; color: var(--muted); }
+  .sec-head h2 { margin: 7px 0 4px; font-size: 24px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.3; }
+  .sec-head p { margin: 0; font-size: 13.5px; color: var(--soft); }
+
+  /* clean numbered step list (single card) */
+  .steps { list-style: none; margin: 0; padding: 0; }
+  .step { padding: 19px 20px 20px; }
+  .step + .step { border-top: 1px solid var(--line); }
+  .step-head { display: flex; align-items: baseline; gap: 12px; }
+  .step-num {
+    flex: 0 0 auto; width: 30px;
+    font-family: 'Outfit', sans-serif; font-size: 20px; font-weight: 400;
+    letter-spacing: 0.01em; line-height: 1; color: #B6BBC4;
+    font-variant-numeric: tabular-nums;
+  }
+  .step-title { margin: 0; font-size: 17px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.4; }
+  .step-body {
+    margin: 6px 0 0 42px; font-size: 14.5px; line-height: 1.72; color: #3A3A3A;
+    letter-spacing: -0.003em; word-break: keep-all; overflow-wrap: anywhere;
+  }
+  html[lang="en"] .step-body, html[lang="ja"] .step-body, html[lang="zh-Hans"] .step-body { word-break: normal; }
+  .step-body strong { color: var(--ink); font-weight: 600; }
+  html[lang="ja"] .step-body { line-height: 1.8; }
+  html[lang="zh-Hans"] .step-body { line-height: 1.75; }
+
+  /* minimal button badge chips */
+  .chip {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 0 7px; height: 21px; margin: 0 1px;
+    border: 1px solid #C9CDD4; border-radius: 7px;
+    background: #FFFFFF; color: var(--ink);
+    font-family: 'Outfit', 'Noto Sans CJK KR', sans-serif;
+    font-size: 11.5px; font-weight: 600; letter-spacing: 0.045em;
+    line-height: 1; white-space: nowrap; vertical-align: 1px;
+    box-shadow: 0 1px 0 rgba(17, 17, 17, 0.06);
+  }
+  html[lang="ja"] .chip, html[lang="zh-Hans"] .chip { font-size: 11px; letter-spacing: 0.02em; padding: 0 6px; }
+
+  /* photo slot styling — only visible once real photos are dropped into the commented slots */
+  .step-photo { display: block; margin: 12px 0 0 42px; border-radius: 14px; overflow: hidden; border: 1px solid var(--line-soft); background: var(--tile); }
+  .step-photo img { display: block; width: 100%; height: auto; }
+
+  /* bottom CTA */
+  .cta-block { margin-top: 34px; text-align: center; }
+  .cta-kicker { font-family: 'Outfit', sans-serif; font-size: 10.5px; font-weight: 600; letter-spacing: 0.24em; text-indent: 0.24em; color: var(--muted); margin-bottom: 10px; }
+  .cta {
+    display: flex; align-items: center; justify-content: center;
+    width: 100%; padding: 18px 20px;
+    background: var(--ink); color: #FFFFFF; border-radius: 18px;
+    font-size: 16px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.3;
+    text-decoration: none; box-shadow: 0 14px 30px rgba(17, 17, 17, 0.16);
+    transition: transform .15s ease, background .15s ease;
+  }
+  .cta:active { transform: scale(0.985); }
+  .cta:hover { background: #000000; }
+
+  /* footer */
+  .foot { margin-top: 34px; text-align: center; }
+  .foot-mark { font-family: 'Outfit', sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 0.07em; color: var(--muted); }
+  .foot-link { display: inline-block; margin-top: 7px; font-family: 'Outfit', sans-serif; font-size: 12.5px; font-weight: 500; letter-spacing: 0.02em; color: var(--soft); text-decoration: none; border-bottom: 1px solid #D9DCE1; padding-bottom: 1px; }
+  .foot-link:hover { color: var(--ink); border-bottom-color: var(--ink); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <nav class="langbar" aria-label="Language">
+      <div class="langbar-in" role="group" aria-label="Language">
+        <button type="button" data-lang="ko" class="active" aria-pressed="true" lang="ko">한국어</button>
+        <button type="button" data-lang="en" aria-pressed="false" lang="en">ENG</button>
+        <button type="button" data-lang="ja" aria-pressed="false" lang="ja">日本語</button>
+        <button type="button" data-lang="zh" aria-pressed="false" lang="zh-Hans">中文</button>
+      </div>
+    </nav>
+  </div>
+
+  <header class="hero">
+    <img class="logo" src="../wsa-logo.png" alt="we sweets archive" width="900" height="111">
+    <div class="kicker">LP Listening Zone</div>
+  </header>
+
+  <section class="card pass" aria-labelledby="passTitle">
+    <div class="pass-kicker">LP LISTENING PASS</div>
+    <h1 class="pass-title" id="passTitle" data-i18n="pass.title">LP 청음권 안내</h1>
+    <div class="pass-price" data-i18n="pass.price"><span class="amt">10,000원</span> <span class="pw">/</span> <span class="dur">2시간</span></div>
+    <div class="pass-rule" aria-hidden="true"></div>
+    <p class="zone-note" data-i18n="pass.note">이곳은 LP 청음권 구매 후 이용 가능한 구역입니다. 구매를 원치 않으시면 일반 카페 존을 이용해 주세요.</p>
+  </section>
+
+  <a class="sub-link" href="https://we-sweets-archive.github.io/" target="_blank" rel="noopener" data-i18n="cta">보유 LP 122장 미리보기 →</a>
+
+  <section class="guide" aria-labelledby="guideTitle">
+    <div class="sec-head">
+      <div class="sec-kicker">TURNTABLE GUIDE</div>
+      <h2 id="guideTitle" data-i18n="guide.title">턴테이블 사용법</h2>
+      <p data-i18n="guide.sub">6단계만 따라 하시면 어렵지 않아요.</p>
+    </div>
+    <ol class="card steps">
+      <li class="step">
+        <div class="step-head"><span class="step-num">01</span><h3 class="step-title" data-i18n="s1.t">LP 잡기</h3></div>
+        <p class="step-body" data-i18n="s1.b">소리골(검은 줄)이 아닌 <strong>테두리</strong>나 <strong>LP 집게</strong>로 조심히 잡아 주세요.</p>
+      <!-- PHOTO SLOT 01 · LP 집게로 판 잡는 모습 (또는 소리골을 피해 잡은 손)
+           실제 매장 사진이 준비되면 이 주석을 지우고 아래 태그를 넣으세요:
+           <figure class="step-photo"><img src="photos/step-01.jpg" alt="LP 집게로 가장자리를 잡는 모습" loading="lazy"></figure> -->
+      </li>
+      <li class="step">
+        <div class="step-head"><span class="step-num">02</span><h3 class="step-title" data-i18n="s2.t">올리기</h3></div>
+        <p class="step-body" data-i18n="s2.b">턴테이블 <strong>매트</strong> 위에 LP를 살짝 올려 주세요.</p>
+      <!-- PHOTO SLOT 02 · 턴테이블 매트 위에 LP 올려놓은 모습
+           실제 매장 사진이 준비되면 이 주석을 지우고 아래 태그를 넣으세요:
+           <figure class="step-photo"><img src="photos/step-02.jpg" alt="턴테이블 매트 위에 올린 LP" loading="lazy"></figure> -->
+      </li>
+      <li class="step">
+        <div class="step-head"><span class="step-num">03</span><h3 class="step-title" data-i18n="s3.t">재생 &amp; 속도</h3></div>
+        <p class="step-body" data-i18n="s3.b"><span class="chip">START</span> 버튼으로 재생, <span class="chip">STOP</span> 버튼으로 정지. 재생 속도가 너무 빠르거나 느릴 때만 <span class="chip">SPEED</span> 버튼을 한 번 눌러 주세요.</p>
+      <!-- PHOTO SLOT 03 · 전면 버튼 3~4개(SPEED · START · STOP) 정면 가까이
+           실제 매장 사진이 준비되면 이 주석을 지우고 아래 태그를 넣으세요:
+           <figure class="step-photo"><img src="photos/step-03.jpg" alt="턴테이블 전면 버튼" loading="lazy"></figure> -->
+      </li>
+      <li class="step">
+        <div class="step-head"><span class="step-num">04</span><h3 class="step-title" data-i18n="s4.t">바늘 올리기</h3></div>
+        <p class="step-body" data-i18n="s4.b">재생 중 멈추거나 옮길 땐 꼭 <span class="chip">톤암 리프트</span> 버튼을 먼저 눌러 주세요.</p>
+      <!-- PHOTO SLOT 04 · 바늘 리프트 버튼 / 톤암 쪽 가까이
+           실제 매장 사진이 준비되면 이 주석을 지우고 아래 태그를 넣으세요:
+           <figure class="step-photo"><img src="photos/step-04.jpg" alt="톤암과 리프트 버튼" loading="lazy"></figure> -->
+      </li>
+      <li class="step">
+        <div class="step-head"><span class="step-num">05</span><h3 class="step-title" data-i18n="s5.t">정리하기</h3></div>
+        <p class="step-body" data-i18n="s5.b">다 들으신 LP는 <strong>커버</strong>에 다시 넣어 <strong>반납존</strong>에 두어 주세요.</p>
+      <!-- PHOTO SLOT 05 · LP 반납존 모습
+           실제 매장 사진이 준비되면 이 주석을 지우고 아래 태그를 넣으세요:
+           <figure class="step-photo"><img src="photos/step-05.jpg" alt="LP 반납존" loading="lazy"></figure> -->
+      </li>
+      <li class="step">
+        <div class="step-head"><span class="step-num">06</span><h3 class="step-title" data-i18n="s6.t">도움 요청</h3></div>
+        <p class="step-body" data-i18n="s6.b">작동이 헷갈리거나 바늘이 이상하면 언제든 <strong>카운터</strong>로 말씀해 주세요!</p>
+      <!-- 06 도움 요청 — 사진 슬롯 없음 (카운터 안내 문구 단계) -->
+      </li>
+    </ol>
+  </section>
+
+  <div class="cta-block">
+    <div class="cta-kicker">LP ARCHIVE</div>
+    <a class="cta" href="https://we-sweets-archive.github.io/" target="_blank" rel="noopener" data-i18n="cta">보유 LP 122장 미리보기 →</a>
+  </div>
+
+  <footer class="foot">
+    <div class="foot-mark">We archive sweetness.</div>
+    <a class="foot-link" href="https://www.instagram.com/we_sweets_archive/" target="_blank" rel="noopener">@we_sweets_archive</a>
+  </footer>
+
+</div>
+
+<script>
+(function () {
+  var I18N = {
+  "ko": {
+    "title": "LP 청음 안내 | we sweets archive",
+    "pass.title": "LP 청음권 안내",
+    "pass.price": "<span class=\"amt\">10,000원</span> <span class=\"pw\">/</span> <span class=\"dur\">2시간</span>",
+    "pass.note": "이곳은 LP 청음권 구매 후 이용 가능한 구역입니다. 구매를 원치 않으시면 일반 카페 존을 이용해 주세요.",
+    "cta": "보유 LP 122장 미리보기 →",
+    "guide.title": "턴테이블 사용법",
+    "guide.sub": "6단계만 따라 하시면 어렵지 않아요.",
+    "s1.t": "LP 잡기",
+    "s1.b": "소리골(검은 줄)이 아닌 <strong>테두리</strong>나 <strong>LP 집게</strong>로 조심히 잡아 주세요.",
+    "s2.t": "올리기",
+    "s2.b": "턴테이블 <strong>매트</strong> 위에 LP를 살짝 올려 주세요.",
+    "s3.t": "재생 &amp; 속도",
+    "s3.b": "<span class=\"chip\">START</span> 버튼으로 재생, <span class=\"chip\">STOP</span> 버튼으로 정지. 재생 속도가 너무 빠르거나 느릴 때만 <span class=\"chip\">SPEED</span> 버튼을 한 번 눌러 주세요.",
+    "s4.t": "바늘 올리기",
+    "s4.b": "재생 중 멈추거나 옮길 땐 꼭 <span class=\"chip\">톤암 리프트</span> 버튼을 먼저 눌러 주세요.",
+    "s5.t": "정리하기",
+    "s5.b": "다 들으신 LP는 <strong>커버</strong>에 다시 넣어 <strong>반납존</strong>에 두어 주세요.",
+    "s6.t": "도움 요청",
+    "s6.b": "작동이 헷갈리거나 바늘이 이상하면 언제든 <strong>카운터</strong>로 말씀해 주세요!"
+  },
+  "en": {
+    "title": "LP Listening Guide | we sweets archive",
+    "pass.title": "LP Listening Pass",
+    "pass.price": "<span class=\"amt\">₩10,000</span> <span class=\"pw\">/</span> <span class=\"dur\">2 hours</span>",
+    "pass.note": "This area is reserved for guests with an LP Listening Pass. If you do not wish to purchase a pass, please use the regular cafe area.",
+    "cta": "Preview all 122 records →",
+    "guide.title": "How to Use the Turntable",
+    "guide.sub": "Just follow these six steps — it’s easy.",
+    "s1.t": "Hold the LP",
+    "s1.b": "Please hold it carefully by the <strong>outer edge</strong> or with the <strong>LP clamp</strong> — not by the <strong>grooves (the black lines)</strong>.",
+    "s2.t": "Set it on the mat",
+    "s2.b": "Gently place the LP on top of the <strong>turntable mat</strong>.",
+    "s3.t": "Play &amp; Speed",
+    "s3.b": "Press <span class=\"chip\">START</span> to play and <span class=\"chip\">STOP</span> to stop. Only if the speed feels too fast or too slow, press <span class=\"chip\">SPEED</span> once.",
+    "s4.t": "Put the needle down",
+    "s4.b": "When pausing or moving to another track while playing, always press the <span class=\"chip\">LIFT</span> button first.",
+    "s5.t": "Put it away",
+    "s5.b": "When you’re finished, put the LP back in its <strong>cover</strong> and leave it in the <strong>return zone</strong>.",
+    "s6.t": "Ask for help",
+    "s6.b": "If anything is unclear or the needle seems off, just let us know at the <strong>counter</strong> anytime!"
+  },
+  "ja": {
+    "title": "LP試聴ガイド | we sweets archive",
+    "pass.title": "LP試聴券のご案内",
+    "pass.price": "<span class=\"amt\">10,000ウォン</span> <span class=\"pw\">/</span> <span class=\"dur\">2時間</span>",
+    "pass.note": "こちらはLP試聴券をご購入の方専用エリアです。ご購入されない方は、一般カフェスペースをご利用ください。",
+    "cta": "所蔵LP 122枚を見る →",
+    "guide.title": "ターンテーブルの使い方",
+    "guide.sub": "6ステップだけ。難しくありません。",
+    "s1.t": "LPを持つ",
+    "s1.b": "音溝（黒い線）ではなく、<strong>端</strong>か<strong>LPクリップ</strong>でそっと持ってください。",
+    "s2.t": "セットする",
+    "s2.b": "<strong>ターンテーブルのマット</strong>の上にLPをそっと置いてください。",
+    "s3.t": "再生とスピード",
+    "s3.b": "<span class=\"chip\">START</span>ボタンで再生、<span class=\"chip\">STOP</span>で停止します。再生速度が速すぎたり遅すぎたりすると感じたときだけ、<span class=\"chip\">SPEED</span>ボタンを1回押してください。",
+    "s4.t": "針を下ろす",
+    "s4.b": "再生中に止めるか曲を移すときは、必ず<span class=\"chip\">リフト</span>ボタンを先に押してください。",
+    "s5.t": "片付ける",
+    "s5.b": "聴き終わったLPは<strong>ジャケット</strong>に戻して、<strong>返却ゾーン</strong>に置いてください。",
+    "s6.t": "お困りのとき",
+    "s6.b": "操作に迷ったときや針の様子がおかしいときは、いつでも<strong>カウンター</strong>までお声がけください！"
+  },
+  "zh": {
+    "title": "LP 试听指南 | we sweets archive",
+    "pass.title": "LP 试听券说明",
+    "pass.price": "<span class=\"amt\">10,000韩元</span> <span class=\"pw\">/</span> <span class=\"dur\">2小时</span>",
+    "pass.note": "此区域仅限购买LP试听券的顾客使用。如不需要购买，请使用普通咖啡区。",
+    "cta": "查看店内 122 张唱片 →",
+    "guide.title": "唱机使用方法",
+    "guide.sub": "跟着这 6 步做，一点都不难。",
+    "s1.t": "拿取 LP",
+    "s1.b": "请避开<strong>唱纹（黑色纹路）</strong>，只拿<strong>边缘</strong>或用<strong>取碟夹</strong>轻轻拿取。",
+    "s2.t": "放上唱盘",
+    "s2.b": "把 LP 轻轻放在<strong>唱机转盘垫</strong>上即可。",
+    "s3.t": "播放与速度",
+    "s3.b": "按<span class=\"chip\">START</span>播放，按<span class=\"chip\">STOP</span>停止。只有在觉得速度太快或太慢时，按一下<span class=\"chip\">SPEED</span>按钮。",
+    "s4.t": "放下唱针",
+    "s4.b": "播放中要暂停或换曲时，请一定先按<span class=\"chip\">唱臂升降</span>按钮。",
+    "s5.t": "归位",
+    "s5.b": "听完的 LP 请放回<strong>封套</strong>，放在<strong>归还区</strong>。",
+    "s6.t": "需要帮助",
+    "s6.b": "如果操作不明白或唱针出现异常，请随时到<strong>柜台</strong>告诉我们！"
+  }
+};
+  var SUP = ['ko', 'en', 'ja', 'zh'];
+
+  function pickLang() {
+    try {
+      var q = new URLSearchParams(location.search).get('lang');
+      if (q && SUP.indexOf(q) > -1) return q;
+    } catch (e) {}
+    var list = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || 'ko'];
+    for (var i = 0; i < list.length; i++) {
+      var s = String(list[i]).toLowerCase();
+      if (s.indexOf('en') === 0) return 'en';
+      if (s.indexOf('ja') === 0) return 'ja';
+      if (s.indexOf('zh') === 0) return 'zh';
+      if (s.indexOf('ko') === 0) return 'ko';
+    }
+    return 'ko';
+  }
+
+  function apply(lang) {
+    var d = I18N[lang] || I18N.ko;
+    document.documentElement.lang = (lang === 'zh') ? 'zh-Hans' : lang;
+    document.title = d.title;
+    var els = document.querySelectorAll('[data-i18n]');
+    for (var i = 0; i < els.length; i++) {
+      var k = els[i].getAttribute('data-i18n');
+      if (d[k] != null) els[i].innerHTML = d[k];
+    }
+    var btns = document.querySelectorAll('.langbar button');
+    for (var b = 0; b < btns.length; b++) {
+      var on = btns[b].getAttribute('data-lang') === lang;
+      btns[b].classList.toggle('active', on);
+      btns[b].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  }
+
+  document.querySelector('.langbar').addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('button[data-lang]') : null;
+    if (!btn) return;
+    apply(btn.getAttribute('data-lang'));
+  });
+
+  apply(pickLang());
+})();
+</script>
+</body>
+</html>

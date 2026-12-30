@@ -160,6 +160,31 @@
   }
   html[lang="en"] .step-photo figcaption, html[lang="ja"] .step-photo figcaption, html[lang="zh-Hans"] .step-photo figcaption { word-break: normal; }
 
+  /* Step 01 LP grip diagram — text-free webp graphics + 4-language HTML captions */
+  .grip { margin: 15px 0 0; }
+  .grip-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    background: var(--tile); border: 1px solid var(--line-soft); border-radius: 12px;
+    overflow: hidden;
+  }
+  .grip-col { min-width: 0; padding: 10px 8px 13px; text-align: center; }
+  .grip-col + .grip-col { border-left: 1px solid #ECE9E2; }
+  .grip-col img { display: block; width: 100%; max-width: 140px; height: auto; aspect-ratio: 300 / 224; margin: 0 auto; }
+  .grip-label { display: inline-flex; align-items: flex-start; gap: 5px; margin-top: 7px; max-width: 100%; text-align: left; }
+  .grip-badge {
+    flex: 0 0 auto; width: 18px; height: 18px; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    color: #FFFFFF; font-family: 'Outfit', sans-serif; font-size: 10.5px; font-weight: 700; line-height: 1;
+  }
+  .grip-ok .grip-badge { background: var(--ink); }
+  .grip-no .grip-badge { background: #C6483D; }
+  .grip-title { min-width: 0; font-size: 13px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.4; color: var(--ink); text-wrap: balance; }
+  .grip-desc {
+    margin: 5px 0 0; font-size: 12px; line-height: 1.5; color: var(--soft);
+    letter-spacing: -0.01em; word-break: keep-all; overflow-wrap: anywhere; text-wrap: balance;
+  }
+  html[lang="en"] .grip-desc, html[lang="ja"] .grip-desc, html[lang="zh-Hans"] .grip-desc { word-break: normal; }
+
   /* bottom CTA */
   .cta-block { margin-top: 34px; text-align: center; }
   .cta-kicker { font-family: 'Outfit', sans-serif; font-size: 10.5px; font-weight: 600; letter-spacing: 0.24em; text-indent: 0.24em; color: var(--muted); margin-bottom: 10px; }
@@ -224,9 +249,26 @@
       <li class="step">
         <div class="step-head"><span class="step-num">01</span><h3 class="step-title" data-i18n="s1.t">LP 잡기</h3></div>
         <p class="step-body" data-i18n="s1.b">소리골(검은 줄)이 아닌 <strong>테두리</strong>나 <strong>LP 집게</strong>로 조심히 잡아 주세요.</p>
-      <!-- PHOTO SLOT 01 · LP 집게로 판 잡는 모습 (또는 소리골을 피해 잡은 손)
-           실제 매장 사진이 준비되면 이 주석을 지우고 아래 태그를 넣으세요:
-           <figure class="step-photo"><img src="photos/step-01.jpg" alt="LP 집게로 가장자리를 잡는 모습" loading="lazy"></figure> -->
+        <figure class="grip">
+          <div class="grip-grid">
+            <div class="grip-col grip-ok">
+              <img src="img/step-01-grip-ok.webp" alt="LP 가장자리와 중앙 라벨을 양손으로 잡는 올바른 방법" width="600" height="448" loading="lazy" decoding="async" data-i18n-alt="s1.ok.alt">
+              <div class="grip-label">
+                <span class="grip-badge" aria-hidden="true">O</span>
+                <span class="grip-title" data-i18n="s1.ok.t">가장자리 · 중앙 라벨</span>
+              </div>
+              <p class="grip-desc" data-i18n="s1.ok.d">양손 끝으로 테두리만 살짝 잡아 주세요</p>
+            </div>
+            <div class="grip-col grip-no">
+              <img src="img/step-01-grip-no.webp" alt="LP의 검은 소리골 부분을 만지는 잘못된 방법" width="600" height="448" loading="lazy" decoding="async" data-i18n-alt="s1.no.alt">
+              <div class="grip-label">
+                <span class="grip-badge" aria-hidden="true">X</span>
+                <span class="grip-title" data-i18n="s1.no.t">검은 면 (소리 골)</span>
+              </div>
+              <p class="grip-desc" data-i18n="s1.no.d">지문이나 스크래치가 소리에 바로 남아요</p>
+            </div>
+          </div>
+        </figure>
       </li>
       <li class="step">
         <div class="step-head"><span class="step-num">02</span><h3 class="step-title" data-i18n="s2.t">올리기</h3></div>
@@ -297,6 +339,12 @@
     "notice.cover": "음료나 디저트를 흘릴 수 있으니 덮개를 꼭 닫고 이용해 주세요.",
     "s1.t": "LP 잡기",
     "s1.b": "소리골(검은 줄)이 아닌 <strong>테두리</strong>나 <strong>LP 집게</strong>로 조심히 잡아 주세요.",
+    "s1.ok.t": "가장자리 · 중앙 라벨",
+    "s1.ok.d": "양손 끝으로 테두리만 살짝 잡아 주세요",
+    "s1.ok.alt": "LP 가장자리와 중앙 라벨을 양손으로 잡는 올바른 방법",
+    "s1.no.t": "검은 면 (소리 골)",
+    "s1.no.d": "지문이나 스크래치가 소리에 바로 남아요",
+    "s1.no.alt": "LP의 검은 소리골 부분을 만지는 잘못된 방법",
     "s2.t": "올리기",
     "s2.b": "턴테이블 <strong>매트</strong> 위에 LP를 살짝 올려 주세요.",
     "s2.cap": "실제 매장 턴테이블 · 검정 펠트 매트",
@@ -327,6 +375,12 @@
     "notice.cover": "Please keep the dust cover closed during use to prevent drinks or desserts from spilling.",
     "s1.t": "Hold the LP",
     "s1.b": "Please hold it carefully by the <strong>outer edge</strong> or with the <strong>LP clamp</strong> — not by the <strong>grooves (the black lines)</strong>.",
+    "s1.ok.t": "Edge · Center Label",
+    "s1.ok.d": "Hold lightly by the outer edge only",
+    "s1.ok.alt": "Correct way: holding the LP by its outer edge and centre label",
+    "s1.no.t": "Grooves (Playing Surface)",
+    "s1.no.d": "Fingerprints and scratches affect sound",
+    "s1.no.alt": "Wrong way: touching the black grooves of the LP",
     "s2.t": "Set it on the mat",
     "s2.b": "Gently place the LP on top of the <strong>turntable mat</strong>.",
     "s2.cap": "Our turntable · black felt mat",
@@ -357,6 +411,12 @@
     "notice.cover": "飲み物やデザートがこぼれる恐れがあるため、必ずカバーを閉じてご利用ください。",
     "s1.t": "LPを持つ",
     "s1.b": "音溝（黒い線）ではなく、<strong>端</strong>か<strong>LPクリップ</strong>でそっと持ってください。",
+    "s1.ok.t": "フチ · 中央ラベル",
+    "s1.ok.d": "両手でフチだけをそっと持ってください",
+    "s1.ok.alt": "LPのフチと中央ラベルを両手で持つ正しい方法",
+    "s1.no.t": "音溝（黒い面）",
+    "s1.no.d": "指紋や傷は音に影響します",
+    "s1.no.alt": "LPの黒い音溝に触れる間違った方法",
     "s2.t": "セットする",
     "s2.b": "<strong>ターンテーブルのマット</strong>の上にLPをそっと置いてください。",
     "s2.cap": "店内のターンテーブル・黒いフェルトマット",
@@ -387,6 +447,12 @@
     "notice.cover": "为防饮料或甜点洒出，使用时请务必盖好防尘盖。",
     "s1.t": "拿取 LP",
     "s1.b": "请避开<strong>唱纹（黑色纹路）</strong>，只拿<strong>边缘</strong>或用<strong>取碟夹</strong>轻轻拿取。",
+    "s1.ok.t": "边缘 · 中心标签",
+    "s1.ok.d": "请用双手轻拿唱片外边缘",
+    "s1.ok.alt": "用双手拿唱片外边缘与中心标签的正确方法",
+    "s1.no.t": "黑色纹路面（音槽）",
+    "s1.no.d": "指纹或划痕会直接影响音质",
+    "s1.no.alt": "触碰唱片黑色音槽的错误方法",
     "s2.t": "放上唱盘",
     "s2.b": "把 LP 轻轻放在<strong>唱机转盘垫</strong>上即可。",
     "s2.cap": "店内的唱机 · 黑色毛毡转盘垫",

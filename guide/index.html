@@ -160,6 +160,87 @@
   }
   html[lang="en"] .step-photo figcaption, html[lang="ja"] .step-photo figcaption, html[lang="zh-Hans"] .step-photo figcaption { word-break: normal; }
 
+  .step-photo.square img { aspect-ratio: 1 / 1; }
+
+  /* Step 03 — compact control facts list */
+  .ctrl {
+    margin: 12px 0 0 42px; padding: 0;
+    border-top: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft);
+  }
+  .ctrl-row { padding: 10px 0 11px; }
+  .ctrl-row + .ctrl-row { border-top: 1px solid var(--line-soft); }
+  .ctrl-row dt { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+  .ctrl-name { font-size: 13.5px; font-weight: 700; letter-spacing: -0.01em; color: var(--ink); margin-left: 2px; }
+  .ctrl-row dd {
+    margin: 5px 0 0; font-size: 13.5px; line-height: 1.68; color: #3A3A3A;
+    letter-spacing: -0.003em; word-break: keep-all; overflow-wrap: anywhere;
+  }
+  html[lang="en"] .ctrl-row dd, html[lang="ja"] .ctrl-row dd, html[lang="zh-Hans"] .ctrl-row dd { word-break: normal; }
+  .ctrl-row dd strong { color: var(--ink); font-weight: 600; }
+
+  /* soft callout note (auto-return etc.) */
+  .callout {
+    display: flex; align-items: flex-start; gap: 9px;
+    margin: 13px 0 0 42px; padding: 11px 13px 12px;
+    background: #FAFAF8; border: 1px solid var(--line-soft); border-radius: 12px;
+  }
+  .callout-mark {
+    flex: 0 0 auto; width: 19px; height: 19px; margin-top: 1px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--ink); color: #FFFFFF;
+    font-family: 'Outfit', sans-serif; font-size: 11px; font-weight: 700; line-height: 1;
+  }
+  .callout p {
+    margin: 0; font-size: 13px; line-height: 1.66; color: #3A3A3A;
+    letter-spacing: -0.005em; word-break: keep-all; overflow-wrap: anywhere;
+  }
+  html[lang="en"] .callout p, html[lang="ja"] .callout p, html[lang="zh-Hans"] .callout p { word-break: normal; }
+
+  /* FAQ — clean <details> accordion */
+  .faq { margin-top: 32px; }
+  .faq .sec-head { margin-bottom: 14px; }
+  .faq-card { padding: 0 18px; }
+  .faq-item + .faq-item { border-top: 1px solid var(--line); }
+  .faq-item summary {
+    list-style: none; cursor: pointer;
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 14px 0; font-size: 14px; font-weight: 600; line-height: 1.5; color: var(--ink);
+    letter-spacing: -0.01em; word-break: keep-all; overflow-wrap: anywhere;
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::before {
+    content: "Q"; flex: 0 0 auto; width: 20px; height: 20px; margin-top: 0;
+    border-radius: 50%; background: var(--ink); color: #FFFFFF;
+    font-family: 'Outfit', sans-serif; font-size: 11px; font-weight: 700;
+    line-height: 20px; text-align: center;
+  }
+  .faq-item summary::after {
+    content: "+"; flex: 0 0 auto; margin-left: auto; padding-left: 6px;
+    font-family: 'Outfit', sans-serif; font-size: 18px; font-weight: 400; line-height: 1.15; color: var(--soft);
+  }
+  .faq-item[open] summary::after { content: "\2013"; }
+  .faq-item summary span { min-width: 0; }
+  html[lang="en"] .faq-item summary, html[lang="ja"] .faq-item summary, html[lang="zh-Hans"] .faq-item summary { word-break: normal; }
+  .faq-a {
+    margin: -2px 0 15px 30px; font-size: 13.5px; line-height: 1.68; color: #3A3A3A;
+    letter-spacing: -0.003em; word-break: keep-all; overflow-wrap: anywhere;
+  }
+  html[lang="en"] .faq-a, html[lang="ja"] .faq-a, html[lang="zh-Hans"] .faq-a { word-break: normal; }
+  .faq-a strong { color: var(--ink); font-weight: 600; }
+
+  /* Step 04 tonearm lift — 3-step numbered sub-list */
+  .substeps { list-style: none; counter-reset: sub; margin: 0; padding: 0; }
+  .substeps li { counter-increment: sub; position: relative; padding-left: 27px; }
+  .substeps li + li { margin-top: 8px; }
+  .substeps li::before {
+    content: counter(sub);
+    position: absolute; left: 0; top: 3px;
+    width: 18px; height: 18px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--ink); color: #FFFFFF;
+    font-family: 'Outfit', sans-serif; font-size: 10.5px; font-weight: 700; line-height: 1;
+  }
+
   /* Step 01 LP grip diagram — text-free webp graphics + 4-language HTML captions */
   .grip { margin: 15px 0 0; }
   .grip-grid {
@@ -269,6 +350,10 @@
             </div>
           </div>
         </figure>
+        <figure class="step-photo square">
+          <img src="img/step-01-clip.webp" alt="매장 LP 집게로 검정치마 201 레드 LP를 가장자리에서 잡은 실제 사용 예시" width="1200" height="1200" loading="lazy" decoding="async" data-i18n-alt="s1.clip.alt">
+          <figcaption data-i18n="s1.cap">실제 매장 LP 집게 사용 예시</figcaption>
+        </figure>
       </li>
       <li class="step">
         <div class="step-head"><span class="step-num">02</span><h3 class="step-title" data-i18n="s2.t">올리기</h3></div>
@@ -280,19 +365,43 @@
       </li>
       <li class="step">
         <div class="step-head"><span class="step-num">03</span><h3 class="step-title" data-i18n="s3.t">재생 &amp; 속도</h3></div>
-        <p class="step-body" data-i18n="s3.b"><span class="chip">START</span> 버튼으로 재생, <span class="chip">STOP</span> 버튼으로 정지. 재생 속도가 너무 빠르거나 느릴 때만 <span class="chip">SPEED</span> 버튼을 한 번 눌러 주세요.</p>
+        <p class="step-body" data-i18n="s3.b">전원 버튼은 없어요 — 항상 켜져 있어요. <span class="chip">START</span>를 누르면 재생, <span class="chip">STOP</span>을 누르면 정지합니다.</p>
+        <dl class="ctrl">
+          <div class="ctrl-row">
+            <dt><span class="chip">START</span><span class="chip">STOP</span><span class="ctrl-name" data-i18n="s3.start.t">전원 버튼 없음 · 자동 재생</span></dt>
+            <dd data-i18n="s3.start.d">START만 누르면 팔이 자동으로 움직여 재생되고, STOP을 누르면 자동으로 제자리로 돌아가 멈춥니다. 손으로 바늘을 내려놓을 필요 없어요.</dd>
+          </div>
+          <div class="ctrl-row">
+            <dt><span class="chip">SPEED</span><span class="ctrl-name" data-i18n="s3.speed.t">속도 · 33 / 45</span></dt>
+            <dd data-i18n="s3.speed.d">매장 LP는 대부분 33이에요. 버튼이 튀어나와 있으면 33, 눌려 있으면 45입니다. 노래가 갑자기 빠르거나(다람쥐 목소리) 느리면 SPEED를 한 번 눌러 주세요.</dd>
+          </div>
+          <div class="ctrl-row">
+            <dt><span class="chip">STOP</span><span class="ctrl-name" data-i18n="s3.bside.t">B면 뒤집기 · LP 꺼내기</span></dt>
+            <dd data-i18n="s3.bside.d">뒤집거나 꺼낼 땐 STOP을 누른 뒤 원판이 완전히 멈춘 다음 LP 집게로 꺼내 주세요. 회전 중에는 절대 손으로 잡지 마세요!</dd>
+          </div>
+        </dl>
         <figure class="step-photo">
-          <img src="img/step-03-buttons.webp" alt="전면의 START, STOP, 톤암 리프트(▲▼) 버튼" width="1200" height="900" loading="lazy" decoding="async" data-i18n-alt="s3.alt">
-          <figcaption data-i18n="s3.cap">START · STOP · 톤암 리프트(▲▼) 버튼</figcaption>
+          <img src="img/step-03-buttons.webp" alt="전면의 START, STOP 버튼" width="1200" height="900" loading="lazy" decoding="async" data-i18n-alt="s3.alt">
+          <figcaption data-i18n="s3.cap">START · STOP 버튼</figcaption>
         </figure>
         <figure class="step-photo">
           <img src="img/step-03-speed.webp" alt="33/45 SPEED 버튼 클로즈업" width="1200" height="900" loading="lazy" decoding="async" data-i18n-alt="s3.alt2">
           <figcaption data-i18n="s3.cap2">SPEED 버튼 · 33 / 45 rpm</figcaption>
         </figure>
+        <div class="callout" role="note">
+          <span class="callout-mark" aria-hidden="true">↩</span>
+          <p data-i18n="s3.auto">한 면이 끝나면 톤암이 자동으로 들려 제자리로 돌아갑니다. 움직이는 동안 손으로 잡거나 막지 마세요. 혹시 안 돌아오면 STOP 버튼을 한 번만 눌러 주세요.</p>
+        </div>
       </li>
       <li class="step">
-        <div class="step-head"><span class="step-num">04</span><h3 class="step-title" data-i18n="s4.t">바늘 올리기</h3></div>
-        <p class="step-body" data-i18n="s4.b">재생 중 멈추거나 옮길 땐 꼭 <span class="chip">톤암 리프트</span> 버튼을 먼저 눌러 주세요.</p>
+        <div class="step-head"><span class="step-num">04</span><h3 class="step-title" data-i18n="s4.t">톤암 리프트 · 곡 이동</h3></div>
+        <div class="step-body">
+          <ol class="substeps">
+            <li data-i18n="s4.1"><strong>재생 중인 걸 확인한 뒤</strong>, <span class="chip">톤암 리프트 (▲▼)</span> 버튼을 눌러 <strong>바늘이 올라간 걸 확인</strong>해 주세요.</li>
+            <li data-i18n="s4.2">바늘이 올라간 상태에서 <strong>위아래로 누르지 말고</strong>, <strong>옆으로만 살살 톡톡톡</strong> 원하는 곡 위치로 옮겨 주세요.</li>
+            <li data-i18n="s4.3">다시 한번 <span class="chip">톤암 리프트 (▲▼)</span> 버튼을 누르면 바늘이 내려가며 원하는 곡이 재생됩니다.</li>
+          </ol>
+        </div>
         <figure class="step-photo">
           <img src="img/step-04-tonearm.webp" alt="톤암과 카트리지(바늘) 클로즈업" width="1200" height="900" loading="lazy" decoding="async" data-i18n-alt="s4.alt">
           <figcaption data-i18n="s4.cap">톤암과 카트리지(바늘)</figcaption>
@@ -311,6 +420,31 @@
       <!-- 06 도움 요청 — 사진 슬롯 없음 (카운터 안내 문구 단계) -->
       </li>
     </ol>
+  </section>
+
+  <section class="faq" aria-labelledby="faqTitle">
+    <div class="sec-head">
+      <div class="sec-kicker">QUICK HELP</div>
+      <h2 id="faqTitle" data-i18n="faq.title">자주 생기는 상황</h2>
+    </div>
+    <div class="card faq-card">
+      <details class="faq-item">
+        <summary><span data-i18n="faq1.q">노래가 너무 빠르거나 느려요!</span></summary>
+        <p class="faq-a" data-i18n="faq1.a"><span class="chip">SPEED</span> 버튼을 한 번 눌러 33 ↔ 45로 바꿔 주세요. 매장 LP는 대부분 33입니다.</p>
+      </details>
+      <details class="faq-item">
+        <summary><span data-i18n="faq2.q">소리가 안 나요 / 헤드폰 소리가 작아요!</span></summary>
+        <p class="faq-a" data-i18n="faq2.a">바늘이 LP 위에 내려가 있는지(톤암 리프트가 올라간 상태가 아닌지) 확인하고, 헤드폰 단자와 볼륨도 확인해 주세요. 그래도 안 나면 카운터에 말씀해 주세요.</p>
+      </details>
+      <details class="faq-item">
+        <summary><span data-i18n="faq3.q">원하는 곡만 건너뛰고 싶어요!</span></summary>
+        <p class="faq-a" data-i18n="faq3.a">위 04번 <span class="chip">톤암 리프트 (▲▼)</span> 순서대로! 재생 중 리프트를 눌러 바늘이 올라간 걸 확인 → 위아래로는 누르지 말고 옆으로만 살살 톡톡톡 → 다시 리프트를 눌러 내려 주세요.</p>
+      </details>
+      <details class="faq-item">
+        <summary><span data-i18n="faq4.q">B면을 듣고 싶어요 / 다 들었어요!</span></summary>
+        <p class="faq-a" data-i18n="faq4.a"><span class="chip">STOP</span>을 누르고 원판이 완전히 멈춘 뒤 덮개를 열어 LP 집게로 꺼내 주세요. 자동으로 돌아가는 중에는 손대지 마세요!</p>
+      </details>
+    </div>
   </section>
 
   <div class="cta-block">
@@ -345,24 +479,44 @@
     "s1.no.t": "검은 면 (소리 골)",
     "s1.no.d": "지문이나 스크래치가 소리에 바로 남아요",
     "s1.no.alt": "LP의 검은 소리골 부분을 만지는 잘못된 방법",
+    "s1.cap": "실제 매장 LP 집게 사용 예시",
+    "s1.clip.alt": "매장 LP 집게로 검정치마 201 레드 LP를 가장자리에서 잡은 실제 사용 예시",
     "s2.t": "올리기",
     "s2.b": "턴테이블 <strong>매트</strong> 위에 LP를 살짝 올려 주세요.",
     "s2.cap": "실제 매장 턴테이블 · 검정 펠트 매트",
     "s2.alt": "턴테이블 전체와 검정 펠트 매트",
     "s3.t": "재생 &amp; 속도",
-    "s3.b": "<span class=\"chip\">START</span> 버튼으로 재생, <span class=\"chip\">STOP</span> 버튼으로 정지. 재생 속도가 너무 빠르거나 느릴 때만 <span class=\"chip\">SPEED</span> 버튼을 한 번 눌러 주세요.",
-    "s3.cap": "START · STOP · 톤암 리프트(▲▼) 버튼",
-    "s3.alt": "전면의 START, STOP, 톤암 리프트(▲▼) 버튼",
+    "s3.b": "전원 버튼은 없어요 — 항상 켜져 있어요. <span class=\"chip\">START</span>를 누르면 재생, <span class=\"chip\">STOP</span>을 누르면 정지합니다.",
+    "s3.start.t": "전원 버튼 없음 · 자동 재생",
+    "s3.start.d": "START만 누르면 팔이 자동으로 움직여 재생되고, STOP을 누르면 자동으로 제자리로 돌아가 멈춥니다. 손으로 바늘을 내려놓을 필요 없어요.",
+    "s3.speed.t": "속도 · 33 / 45",
+    "s3.speed.d": "매장 LP는 대부분 33이에요. 버튼이 튀어나와 있으면 33, 눌려 있으면 45입니다. 노래가 갑자기 빠르거나(다람쥐 목소리) 느리면 SPEED를 한 번 눌러 주세요.",
+    "s3.bside.t": "B면 뒤집기 · LP 꺼내기",
+    "s3.bside.d": "뒤집거나 꺼낼 땐 STOP을 누른 뒤 원판이 완전히 멈춘 다음 LP 집게로 꺼내 주세요. 회전 중에는 절대 손으로 잡지 마세요!",
+    "s3.auto": "한 면이 끝나면 톤암이 자동으로 들려 제자리로 돌아갑니다. 움직이는 동안 손으로 잡거나 막지 마세요. 혹시 안 돌아오면 STOP 버튼을 한 번만 눌러 주세요.",
+    "s3.cap": "START · STOP 버튼",
+    "s3.alt": "전면의 START, STOP 버튼",
     "s3.cap2": "SPEED 버튼 · 33 / 45 rpm",
     "s3.alt2": "33/45 SPEED 버튼 클로즈업",
-    "s4.t": "바늘 올리기",
-    "s4.b": "재생 중 멈추거나 옮길 땐 꼭 <span class=\"chip\">톤암 리프트</span> 버튼을 먼저 눌러 주세요.",
+    "s4.t": "톤암 리프트 · 곡 이동",
+    "s4.1": "<strong>재생 중인 걸 확인한 뒤</strong>, <span class=\"chip\">톤암 리프트 (▲▼)</span> 버튼을 눌러 <strong>바늘이 올라간 걸 확인</strong>해 주세요.",
+    "s4.2": "바늘이 올라간 상태에서 <strong>위아래로 누르지 말고</strong>, <strong>옆으로만 살살 톡톡톡</strong> 원하는 곡 위치로 옮겨 주세요.",
+    "s4.3": "다시 한번 <span class=\"chip\">톤암 리프트 (▲▼)</span> 버튼을 누르면 바늘이 내려가며 원하는 곡이 재생됩니다.",
     "s4.cap": "톤암과 카트리지(바늘)",
     "s4.alt": "톤암과 카트리지(바늘) 클로즈업",
     "s5.t": "정리하기",
     "s5.b": "다 들으신 LP는 <strong>커버</strong>에 다시 넣어 <strong>반납존</strong>에 두어 주세요.",
     "s6.t": "도움 요청",
-    "s6.b": "작동이 헷갈리거나 바늘이 이상하면 언제든 <strong>카운터</strong>로 말씀해 주세요!"
+    "s6.b": "작동이 헷갈리거나 바늘이 이상하면 언제든 <strong>카운터</strong>로 말씀해 주세요!",
+    "faq.title": "자주 생기는 상황",
+    "faq1.q": "노래가 너무 빠르거나 느려요!",
+    "faq1.a": "<span class=\"chip\">SPEED</span> 버튼을 한 번 눌러 33 ↔ 45로 바꿔 주세요. 매장 LP는 대부분 33입니다.",
+    "faq2.q": "소리가 안 나요 / 헤드폰 소리가 작아요!",
+    "faq2.a": "바늘이 LP 위에 내려가 있는지(톤암 리프트가 올라간 상태가 아닌지) 확인하고, 헤드폰 단자와 볼륨도 확인해 주세요. 그래도 안 나면 카운터에 말씀해 주세요.",
+    "faq3.q": "원하는 곡만 건너뛰고 싶어요!",
+    "faq3.a": "위 04번 <span class=\"chip\">톤암 리프트 (▲▼)</span> 순서대로! 재생 중 리프트를 눌러 바늘이 올라간 걸 확인 → 위아래로는 누르지 말고 옆으로만 살살 톡톡톡 → 다시 리프트를 눌러 내려 주세요.",
+    "faq4.q": "B면을 듣고 싶어요 / 다 들었어요!",
+    "faq4.a": "<span class=\"chip\">STOP</span>을 누르고 원판이 완전히 멈춘 뒤 덮개를 열어 LP 집게로 꺼내 주세요. 자동으로 돌아가는 중에는 손대지 마세요!"
   },
   "en": {
     "title": "LP Listening Guide | we sweets archive",
@@ -381,24 +535,44 @@
     "s1.no.t": "Grooves (Playing Surface)",
     "s1.no.d": "Fingerprints and scratches affect sound",
     "s1.no.alt": "Wrong way: touching the black grooves of the LP",
+    "s1.cap": "Using the store's LP grip",
+    "s1.clip.alt": "Example: the store's LP grip holding the red vinyl of The Black Skirts’ 201 by its outer edge",
     "s2.t": "Set it on the mat",
     "s2.b": "Gently place the LP on top of the <strong>turntable mat</strong>.",
     "s2.cap": "Our turntable · black felt mat",
     "s2.alt": "The turntable with its black felt mat",
     "s3.t": "Play &amp; Speed",
-    "s3.b": "Press <span class=\"chip\">START</span> to play and <span class=\"chip\">STOP</span> to stop. Only if the speed feels too fast or too slow, press <span class=\"chip\">SPEED</span> once.",
-    "s3.cap": "START · STOP · LIFT (▲▼) buttons",
-    "s3.alt": "Front START, STOP and LIFT (▲▼) buttons",
+    "s3.b": "There is no power button — the turntable is always on. Press <span class=\"chip\">START</span> to play and <span class=\"chip\">STOP</span> to stop.",
+    "s3.start.t": "No power button · Auto play",
+    "s3.start.d": "Press START and the tonearm moves over by itself to start playing; press STOP and it returns to its rest and stops. You never lower the needle by hand.",
+    "s3.speed.t": "Speed · 33 / 45",
+    "s3.speed.d": "Most LPs here are 33. The button is set to 33 when it sticks out and to 45 when pushed in. If a song suddenly sounds too fast (chipmunk voice) or too slow, press SPEED once.",
+    "s3.bside.t": "Flip to side B · Remove the LP",
+    "s3.bside.d": "To flip the record or take it off, press STOP and wait until the platter has stopped completely, then lift the LP out with the LP grip. Never touch it while it is spinning!",
+    "s3.auto": "When a side reaches the end, the tonearm lifts and returns to its rest by itself. Do not hold or block it while it moves. If it does not come back, press STOP once.",
+    "s3.cap": "START · STOP buttons",
+    "s3.alt": "Front START and STOP buttons",
     "s3.cap2": "SPEED button · 33 / 45 rpm",
     "s3.alt2": "Close-up of the 33/45 SPEED button",
-    "s4.t": "Put the needle down",
-    "s4.b": "When pausing or moving to another track while playing, always press the <span class=\"chip\">LIFT</span> button first.",
+    "s4.t": "Tonearm Lift · Skip Tracks",
+    "s4.1": "While the record is <strong>playing</strong>, press <span class=\"chip\">Tonearm Lift (▲▼)</span> and <strong>make sure the needle rises</strong>.",
+    "s4.2": "With the needle lifted, <strong>do not push up or down</strong> — gently <strong>nudge it sideways</strong> to the track you want.",
+    "s4.3": "Press <span class=\"chip\">Tonearm Lift (▲▼)</span> again to lower the needle and start playing.",
     "s4.cap": "Tonearm and cartridge (stylus)",
     "s4.alt": "Close-up of the tonearm and cartridge (stylus)",
     "s5.t": "Put it away",
     "s5.b": "When you’re finished, put the LP back in its <strong>cover</strong> and leave it in the <strong>return zone</strong>.",
     "s6.t": "Ask for help",
-    "s6.b": "If anything is unclear or the needle seems off, just let us know at the <strong>counter</strong> anytime!"
+    "s6.b": "If anything is unclear or the needle seems off, just let us know at the <strong>counter</strong> anytime!",
+    "faq.title": "Common Questions",
+    "faq1.q": "The song is too fast or too slow!",
+    "faq1.a": "Press the <span class=\"chip\">SPEED</span> button once to switch between 33 and 45. Most LPs here are 33.",
+    "faq2.q": "No sound / headphones are too quiet!",
+    "faq2.a": "Check that the needle is down on the record (not left in the lifted position), and check the headphone plug and volume. If it still won’t play, let us know at the counter.",
+    "faq3.q": "I want to skip to a certain track!",
+    "faq3.a": "Follow step 04 above: while the record is playing, press <span class=\"chip\">Tonearm Lift (▲▼)</span> and check the needle rises → do not push up or down, just nudge it sideways → press it again to lower the needle.",
+    "faq4.q": "I want to hear side B / I’m done!",
+    "faq4.a": "Press <span class=\"chip\">STOP</span>, wait until the platter stops completely, then open the cover and take the LP out with the LP grip. Don’t touch it while it returns automatically!"
   },
   "ja": {
     "title": "LP試聴ガイド | we sweets archive",
@@ -417,24 +591,44 @@
     "s1.no.t": "音溝（黒い面）",
     "s1.no.d": "指紋や傷は音に影響します",
     "s1.no.alt": "LPの黒い音溝に触れる間違った方法",
+    "s1.cap": "店内のLPグリップ使用例",
+    "s1.clip.alt": "店内のLPグリップで赤いレコード（201）のフチを持つ実際の例",
     "s2.t": "セットする",
     "s2.b": "<strong>ターンテーブルのマット</strong>の上にLPをそっと置いてください。",
     "s2.cap": "店内のターンテーブル・黒いフェルトマット",
     "s2.alt": "ターンテーブル全体と黒いフェルトマット",
     "s3.t": "再生とスピード",
-    "s3.b": "<span class=\"chip\">START</span>ボタンで再生、<span class=\"chip\">STOP</span>で停止します。再生速度が速すぎたり遅すぎたりすると感じたときだけ、<span class=\"chip\">SPEED</span>ボタンを1回押してください。",
-    "s3.cap": "START・STOP・リフト（▲▼）ボタン",
-    "s3.alt": "前面のSTART・STOP・リフト（▲▼）ボタン",
+    "s3.b": "電源ボタンはありません — 常にオンのままです。<span class=\"chip\">START</span>を押すと再生、<span class=\"chip\">STOP</span>を押すと停止します。",
+    "s3.start.t": "電源ボタンなし · 自動再生",
+    "s3.start.d": "STARTを押すとアームが自動的に動いて再生が始まり、STOPを押すとアームが元の位置に戻って停止します。針を手で下ろす必要はありません。",
+    "s3.speed.t": "回転数 · 33 / 45",
+    "s3.speed.d": "店内のLPはほとんどが33回転です。ボタンが飛び出していれば33、押し込まれていれば45です。曲が急に速い（ダリ声）または遅いと感じたら、SPEEDを1回押してください。",
+    "s3.bside.t": "B面にひっくり返す・LPを外す",
+    "s3.bside.d": "ひっくり返すときや外すときはSTOPを押し、プラッターが完全に止まってからLPグリップで取り出してください。回転中は絶対に手で触らないでください！",
+    "s3.auto": "一面の再生が終わると、トーンアームは自動で上がり元の位置に戻ります。動いている間は手で押さえたり止めたりしないでください。戻らないときはSTOPボタンを1回押してください。",
+    "s3.cap": "START・STOPボタン",
+    "s3.alt": "前面のSTART・STOPボタン",
     "s3.cap2": "SPEEDボタン・33 / 45回転",
     "s3.alt2": "33/45 SPEEDボタンのクローズアップ",
-    "s4.t": "針を下ろす",
-    "s4.b": "再生中に止めるか曲を移すときは、必ず<span class=\"chip\">リフト</span>ボタンを先に押してください。",
+    "s4.t": "トーンアームリフト · 曲移動",
+    "s4.1": "<strong>再生中であることを確認して</strong>から、<span class=\"chip\">トーンアームリフト (▲▼)</span> ボタンを押して<strong>針が上がったことを確認</strong>してください。",
+    "s4.2": "針が上がった状態で<strong>上下には動かさず</strong>、<strong>横方向だけにそっとトントン</strong>と希望の位置へ動かしてください。",
+    "s4.3": "もう一度 <span class=\"chip\">トーンアームリフト (▲▼)</span> ボタンを押すと針が下がり、その曲から再生されます。",
     "s4.cap": "トーンアームとカートリッジ（針）",
     "s4.alt": "トーンアームとカートリッジ（針）のクローズアップ",
     "s5.t": "片付ける",
     "s5.b": "聴き終わったLPは<strong>ジャケット</strong>に戻して、<strong>返却ゾーン</strong>に置いてください。",
     "s6.t": "お困りのとき",
-    "s6.b": "操作に迷ったときや針の様子がおかしいときは、いつでも<strong>カウンター</strong>までお声がけください！"
+    "s6.b": "操作に迷ったときや針の様子がおかしいときは、いつでも<strong>カウンター</strong>までお声がけください！",
+    "faq.title": "よくある質問",
+    "faq1.q": "曲が速すぎる・遅すぎる！",
+    "faq1.a": "<span class=\"chip\">SPEED</span>ボタンを1回押して33 ↔ 45を切り替えてください。店内のLPはほとんどが33です。",
+    "faq2.q": "音が出ない・ヘッドホンの音が小さい！",
+    "faq2.a": "針がレコードの上に下りているか（トーンアームリフトが上がった状態になっていないか）を確認し、ヘッドホンの差し込みと音量も確認してください。それでも出ないときはカウンターまでお声がけください。",
+    "faq3.q": "聴きたい曲だけ飛ばしたい！",
+    "faq3.a": "上の04番 <span class=\"chip\">トーンアームリフト (▲▼)</span> の手順どおりに。再生中にリフトを押して針が上がったのを確認 → 上下には押さず、横方向だけにそっとトントン → もう一度リフトを押して下ろします。",
+    "faq4.q": "B面が聴きたい・聴き終わった！",
+    "faq4.a": "<span class=\"chip\">STOP</span>を押し、プラッターが完全に止まってからカバーを開けてLPグリップで取り出してください。自動で戻っている間は触らないでください！"
   },
   "zh": {
     "title": "LP 试听指南 | we sweets archive",
@@ -453,24 +647,44 @@
     "s1.no.t": "黑色纹路面（音槽）",
     "s1.no.d": "指纹或划痕会直接影响音质",
     "s1.no.alt": "触碰唱片黑色音槽的错误方法",
+    "s1.cap": "店内LP夹具使用示例",
+    "s1.clip.alt": "用店内LP夹具夹住红色黑胶（201）边缘的实际示例",
     "s2.t": "放上唱盘",
     "s2.b": "把 LP 轻轻放在<strong>唱机转盘垫</strong>上即可。",
     "s2.cap": "店内的唱机 · 黑色毛毡转盘垫",
     "s2.alt": "唱机全貌与黑色毛毡转盘垫",
     "s3.t": "播放与速度",
-    "s3.b": "按<span class=\"chip\">START</span>播放，按<span class=\"chip\">STOP</span>停止。只有在觉得速度太快或太慢时，按一下<span class=\"chip\">SPEED</span>按钮。",
-    "s3.cap": "START · STOP · 唱臂升降（▲▼）按钮",
-    "s3.alt": "前面的 START、STOP、唱臂升降（▲▼）按钮",
+    "s3.b": "没有电源按钮 —— 唱机始终处于开启状态。按 <span class=\"chip\">START</span> 播放，按 <span class=\"chip\">STOP</span> 停止。",
+    "s3.start.t": "无电源键 · 自动播放",
+    "s3.start.d": "按下 START 后唱臂会自动移过来开始播放；按 STOP 则唱臂自动归位并停止。没有电源键，也不需要用手放下唱针。",
+    "s3.speed.t": "转速 · 33 / 45",
+    "s3.speed.d": "店内 LP 大多是 33 转。按钮弹出时为 33，按下时为 45。如果歌曲突然变快（像花栗鼠的声音）或变慢，请按一下 SPEED。",
+    "s3.bside.t": "翻到 B 面 · 取出 LP",
+    "s3.bside.d": "要翻面或取下 LP 时，先按 STOP，等转盘完全停下后，再用 LP 夹具取出。转盘旋转时请勿用手触碰！",
+    "s3.auto": "一面播放结束后，唱臂会自动抬起并返回原位。移动过程中请勿用手抓住或阻挡。若没有返回，按一下 STOP 按钮即可。",
+    "s3.cap": "START · STOP 按钮",
+    "s3.alt": "前面的 START、STOP 按钮",
     "s3.cap2": "SPEED 按钮 · 33 / 45 转",
     "s3.alt2": "33/45 SPEED 按钮特写",
-    "s4.t": "放下唱针",
-    "s4.b": "播放中要暂停或换曲时，请一定先按<span class=\"chip\">唱臂升降</span>按钮。",
+    "s4.t": "唱臂升降 · 切歌",
+    "s4.1": "确认唱片<strong>正在播放</strong>后，按下 <span class=\"chip\">唱臂升降 (▲▼)</span> 按钮，<strong>确认唱针已抬起</strong>。",
+    "s4.2": "唱针抬起后<strong>请勿上下按压</strong>，仅<strong>向左右轻轻轻推</strong>到想听的位置。",
+    "s4.3": "再次按下 <span class=\"chip\">唱臂升降 (▲▼)</span> 按钮，唱针会缓缓落下并开始播放。",
     "s4.cap": "唱臂与唱头（唱针）",
     "s4.alt": "唱臂与唱头（唱针）特写",
     "s5.t": "归位",
     "s5.b": "听完的 LP 请放回<strong>封套</strong>，放在<strong>归还区</strong>。",
     "s6.t": "需要帮助",
-    "s6.b": "如果操作不明白或唱针出现异常，请随时到<strong>柜台</strong>告诉我们！"
+    "s6.b": "如果操作不明白或唱针出现异常，请随时到<strong>柜台</strong>告诉我们！",
+    "faq.title": "常见问题",
+    "faq1.q": "歌曲太快或太慢！",
+    "faq1.a": "按一下 <span class=\"chip\">SPEED</span> 按钮，在 33 ↔ 45 之间切换。店内 LP 大多是 33 转。",
+    "faq2.q": "没有声音 / 耳机声音太小！",
+    "faq2.a": "确认唱针已落在唱片上（不是被抬起的状态），并检查耳机插口和音量。若仍无声，请到柜台告诉我们。",
+    "faq3.q": "只想跳到想听的歌！",
+    "faq3.a": "照着上面第 04 步 <span class=\"chip\">唱臂升降 (▲▼)</span> 的顺序：播放中按升降键确认唱针抬起 → 不要上下按压，只向左右轻轻推 → 再按一次升降键放下唱针。",
+    "faq4.q": "想听 B 面 / 听完了！",
+    "faq4.a": "按 <span class=\"chip\">STOP</span>，等转盘完全停下后打开防尘盖，用 LP 夹具取出唱片。自动回位过程中请勿触碰！"
   }
 };
   var SUP = ['ko', 'en', 'ja', 'zh'];

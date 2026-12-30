@@ -40,10 +40,6 @@
   .brand-kicker { font-family: 'Barlow Condensed', 'Pretendard', sans-serif; font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
   .brand-title { font-family: 'Outfit', 'Pretendard', sans-serif; font-size: 25px; font-weight: 600; margin: 4px 0 7px; letter-spacing: 0.035em; }
   .brand-sub { font-size: 13px; color: var(--ink-soft); margin: 0; }
-  .brand-guide { display: inline-flex; align-items: center; gap: 5px; margin-top: 12px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg-card); color: var(--ink); font-size: 12.5px; font-weight: 600; letter-spacing: 0.01em; line-height: 1.2; text-decoration: none; white-space: nowrap; transition: border-color 0.15s ease, background 0.15s ease; }
-  .brand-guide:hover { border-color: var(--ink); }
-  .brand-guide:active { transform: scale(0.985); }
-  .brand-guide-arrow { color: var(--ink-muted); font-weight: 500; }
   .controls { margin: 16px 0 18px; display: flex; flex-direction: column; gap: 10px; }
   .search-box { position: relative; }
   .search-input { width: 100%; padding: 11px 14px 11px 38px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg-card); color: var(--ink); font-size: 14px; font-family: inherit; outline: none; }
@@ -154,9 +150,14 @@
   .footer-link { display: inline-block; margin-top: 8px; padding: 8px 14px; border-radius: 999px; background: var(--bg-card); border: 1px solid var(--line); color: var(--accent); text-decoration: none; font-weight: 600; font-size: 13px; }
 
   /* ---------- MOMENT ARCHIVE · 기록카드 ---------- */
-  .card-entry { display: flex; align-items: center; justify-content: center; gap: 9px; width: 100%; padding: 15px 18px; border-radius: 999px; border: 1px solid var(--ink); background: var(--ink); color: var(--bg); font-family: inherit; font-size: 15px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; transition: transform 0.15s ease; }
+  .card-entry { display: flex; align-items: center; justify-content: center; gap: 9px; width: 100%; padding: 15px 18px; border-radius: 999px; border: 1px solid var(--ink); background: var(--ink); color: var(--bg); font-family: inherit; font-size: 15px; font-weight: 600; letter-spacing: 0.01em; line-height: 1.25; cursor: pointer; transition: transform 0.15s ease; }
   .card-entry:active { transform: scale(0.985); }
   .card-entry .entry-glyph { font-size: 13px; opacity: 0.8; }
+  .home-actions { display: flex; flex-direction: column; gap: 10px; margin: 0 0 16px; }
+  .home-actions .list-entry { margin: 0; }
+  .guide-entry { text-decoration: none; gap: 8px; white-space: nowrap; }
+  .guide-entry:hover { opacity: 0.92; }
+  .guide-entry .entry-arrow { font-weight: 500; opacity: 0.85; margin-left: -2px; }
   .list-entry { margin: 0 0 16px; }
   .list-entry.bottom { margin: 18px 0 0; }
   .detail-entry { margin-top: 14px; padding: 14px 16px; font-size: 14.5px; }
@@ -191,11 +192,13 @@
       <img class="brand-logo-img" src="wsa-logo.png" alt="we sweets archive">
       <h1 class="brand-title">FROM OUR ARCHIVE — VINYL</h1>
       <p class="brand-sub">당신의 순간을 기록하세요.<br>앨범을 누르면 소개 글과 수록곡, 가사 링크까지 볼 수 있어요.</p>
-      <a class="brand-guide" href="guide/">LP 이용 안내 <span class="brand-guide-arrow" aria-hidden="true">→</span></a>
     </header>
 
     <main id="listView" class="list-view">
-      <button class="card-entry list-entry" id="listCardBtn" type="button"><span class="entry-glyph">▦</span> 오늘의 기록카드 만들기</button>
+      <div class="home-actions">
+        <a class="card-entry guide-entry" href="guide/"><span class="entry-glyph" aria-hidden="true">◉</span> 처음이신가요? LP 이용 안내 <span class="entry-arrow" aria-hidden="true">→</span></a>
+        <button class="card-entry list-entry" id="listCardBtn" type="button"><span class="entry-glyph">▦</span> 오늘의 기록카드 만들기</button>
+      </div>
       <div class="controls">
         <div class="search-box">
           <span class="search-icon">🔍</span>

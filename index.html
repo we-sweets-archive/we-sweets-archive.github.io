@@ -40,6 +40,10 @@
   .brand-kicker { font-family: 'Barlow Condensed', 'Pretendard', sans-serif; font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
   .brand-title { font-family: 'Outfit', 'Pretendard', sans-serif; font-size: 25px; font-weight: 600; margin: 4px 0 7px; letter-spacing: 0.035em; }
   .brand-sub { font-size: 13px; color: var(--ink-soft); margin: 0; }
+  .brand-guide { display: inline-flex; align-items: center; gap: 5px; margin-top: 12px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg-card); color: var(--ink); font-size: 12.5px; font-weight: 600; letter-spacing: 0.01em; line-height: 1.2; text-decoration: none; white-space: nowrap; transition: border-color 0.15s ease, background 0.15s ease; }
+  .brand-guide:hover { border-color: var(--ink); }
+  .brand-guide:active { transform: scale(0.985); }
+  .brand-guide-arrow { color: var(--ink-muted); font-weight: 500; }
   .controls { margin: 16px 0 18px; display: flex; flex-direction: column; gap: 10px; }
   .search-box { position: relative; }
   .search-input { width: 100%; padding: 11px 14px 11px 38px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg-card); color: var(--ink); font-size: 14px; font-family: inherit; outline: none; }
@@ -49,7 +53,7 @@
   .chips::-webkit-scrollbar { display: none; }
   .chip { flex: 0 0 auto; padding: 6px 13px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg-card); color: var(--ink-soft); font-size: 13px; font-family: inherit; cursor: pointer; transition: all 0.15s ease; }
   .chip.active { background: var(--ink); color: var(--bg); border-color: var(--ink); font-weight: 600; }
-  .grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
   @media (min-width: 600px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .album-card { background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; display: flex; gap: 14px; align-items: center; cursor: pointer; box-shadow: var(--shadow); transition: transform 0.15s ease; text-align: left; width: 100%; color: inherit; font-family: inherit; }
   .album-card:active { transform: scale(0.985); }
@@ -187,6 +191,7 @@
       <img class="brand-logo-img" src="wsa-logo.png" alt="we sweets archive">
       <h1 class="brand-title">FROM OUR ARCHIVE — VINYL</h1>
       <p class="brand-sub">당신의 순간을 기록하세요.<br>앨범을 누르면 소개 글과 수록곡, 가사 링크까지 볼 수 있어요.</p>
+      <a class="brand-guide" href="guide/">LP 이용 안내 <span class="brand-guide-arrow" aria-hidden="true">→</span></a>
     </header>
 
     <main id="listView" class="list-view">

@@ -94,6 +94,25 @@
   .sec-head h2 { margin: 7px 0 4px; font-size: 24px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.3; }
   .sec-head p { margin: 0; font-size: 13.5px; color: var(--soft); }
 
+  /* dust cover notice — prominent but clean */
+  .cover-note {
+    display: flex; align-items: flex-start; gap: 10px;
+    margin: 0 0 12px; padding: 14px 16px;
+    background: var(--ink); color: #FFFFFF; border-radius: 16px;
+    box-shadow: 0 10px 24px rgba(17, 17, 17, 0.10);
+  }
+  .cover-note-mark {
+    flex: 0 0 auto; width: 20px; height: 20px; margin-top: 1px;
+    display: flex; align-items: center; justify-content: center;
+    background: #FFFFFF; color: var(--ink); border-radius: 50%;
+    font-family: 'Outfit', sans-serif; font-size: 12.5px; font-weight: 700; line-height: 1;
+  }
+  .cover-note p {
+    margin: 0; font-size: 14px; font-weight: 600; line-height: 1.55;
+    letter-spacing: -0.01em; word-break: keep-all; overflow-wrap: anywhere; text-wrap: balance;
+  }
+  html[lang="en"] .cover-note p, html[lang="ja"] .cover-note p, html[lang="zh-Hans"] .cover-note p { word-break: normal; }
+
   /* clean numbered step list (single card) */
   .steps { list-style: none; margin: 0; padding: 0; }
   .step { padding: 19px 20px 20px; }
@@ -128,9 +147,18 @@
   }
   html[lang="ja"] .chip, html[lang="zh-Hans"] .chip { font-size: 11px; letter-spacing: 0.02em; padding: 0 6px; }
 
-  /* photo slot styling — only visible once real photos are dropped into the commented slots */
-  .step-photo { display: block; margin: 12px 0 0 42px; border-radius: 14px; overflow: hidden; border: 1px solid var(--line-soft); background: var(--tile); }
-  .step-photo img { display: block; width: 100%; height: auto; }
+  /* real store photos in guide steps — clean editorial frame */
+  .step-photo { margin: 15px 0 0; }
+  .step-photo + .step-photo { margin-top: 13px; }
+  .step-photo img {
+    display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover;
+    border-radius: 12px; border: 1px solid rgba(0, 0, 0, 0.06); background: var(--tile);
+  }
+  .step-photo figcaption {
+    margin: 7px 2px 0; font-size: 12px; line-height: 1.5; color: #767C86;
+    letter-spacing: -0.005em; word-break: keep-all; overflow-wrap: anywhere;
+  }
+  html[lang="en"] .step-photo figcaption, html[lang="ja"] .step-photo figcaption, html[lang="zh-Hans"] .step-photo figcaption { word-break: normal; }
 
   /* bottom CTA */
   .cta-block { margin-top: 34px; text-align: center; }
@@ -188,6 +216,10 @@
       <h2 id="guideTitle" data-i18n="guide.title">턴테이블 사용법</h2>
       <p data-i18n="guide.sub">6단계만 따라 하시면 어렵지 않아요.</p>
     </div>
+    <div class="cover-note" role="note">
+      <span class="cover-note-mark" aria-hidden="true">!</span>
+      <p data-i18n="notice.cover">음료나 디저트를 흘릴 수 있으니 덮개를 꼭 닫고 이용해 주세요.</p>
+    </div>
     <ol class="card steps">
       <li class="step">
         <div class="step-head"><span class="step-num">01</span><h3 class="step-title" data-i18n="s1.t">LP 잡기</h3></div>
@@ -199,23 +231,30 @@
       <li class="step">
         <div class="step-head"><span class="step-num">02</span><h3 class="step-title" data-i18n="s2.t">올리기</h3></div>
         <p class="step-body" data-i18n="s2.b">턴테이블 <strong>매트</strong> 위에 LP를 살짝 올려 주세요.</p>
-      <!-- PHOTO SLOT 02 · 턴테이블 매트 위에 LP 올려놓은 모습
-           실제 매장 사진이 준비되면 이 주석을 지우고 아래 태그를 넣으세요:
-           <figure class="step-photo"><img src="photos/step-02.jpg" alt="턴테이블 매트 위에 올린 LP" loading="lazy"></figure> -->
+        <figure class="step-photo">
+          <img src="img/step-02-turntable.webp" alt="턴테이블 전체와 검정 펠트 매트" width="1200" height="900" loading="lazy" decoding="async" data-i18n-alt="s2.alt">
+          <figcaption data-i18n="s2.cap">실제 매장 턴테이블 · 검정 펠트 매트</figcaption>
+        </figure>
       </li>
       <li class="step">
         <div class="step-head"><span class="step-num">03</span><h3 class="step-title" data-i18n="s3.t">재생 &amp; 속도</h3></div>
         <p class="step-body" data-i18n="s3.b"><span class="chip">START</span> 버튼으로 재생, <span class="chip">STOP</span> 버튼으로 정지. 재생 속도가 너무 빠르거나 느릴 때만 <span class="chip">SPEED</span> 버튼을 한 번 눌러 주세요.</p>
-      <!-- PHOTO SLOT 03 · 전면 버튼 3~4개(SPEED · START · STOP) 정면 가까이
-           실제 매장 사진이 준비되면 이 주석을 지우고 아래 태그를 넣으세요:
-           <figure class="step-photo"><img src="photos/step-03.jpg" alt="턴테이블 전면 버튼" loading="lazy"></figure> -->
+        <figure class="step-photo">
+          <img src="img/step-03-buttons.webp" alt="전면의 START, STOP, 톤암 리프트(▲▼) 버튼" width="1200" height="900" loading="lazy" decoding="async" data-i18n-alt="s3.alt">
+          <figcaption data-i18n="s3.cap">START · STOP · 톤암 리프트(▲▼) 버튼</figcaption>
+        </figure>
+        <figure class="step-photo">
+          <img src="img/step-03-speed.webp" alt="33/45 SPEED 버튼 클로즈업" width="1200" height="900" loading="lazy" decoding="async" data-i18n-alt="s3.alt2">
+          <figcaption data-i18n="s3.cap2">SPEED 버튼 · 33 / 45 rpm</figcaption>
+        </figure>
       </li>
       <li class="step">
         <div class="step-head"><span class="step-num">04</span><h3 class="step-title" data-i18n="s4.t">바늘 올리기</h3></div>
         <p class="step-body" data-i18n="s4.b">재생 중 멈추거나 옮길 땐 꼭 <span class="chip">톤암 리프트</span> 버튼을 먼저 눌러 주세요.</p>
-      <!-- PHOTO SLOT 04 · 바늘 리프트 버튼 / 톤암 쪽 가까이
-           실제 매장 사진이 준비되면 이 주석을 지우고 아래 태그를 넣으세요:
-           <figure class="step-photo"><img src="photos/step-04.jpg" alt="톤암과 리프트 버튼" loading="lazy"></figure> -->
+        <figure class="step-photo">
+          <img src="img/step-04-tonearm.webp" alt="톤암과 카트리지(바늘) 클로즈업" width="1200" height="900" loading="lazy" decoding="async" data-i18n-alt="s4.alt">
+          <figcaption data-i18n="s4.cap">톤암과 카트리지(바늘)</figcaption>
+        </figure>
       </li>
       <li class="step">
         <div class="step-head"><span class="step-num">05</span><h3 class="step-title" data-i18n="s5.t">정리하기</h3></div>
@@ -255,14 +294,23 @@
     "cta": "보유 LP 122장 미리보기 →",
     "guide.title": "턴테이블 사용법",
     "guide.sub": "6단계만 따라 하시면 어렵지 않아요.",
+    "notice.cover": "음료나 디저트를 흘릴 수 있으니 덮개를 꼭 닫고 이용해 주세요.",
     "s1.t": "LP 잡기",
     "s1.b": "소리골(검은 줄)이 아닌 <strong>테두리</strong>나 <strong>LP 집게</strong>로 조심히 잡아 주세요.",
     "s2.t": "올리기",
     "s2.b": "턴테이블 <strong>매트</strong> 위에 LP를 살짝 올려 주세요.",
+    "s2.cap": "실제 매장 턴테이블 · 검정 펠트 매트",
+    "s2.alt": "턴테이블 전체와 검정 펠트 매트",
     "s3.t": "재생 &amp; 속도",
     "s3.b": "<span class=\"chip\">START</span> 버튼으로 재생, <span class=\"chip\">STOP</span> 버튼으로 정지. 재생 속도가 너무 빠르거나 느릴 때만 <span class=\"chip\">SPEED</span> 버튼을 한 번 눌러 주세요.",
+    "s3.cap": "START · STOP · 톤암 리프트(▲▼) 버튼",
+    "s3.alt": "전면의 START, STOP, 톤암 리프트(▲▼) 버튼",
+    "s3.cap2": "SPEED 버튼 · 33 / 45 rpm",
+    "s3.alt2": "33/45 SPEED 버튼 클로즈업",
     "s4.t": "바늘 올리기",
     "s4.b": "재생 중 멈추거나 옮길 땐 꼭 <span class=\"chip\">톤암 리프트</span> 버튼을 먼저 눌러 주세요.",
+    "s4.cap": "톤암과 카트리지(바늘)",
+    "s4.alt": "톤암과 카트리지(바늘) 클로즈업",
     "s5.t": "정리하기",
     "s5.b": "다 들으신 LP는 <strong>커버</strong>에 다시 넣어 <strong>반납존</strong>에 두어 주세요.",
     "s6.t": "도움 요청",
@@ -276,14 +324,23 @@
     "cta": "Preview all 122 records →",
     "guide.title": "How to Use the Turntable",
     "guide.sub": "Just follow these six steps — it’s easy.",
+    "notice.cover": "Please keep the dust cover closed during use to prevent drinks or desserts from spilling.",
     "s1.t": "Hold the LP",
     "s1.b": "Please hold it carefully by the <strong>outer edge</strong> or with the <strong>LP clamp</strong> — not by the <strong>grooves (the black lines)</strong>.",
     "s2.t": "Set it on the mat",
     "s2.b": "Gently place the LP on top of the <strong>turntable mat</strong>.",
+    "s2.cap": "Our turntable · black felt mat",
+    "s2.alt": "The turntable with its black felt mat",
     "s3.t": "Play &amp; Speed",
     "s3.b": "Press <span class=\"chip\">START</span> to play and <span class=\"chip\">STOP</span> to stop. Only if the speed feels too fast or too slow, press <span class=\"chip\">SPEED</span> once.",
+    "s3.cap": "START · STOP · LIFT (▲▼) buttons",
+    "s3.alt": "Front START, STOP and LIFT (▲▼) buttons",
+    "s3.cap2": "SPEED button · 33 / 45 rpm",
+    "s3.alt2": "Close-up of the 33/45 SPEED button",
     "s4.t": "Put the needle down",
     "s4.b": "When pausing or moving to another track while playing, always press the <span class=\"chip\">LIFT</span> button first.",
+    "s4.cap": "Tonearm and cartridge (stylus)",
+    "s4.alt": "Close-up of the tonearm and cartridge (stylus)",
     "s5.t": "Put it away",
     "s5.b": "When you’re finished, put the LP back in its <strong>cover</strong> and leave it in the <strong>return zone</strong>.",
     "s6.t": "Ask for help",
@@ -297,14 +354,23 @@
     "cta": "所蔵LP 122枚を見る →",
     "guide.title": "ターンテーブルの使い方",
     "guide.sub": "6ステップだけ。難しくありません。",
+    "notice.cover": "飲み物やデザートがこぼれる恐れがあるため、必ずカバーを閉じてご利用ください。",
     "s1.t": "LPを持つ",
     "s1.b": "音溝（黒い線）ではなく、<strong>端</strong>か<strong>LPクリップ</strong>でそっと持ってください。",
     "s2.t": "セットする",
     "s2.b": "<strong>ターンテーブルのマット</strong>の上にLPをそっと置いてください。",
+    "s2.cap": "店内のターンテーブル・黒いフェルトマット",
+    "s2.alt": "ターンテーブル全体と黒いフェルトマット",
     "s3.t": "再生とスピード",
     "s3.b": "<span class=\"chip\">START</span>ボタンで再生、<span class=\"chip\">STOP</span>で停止します。再生速度が速すぎたり遅すぎたりすると感じたときだけ、<span class=\"chip\">SPEED</span>ボタンを1回押してください。",
+    "s3.cap": "START・STOP・リフト（▲▼）ボタン",
+    "s3.alt": "前面のSTART・STOP・リフト（▲▼）ボタン",
+    "s3.cap2": "SPEEDボタン・33 / 45回転",
+    "s3.alt2": "33/45 SPEEDボタンのクローズアップ",
     "s4.t": "針を下ろす",
     "s4.b": "再生中に止めるか曲を移すときは、必ず<span class=\"chip\">リフト</span>ボタンを先に押してください。",
+    "s4.cap": "トーンアームとカートリッジ（針）",
+    "s4.alt": "トーンアームとカートリッジ（針）のクローズアップ",
     "s5.t": "片付ける",
     "s5.b": "聴き終わったLPは<strong>ジャケット</strong>に戻して、<strong>返却ゾーン</strong>に置いてください。",
     "s6.t": "お困りのとき",
@@ -318,14 +384,23 @@
     "cta": "查看店内 122 张唱片 →",
     "guide.title": "唱机使用方法",
     "guide.sub": "跟着这 6 步做，一点都不难。",
+    "notice.cover": "为防饮料或甜点洒出，使用时请务必盖好防尘盖。",
     "s1.t": "拿取 LP",
     "s1.b": "请避开<strong>唱纹（黑色纹路）</strong>，只拿<strong>边缘</strong>或用<strong>取碟夹</strong>轻轻拿取。",
     "s2.t": "放上唱盘",
     "s2.b": "把 LP 轻轻放在<strong>唱机转盘垫</strong>上即可。",
+    "s2.cap": "店内的唱机 · 黑色毛毡转盘垫",
+    "s2.alt": "唱机全貌与黑色毛毡转盘垫",
     "s3.t": "播放与速度",
     "s3.b": "按<span class=\"chip\">START</span>播放，按<span class=\"chip\">STOP</span>停止。只有在觉得速度太快或太慢时，按一下<span class=\"chip\">SPEED</span>按钮。",
+    "s3.cap": "START · STOP · 唱臂升降（▲▼）按钮",
+    "s3.alt": "前面的 START、STOP、唱臂升降（▲▼）按钮",
+    "s3.cap2": "SPEED 按钮 · 33 / 45 转",
+    "s3.alt2": "33/45 SPEED 按钮特写",
     "s4.t": "放下唱针",
     "s4.b": "播放中要暂停或换曲时，请一定先按<span class=\"chip\">唱臂升降</span>按钮。",
+    "s4.cap": "唱臂与唱头（唱针）",
+    "s4.alt": "唱臂与唱头（唱针）特写",
     "s5.t": "归位",
     "s5.b": "听完的 LP 请放回<strong>封套</strong>，放在<strong>归还区</strong>。",
     "s6.t": "需要帮助",
@@ -358,6 +433,11 @@
     for (var i = 0; i < els.length; i++) {
       var k = els[i].getAttribute('data-i18n');
       if (d[k] != null) els[i].innerHTML = d[k];
+    }
+    var alts = document.querySelectorAll('[data-i18n-alt]');
+    for (var j = 0; j < alts.length; j++) {
+      var ak = alts[j].getAttribute('data-i18n-alt');
+      if (d[ak] != null) alts[j].setAttribute('alt', d[ak]);
     }
     var btns = document.querySelectorAll('.langbar button');
     for (var b = 0; b < btns.length; b++) {
